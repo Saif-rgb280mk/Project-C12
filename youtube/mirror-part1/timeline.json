@@ -4,63 +4,63 @@
    "beat": "hook",
    "text": "I bought a mirror for one dollar on a cheap shopping app. Worst mistake of my life.",
    "start": 0.35,
-   "end": 4.375,
+   "end": 5.656,
    "file": "line_00.wav"
   },
   {
    "beat": "box",
    "text": "It came in a tiny orange box. Way too small for a mirror.",
-   "start": 4.695,
-   "end": 7.825,
+   "start": 6.106,
+   "end": 9.99,
    "file": "line_01.wav"
   },
   {
    "beat": "note",
    "text": "Inside was a note. Never cover it. Never turn it around.",
-   "start": 8.146,
-   "end": 11.481,
+   "start": 10.44,
+   "end": 14.377,
    "file": "line_02.wav"
   },
   {
    "beat": "hang",
    "text": "I laughed, and hung it right across from my bed.",
-   "start": 11.801,
-   "end": 14.288,
+   "start": 14.827,
+   "end": 17.502,
    "file": "line_03.wav"
   },
   {
    "beat": "night",
    "text": "That night, I woke up at exactly three oh three A M.",
-   "start": 14.608,
-   "end": 17.248,
+   "start": 17.952,
+   "end": 21.299,
    "file": "line_04.wav"
   },
   {
    "beat": "look",
    "text": "I looked at the mirror. I was lying in bed.",
-   "start": 17.568,
-   "end": 19.692,
+   "start": 21.749,
+   "end": 24.091,
    "file": "line_05.wav"
   },
   {
    "beat": "reflect",
    "text": "But my reflection was sitting up.",
-   "start": 20.012,
-   "end": 21.774,
+   "start": 24.541,
+   "end": 26.0,
    "file": "line_06.wav"
   },
   {
    "beat": "turn",
    "text": "Slowly, it turned its head, and looked straight at me.",
-   "start": 22.094,
-   "end": 25.287,
+   "start": 26.45,
+   "end": 29.986,
    "file": "line_07.wav"
   },
   {
    "beat": "end",
    "text": "Part two. If I'm still here.",
-   "start": 28.155,
-   "end": 29.883,
+   "start": 33.069,
+   "end": 35.206,
    "file": "line_08.wav"
   }
  ],
@@ -69,11 +69,11 @@
    "after": "turn",
    "text": "Go back to sleep.",
    "speaker": "it",
-   "start": 25.607,
-   "end": 27.835,
+   "start": 30.436,
+   "end": 32.619,
    "file": "ent_00.wav"
   }
  ],
- "total": 31.803,
- "voice": "espeak-mbrola"
+ "total": 37.256,
+ "voice": "hq"
 }

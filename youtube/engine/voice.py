@@ -12,7 +12,7 @@ lines = SCRIPT["lines"]
 VS = SCRIPT.get("voice", {})
 out = HERE / "voice"; out.mkdir(exist_ok=True)
 PIPER = Path(__file__).parent / "voices" / "en_US-ryan-high.onnx"
-GAP = 0.32      # silence between lines
+GAP = 0.45 if SCRIPT.get("music") == "horror2" else 0.32      # silence between lines
 LEAD = 0.35     # silence before the first line
 
 def synth(text, path, creepy=False):
@@ -40,8 +40,14 @@ def synth(text, path, creepy=False):
             return w.getnframes() / w.getframerate()
     # clean up: 48 kHz mono, trim silence, a touch of warmth, even loudness
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+    tempo = ""
+    if hq.exists() and SCRIPT.get("music") == "horror2":  # horror: slow down rushed lines (pitch unchanged), never below 0.8x
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(raw)], capture_output=True, text=True).stdout)
+        rate = dur / max(1, len(text.split()))
+        if rate < 0.32:
+            tempo = "rubberband=tempo=%.3f," % max(0.8, rate / 0.32)
     if hq.exists():  # studio AI voice: natural pitch, just cleaned up and evened out
-        chain = trim + "highpass=f=60,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=4200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5"
+        chain = trim + tempo + "highpass=f=60,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=4200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5"
     else:
         chain = trim + "highpass=f=70,equalizer=f=180:t=q:w=1:g=3,equalizer=f=3500:t=q:w=1:g=2,aecho=0.8:0.6:28:0.12,loudnorm=I=-16:TP=-1.5"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-af", chain, "-ar", "48000", "-ac", "1", str(path)], check=True)

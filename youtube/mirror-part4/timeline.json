@@ -4,63 +4,63 @@
    "beat": "hook",
    "text": "This is the last video I will ever post about the mirror.",
    "start": 0.35,
-   "end": 2.761,
+   "end": 3.79,
    "file": "line_00.wav"
   },
   {
    "beat": "hammer",
    "text": "At three oh two, I picked up a hammer.",
-   "start": 3.081,
-   "end": 4.993,
+   "start": 4.24,
+   "end": 6.639,
    "file": "line_01.wav"
   },
   {
    "beat": "smash",
    "text": "One swing. The glass exploded.",
-   "start": 5.313,
-   "end": 7.41,
+   "start": 7.09,
+   "end": 9.523,
    "file": "line_02.wav"
   },
   {
    "beat": "shards",
    "text": "Every piece showed a different version of me. And all of them were smiling.",
-   "start": 7.73,
-   "end": 11.377,
+   "start": 9.973,
+   "end": 14.21,
    "file": "line_03.wav"
   },
   {
    "beat": "dark",
    "text": "Then the lights went out.",
-   "start": 11.697,
-   "end": 12.888,
+   "start": 14.66,
+   "end": 15.874,
    "file": "line_04.wav"
   },
   {
    "beat": "morning",
    "text": "When I woke up, the mirror was gone. Like it was never there.",
-   "start": 13.208,
-   "end": 16.468,
+   "start": 16.324,
+   "end": 19.83,
    "file": "line_05.wav"
   },
   {
    "beat": "phone",
    "text": "I opened my camera to film this for you.",
-   "start": 16.788,
-   "end": 18.619,
+   "start": 20.28,
+   "end": 22.38,
    "file": "line_06.wav"
   },
   {
    "beat": "smile",
    "text": "I'm not smiling. But my reflection is.",
-   "start": 18.939,
-   "end": 21.371,
+   "start": 22.83,
+   "end": 25.599,
    "file": "line_07.wav"
   },
   {
    "beat": "end",
    "text": "Now look at your screen. Is yours?",
-   "start": 24.687,
-   "end": 26.613,
+   "start": 29.002,
+   "end": 31.111,
    "file": "line_08.wav"
   }
  ],
@@ -69,11 +69,11 @@
    "after": "smile",
    "text": "Thank you for letting me out.",
    "speaker": "it",
-   "start": 21.691,
-   "end": 24.367,
+   "start": 26.049,
+   "end": 28.552,
    "file": "ent_00.wav"
   }
  ],
- "total": 28.533,
- "voice": "espeak-mbrola"
+ "total": 33.161,
+ "voice": "hq"
 }
