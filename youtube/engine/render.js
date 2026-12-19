@@ -11,6 +11,10 @@ const fs = require("fs"), path = require("path");
   const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
   const errors = []; page.on("pageerror", e => errors.push(e.message)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto("file://" + path.join(__dirname, "engine.html"));
+  if (timeline.world === "horror" || JSON.parse(fs.readFileSync(path.join(dir, "script.json"))).world === "horror") {
+    await page.addScriptTag({ path: path.join(__dirname, "reflector.js") });
+    await page.addScriptTag({ path: path.join(__dirname, "horror.js") });
+  }
   await page.addScriptTag({ path: path.join(dir, "ep.js") });
   const info = await page.evaluate(tl => setup(tl), timeline);
   const FPS = 30, n = info.frames;

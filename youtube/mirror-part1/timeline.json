@@ -1,0 +1,69 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I bought a mirror for one dollar on a cheap shopping app. Worst mistake of my life.",
+   "start": 0.35,
+   "end": 4.375,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "box",
+   "text": "It came in a tiny orange box. Way too small for a mirror.",
+   "start": 4.695,
+   "end": 7.825,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "note",
+   "text": "Inside was a note. Never cover it. Never turn it around.",
+   "start": 8.146,
+   "end": 11.481,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "hang",
+   "text": "I laughed, and hung it right across from my bed.",
+   "start": 11.801,
+   "end": 14.288,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "night",
+   "text": "That night, I woke up at exactly three oh three A M.",
+   "start": 14.608,
+   "end": 17.248,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "look",
+   "text": "I looked at the mirror. I was lying in bed.",
+   "start": 17.568,
+   "end": 19.692,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "reflect",
+   "text": "But my reflection was sitting up.",
+   "start": 20.012,
+   "end": 21.774,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "Slowly, it turned its head, and looked straight at me.",
+   "start": 22.094,
+   "end": 25.287,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Part two. If I'm still here.",
+   "start": 25.607,
+   "end": 27.336,
+   "file": "line_08.wav"
+  }
+ ],
+ "total": 29.256,
+ "voice": "espeak-mbrola"
+}

@@ -40,5 +40,13 @@
       "beat": "end",
       "text": "Part two. If I'm still here."
     }
+  ],
+  "voices": [
+    {
+      "after": "turn",
+      "text": "Go back to sleep.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
   ]
 }
