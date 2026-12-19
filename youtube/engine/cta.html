@@ -46,7 +46,7 @@ function frame(kind, text, t) {
     g.globalAlpha = 1;
   } else {
     const k = ease(t / 0.4);
-    g.fillStyle = `rgba(0,0,0,${0.6 * k})`; g.fillRect(0, 0, W, H);
+    g.fillStyle = `rgba(0,0,0,${0.9 * k})`; g.fillRect(0, 0, W, H);
     const cy = H * 0.44;
     g.globalAlpha = k;
     label(text[0], W / 2, cy - 250, 76, "#ffffff");
