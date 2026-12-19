@@ -28,8 +28,8 @@ def synth(text, path):
         subprocess.run(["espeak-ng", "-v", "mb-us2", "-s", str(VS.get("speed", 158)), "-p", str(VS.get("pitch", 52)), "-w", str(raw), text], check=True)
     # clean up: 48 kHz mono, trim silence, a touch of warmth, even loudness
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-    if hq.exists():  # studio AI voice: a little deeper and warmer, like a Shorts narrator
-        chain = trim + "rubberband=pitch=0.93:formant=preserved,highpass=f=60,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=4200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5"
+    if hq.exists():  # studio AI voice: natural pitch, just cleaned up and evened out
+        chain = trim + "highpass=f=60,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=4200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5"
     else:
         chain = trim + "highpass=f=70,equalizer=f=180:t=q:w=1:g=3,equalizer=f=3500:t=q:w=1:g=2,aecho=0.8:0.6:28:0.12,loudnorm=I=-16:TP=-1.5"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-af", chain, "-ar", "48000", "-ac", "1", str(path)], check=True)
