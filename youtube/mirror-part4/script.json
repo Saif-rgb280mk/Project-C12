@@ -1,0 +1,44 @@
+{
+  "title": "The $1 Mirror (Part 4)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "Mirror_Part4.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "This is the last video I will ever post about the mirror."
+    },
+    {
+      "beat": "hammer",
+      "text": "At three oh two, I picked up a hammer."
+    },
+    {
+      "beat": "smash",
+      "text": "One swing. The glass exploded."
+    },
+    {
+      "beat": "shards",
+      "text": "Every piece showed a different version of me. And all of them were smiling."
+    },
+    {
+      "beat": "dark",
+      "text": "Then the lights went out."
+    },
+    {
+      "beat": "morning",
+      "text": "When I woke up, the mirror was gone. Like it was never there."
+    },
+    {
+      "beat": "phone",
+      "text": "I opened my camera to film this for you."
+    },
+    {
+      "beat": "smile",
+      "text": "I'm not smiling. But my reflection is."
+    },
+    {
+      "beat": "end",
+      "text": "Now look at your screen. Is yours?"
+    }
+  ]
+}

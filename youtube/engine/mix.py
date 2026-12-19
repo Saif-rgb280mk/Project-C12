@@ -10,7 +10,7 @@ import numpy as np
 import sys
 HERE = Path(sys.argv[1]).resolve()
 STYLE = json.loads((HERE / "script.json").read_text()).get("music", "chiptune")
-OUT = HERE.name.replace("bloxy-part", "Bloxy_Part") + ".mp4"
+OUT = json.loads((HERE / "script.json").read_text()).get("out") or HERE.name.replace("bloxy-part", "Bloxy_Part") + ".mp4"
 SR = 48000
 tl = json.loads((HERE / "timeline.json").read_text())
 events = json.loads((HERE / "events.json").read_text())

@@ -1,0 +1,44 @@
+{
+  "title": "The $1 Mirror (Part 1)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "Mirror_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I bought a mirror for one dollar on a cheap shopping app. Worst mistake of my life."
+    },
+    {
+      "beat": "box",
+      "text": "It came in a tiny orange box. Way too small for a mirror."
+    },
+    {
+      "beat": "note",
+      "text": "Inside was a note. Never cover it. Never turn it around."
+    },
+    {
+      "beat": "hang",
+      "text": "I laughed, and hung it right across from my bed."
+    },
+    {
+      "beat": "night",
+      "text": "That night, I woke up at exactly three oh three A M."
+    },
+    {
+      "beat": "look",
+      "text": "I looked at the mirror. I was lying in bed."
+    },
+    {
+      "beat": "reflect",
+      "text": "But my reflection was sitting up."
+    },
+    {
+      "beat": "turn",
+      "text": "Slowly, it turned its head, and looked straight at me."
+    },
+    {
+      "beat": "end",
+      "text": "Part two. If I'm still here."
+    }
+  ]
+}
