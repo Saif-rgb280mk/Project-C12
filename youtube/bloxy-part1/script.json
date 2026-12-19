@@ -1,16 +1,49 @@
 {
   "title": "The Impossible Obby (Part 1)",
   "lines": [
-    {"beat": "hook",     "text": "Everyone said the last stage of Rainbow Obby was impossible."},
-    {"beat": "meet",     "text": "Bloxy didn't believe them."},
-    {"beat": "easy",     "text": "Stage one. Easy jumps. Too easy."},
-    {"beat": "strips",   "text": "Stage four. Lava strips. Still easy."},
-    {"beat": "vanish",   "text": "Then, on stage five, the floors started vanishing."},
-    {"beat": "rise",     "text": "And behind him, the lava started rising."},
-    {"beat": "run",      "text": "He ran. Faster than ever."},
-    {"beat": "spinner",  "text": "The spinning bar. One jump. No second chances."},
-    {"beat": "trophy",   "text": "He made it. The gold trophy was right there."},
-    {"beat": "door",     "text": "But when he touched it, a secret door opened. Stage eleven."},
-    {"beat": "end",      "text": "Nobody has ever seen stage eleven. Should Bloxy go in? Comment below."}
+    {
+      "beat": "hook",
+      "text": "This obby has a secret stage that nobody has ever found."
+    },
+    {
+      "beat": "meet",
+      "text": "Until Bloxy."
+    },
+    {
+      "beat": "easy",
+      "text": "Stage one. Easy jumps. Too easy."
+    },
+    {
+      "beat": "strips",
+      "text": "Stage four. Lava strips. Still easy."
+    },
+    {
+      "beat": "vanish",
+      "text": "Then, on stage five, the floors started vanishing."
+    },
+    {
+      "beat": "rise",
+      "text": "And behind him, the lava started rising."
+    },
+    {
+      "beat": "run",
+      "text": "He ran. Faster than ever."
+    },
+    {
+      "beat": "spinner",
+      "text": "The spinning bar. One jump. No second chances."
+    },
+    {
+      "beat": "trophy",
+      "text": "He made it. The gold trophy was right there."
+    },
+    {
+      "beat": "door",
+      "text": "But when he touched it, a secret door opened. Stage eleven."
+    },
+    {
+      "beat": "end",
+      "text": "Nobody has ever seen stage eleven. Should Bloxy go in? Comment below."
+    }
   ]
 }

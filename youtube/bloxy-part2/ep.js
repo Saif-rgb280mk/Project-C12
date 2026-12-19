@@ -8,7 +8,7 @@ window.EP = {
     S.P = [[0, 0.3, -6], [1, 0.6, -11], [-1, 0.9, -16], [0, 1.2, -21], [1.2, 1.5, -26], [-1, 1.8, -31], [0, 2.1, -36]].map(([x, y, z]) => darkPlatform(x, y, z));
     S.red = platform(0, 2.4, -42, 4.5, 4.5, "#6a0f18", { emissive: "#ff1a2a", ei: 0.25 });
     S.redLight = new THREE.PointLight("#ff2030", 0, 14); S.redLight.position.set(0, 4.5, -42); scene.add(S.redLight);
-    S.eyes = makeEyes();
+    S.eyes = makeEyes(); S.eyes.g.scale.setScalar(2.4);
     S.bloxy = makeBloxy({ at: V(0, 0, 2.4) });
     // other Bloxys frozen on floating platforms around the red checkpoint (grey, faceless)
     S.statues = [[-7, 3.5, -46, 0.6], [7, 4.5, -47, -0.6], [-9, 1.5, -38, 1.2], [9, 2.5, -39, -1.2], [-4, 6.5, -52, 0.3], [5, 7.5, -53, -0.3]].map(([x, y, z, r]) => {
