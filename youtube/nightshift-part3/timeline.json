@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "There was one more rule. On the back of the paper.",
+   "start": 0.35,
+   "end": 2.692,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "rule4",
+   "text": "Rule four. If you break a rule, you work here forever.",
+   "start": 3.143,
+   "end": 6.12,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "clock",
+   "text": "The clock stopped at three oh three. It never moved again.",
+   "start": 6.571,
+   "end": 9.821,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "black",
+   "text": "Morning never came. The windows stayed black.",
+   "start": 14.662,
+   "end": 17.147,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "call",
+   "text": "Then my manager called. She said the night shift was cancelled years ago.",
+   "start": 17.597,
+   "end": 21.391,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "fire",
+   "text": "The store burned down in two thousand three.",
+   "start": 21.841,
+   "end": 23.821,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "So I'm still here. And the customers keep coming. Want the full list of rules? Comment rules below.",
+   "start": 24.271,
+   "end": 30.347,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "clock",
+   "text": "Welcome to the night shift. Forever.",
+   "speaker": "it",
+   "start": 10.271,
+   "end": 14.212,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 32.397,
+ "voice": "espeak-mbrola"
+}
