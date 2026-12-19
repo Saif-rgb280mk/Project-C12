@@ -4,42 +4,42 @@
    "beat": "hook",
    "text": "At three A M, I got a text from a number I didn't know.",
    "start": 0.35,
-   "end": 3.436,
+   "end": 4.277,
    "file": "line_00.wav"
   },
   {
    "beat": "who",
    "text": "I asked who it was. It didn't answer. It just said:",
-   "start": 5.948,
-   "end": 9.478,
+   "start": 6.998,
+   "end": 10.258,
    "file": "line_01.wav"
   },
   {
    "beat": "door",
    "text": "My door was closed. I always sleep with it open.",
-   "start": 12.442,
-   "end": 15.15,
+   "start": 12.818,
+   "end": 15.712,
    "file": "line_02.wav"
   },
   {
    "beat": "typing",
    "text": "Then it started typing. For a long time.",
-   "start": 15.6,
-   "end": 18.071,
+   "start": 16.162,
+   "end": 19.369,
    "file": "line_03.wav"
   },
   {
    "beat": "closet",
    "text": "Then I heard it. A knock. From inside my closet.",
-   "start": 22.166,
-   "end": 25.141,
+   "start": 23.12,
+   "end": 26.701,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "And my phone buzzed again. Stay tuned for part two.",
-   "start": 25.591,
-   "end": 28.503,
+   "start": 27.151,
+   "end": 30.271,
    "file": "line_05.wav"
   }
  ],
@@ -48,27 +48,27 @@
    "after": "hook",
    "text": "are you awake?",
    "speaker": "it",
-   "start": 3.886,
-   "end": 5.498,
+   "start": 4.727,
+   "end": 6.548,
    "file": "ent_00.wav"
   },
   {
    "after": "who",
    "text": "look at your door.",
    "speaker": "it",
-   "start": 9.928,
-   "end": 11.992,
+   "start": 10.708,
+   "end": 12.368,
    "file": "ent_01.wav"
   },
   {
    "after": "typing",
    "text": "don't open it. i'm not in the hallway.",
    "speaker": "it",
-   "start": 18.521,
-   "end": 21.716,
+   "start": 19.819,
+   "end": 22.67,
    "file": "ent_02.wav"
   }
  ],
- "total": 30.553,
- "voice": "espeak-mbrola"
+ "total": 32.321,
+ "voice": "hq"
 }
