@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The camera in my brother's room had turned around. To face me.",
+   "start": 0.35,
+   "end": 3.589,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "nobody",
+   "text": "Nobody touched it. It turned on its own.",
+   "start": 4.039,
+   "end": 6.557,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "review",
+   "text": "So I checked the recording from earlier that night.",
+   "start": 7.007,
+   "end": 9.212,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "tall",
+   "text": "Something tall was standing over my bed while I slept.",
+   "start": 9.662,
+   "end": 12.375,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "hours",
+   "text": "For three hours. Just watching.",
+   "start": 12.825,
+   "end": 14.59,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "morning",
+   "text": "The next morning, my little brother asked me something.",
+   "start": 15.04,
+   "end": 17.971,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "That night, I put cameras in every room. Part three is the last one.",
+   "start": 21.841,
+   "end": 25.652,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "morning",
+   "text": "Who is the tall lady that tucks you in at night?",
+   "speaker": "kid",
+   "start": 18.421,
+   "end": 21.391,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 27.702,
+ "voice": "espeak-mbrola"
+}

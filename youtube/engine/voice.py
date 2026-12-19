@@ -26,9 +26,20 @@ def synth(text, path, creepy=False):
         subprocess.run(["python3", "-m", "piper", "-m", str(PIPER), "-f", str(raw), "--length-scale", "0.92"], input=text.encode(), check=True)
     else:
         subprocess.run(["espeak-ng", "-v", "mb-us2", "-s", str(130 if creepy else VS.get("speed", 158)), "-p", str(VS.get("pitch", 52)), "-w", str(raw), text], check=True)
-    if creepy:  # the thing in the mirror: slowed, pitched down, a whisper layer on top and a long cold echo
+    if creepy:  # character voices: "it" (deep layered whisper), "her" (breathy unsettling whisper), "kid" (a child)
         trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-        fc = (f"[0]{trim},aresample=48000,asplit=3[a][b][c];"
+        who = creepy if isinstance(creepy, str) else "it"
+        if who == "kid":
+            fc = (f"[0]{trim},aresample=48000,rubberband=pitch=1.32:formant=shifted,highpass=f=120,equalizer=f=3000:t=q:w=1:g=3,"
+                  "aecho=0.8:0.4:40|80:0.2|0.1,apad=pad_dur=0.4,loudnorm=I=-16:TP=-1.5[out]")
+        elif who == "her":
+            fc = (f"[0]{trim},aresample=48000,asplit=2[a][b];"
+                  "[a]rubberband=pitch=0.9:tempo=0.85,lowpass=f=5000[v];"
+                  "[b]rubberband=pitch=1.0:tempo=0.85,highpass=f=2500,volume=0.8[w];"
+                  "[v][w]amix=inputs=2:normalize=0,aecho=0.8:0.55:120|260|500:0.35|0.25|0.15,"
+                  "apad=pad_dur=0.7,acompressor=threshold=-22dB:ratio=4,loudnorm=I=-16:TP=-1.5[out]")
+        else:
+            fc = (f"[0]{trim},aresample=48000,asplit=3[a][b][c];"
               "[a]rubberband=pitch=0.72:tempo=0.9,lowpass=f=3200,volume=1.0[low];"
               "[b]rubberband=pitch=1.0:tempo=0.9,highpass=f=1800,volume=0.55[hi];"
               "[c]rubberband=pitch=0.5:tempo=0.9,lowpass=f=700,volume=0.5[sub];"
@@ -65,7 +76,7 @@ for i, line in enumerate(lines):
         if e["after"] != line["beat"]:
             continue
         pe = out / e["file"]
-        de = synth(e["text"], pe, creepy=True)
+        de = synth(e["text"], pe, creepy=e.get("speaker", "it"))
         extras.append({"after": e["after"], "text": e["text"], "speaker": e.get("speaker", "it"), "start": round(t, 3), "end": round(t + de, 3), "file": pe.name})
         t += de + GAP
 total = t + 1.6  # hold the last shot

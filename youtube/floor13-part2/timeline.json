@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I was trapped in an elevator, with something I could only see in the mirror.",
+   "start": 0.35,
+   "end": 3.778,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "dont",
+   "text": "I didn't turn around. I just stared at the floor.",
+   "start": 4.228,
+   "end": 7.059,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "breath",
+   "text": "I could feel it breathing on my neck. Cold. Slow.",
+   "start": 7.509,
+   "end": 10.559,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "count",
+   "text": "The lights flickered, and the screen started counting. Fourteen. Fifteen. Sixteen.",
+   "start": 13.797,
+   "end": 19.295,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "twelve",
+   "text": "My building only has twelve floors.",
+   "start": 19.745,
+   "end": 21.461,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "open",
+   "text": "At floor twenty, the elevator stopped. The doors opened.",
+   "start": 21.911,
+   "end": 25.134,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "hall",
+   "text": "A long hallway. And in every doorway, someone was standing. Facing the wall.",
+   "start": 25.584,
+   "end": 30.062,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then, all of them turned around. Part three, coming soon.",
+   "start": 30.512,
+   "end": 34.17,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "breath",
+   "text": "Don't turn around.",
+   "speaker": "it",
+   "start": 11.009,
+   "end": 13.347,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 36.22,
+ "voice": "espeak-mbrola"
+}
