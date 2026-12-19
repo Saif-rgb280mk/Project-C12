@@ -4,80 +4,80 @@
    "beat": "hook",
    "text": "This obby has a secret stage that nobody has ever found.",
    "start": 0.35,
-   "end": 3.121,
+   "end": 3.639,
    "file": "line_00.wav"
   },
   {
    "beat": "meet",
    "text": "Until Bloxy.",
-   "start": 3.441,
-   "end": 4.295,
+   "start": 3.959,
+   "end": 4.92,
    "file": "line_01.wav"
   },
   {
    "beat": "easy",
    "text": "Stage one. Easy jumps. Too easy.",
-   "start": 4.615,
-   "end": 7.072,
+   "start": 5.24,
+   "end": 7.303,
    "file": "line_02.wav"
   },
   {
    "beat": "strips",
    "text": "Stage four. Lava strips. Still easy.",
-   "start": 7.392,
-   "end": 10.185,
+   "start": 7.623,
+   "end": 9.704,
    "file": "line_03.wav"
   },
   {
    "beat": "vanish",
    "text": "Then, on stage five, the floors started vanishing.",
-   "start": 10.505,
-   "end": 13.364,
+   "start": 10.024,
+   "end": 12.825,
    "file": "line_04.wav"
   },
   {
    "beat": "rise",
    "text": "And behind him, the lava started rising.",
-   "start": 13.684,
-   "end": 16.015,
+   "start": 13.145,
+   "end": 15.45,
    "file": "line_05.wav"
   },
   {
    "beat": "run",
    "text": "He ran. Faster than ever.",
-   "start": 16.335,
-   "end": 17.969,
+   "start": 15.77,
+   "end": 17.131,
    "file": "line_06.wav"
   },
   {
    "beat": "spinner",
    "text": "The spinning bar. One jump. No second chances.",
-   "start": 18.289,
-   "end": 21.541,
+   "start": 17.451,
+   "end": 20.354,
    "file": "line_07.wav"
   },
   {
    "beat": "trophy",
    "text": "He made it. The gold trophy was right there.",
-   "start": 21.861,
-   "end": 24.295,
+   "start": 20.674,
+   "end": 22.928,
    "file": "line_08.wav"
   },
   {
    "beat": "door",
    "text": "But when he touched it, a secret door opened. Stage eleven.",
-   "start": 24.615,
-   "end": 28.133,
+   "start": 23.248,
+   "end": 26.554,
    "file": "line_09.wav"
   },
   {
    "beat": "end",
    "text": "Nobody has ever seen stage eleven. Should Bloxy go in? Wait for part two.",
-   "start": 28.453,
-   "end": 32.928,
+   "start": 26.874,
+   "end": 31.533,
    "file": "line_10.wav"
   }
  ],
- "total": 34.848,
- "voice": "espeak-mbrola"
+ "total": 33.453,
+ "voice": "hq"
 }

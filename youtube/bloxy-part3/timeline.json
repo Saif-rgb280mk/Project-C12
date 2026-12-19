@@ -4,80 +4,80 @@
    "beat": "hook",
    "text": "There was another Bloxy in stage eleven. And it had no face.",
    "start": 0.35,
-   "end": 3.769,
+   "end": 4.04,
    "file": "line_00.wav"
   },
   {
    "beat": "copy",
    "text": "It copied everything he did.",
-   "start": 4.089,
-   "end": 5.56,
+   "start": 4.361,
+   "end": 5.998,
    "file": "line_01.wav"
   },
   {
    "beat": "jump",
    "text": "When Bloxy jumped, it jumped.",
-   "start": 5.88,
-   "end": 8.053,
+   "start": 6.318,
+   "end": 7.911,
    "file": "line_02.wav"
   },
   {
    "beat": "stop",
    "text": "When Bloxy stopped, it stopped.",
-   "start": 8.373,
-   "end": 10.556,
+   "start": 8.231,
+   "end": 9.85,
    "file": "line_03.wav"
   },
   {
    "beat": "wave",
    "text": "So Bloxy tried a trick. He waved.",
-   "start": 10.876,
-   "end": 13.281,
+   "start": 10.17,
+   "end": 12.29,
    "file": "line_04.wav"
   },
   {
    "beat": "nowave",
    "text": "The copy did not wave back.",
-   "start": 13.601,
-   "end": 14.993,
+   "start": 12.61,
+   "end": 14.005,
    "file": "line_05.wav"
   },
   {
    "beat": "smile",
    "text": "Instead, a smile slowly appeared on its empty face.",
-   "start": 15.313,
-   "end": 18.256,
+   "start": 14.325,
+   "end": 17.351,
    "file": "line_06.wav"
   },
   {
    "beat": "walk",
    "text": "Then it started walking toward him.",
-   "start": 18.576,
-   "end": 20.463,
+   "start": 17.671,
+   "end": 19.367,
    "file": "line_07.wav"
   },
   {
    "beat": "fall",
    "text": "Bloxy jumped off the edge, into the dark.",
-   "start": 20.783,
-   "end": 23.066,
+   "start": 19.687,
+   "end": 22.044,
    "file": "line_08.wav"
   },
   {
    "beat": "land",
    "text": "He landed on something soft. Something warm.",
-   "start": 23.386,
-   "end": 26.255,
+   "start": 22.364,
+   "end": 25.038,
    "file": "line_09.wav"
   },
   {
    "beat": "end",
    "text": "What did Bloxy land on? Comment your guess, and wait for part four.",
-   "start": 26.575,
-   "end": 30.937,
+   "start": 25.358,
+   "end": 29.156,
    "file": "line_10.wav"
   }
  ],
- "total": 32.857,
- "voice": "espeak-mbrola"
+ "total": 31.076,
+ "voice": "hq"
 }
