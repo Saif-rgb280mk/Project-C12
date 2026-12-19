@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I leaned on a wall at work. And it wasn't there anymore.",
+   "start": 0.35,
+   "end": 3.179,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "fall",
+   "text": "I fell through, into a yellow room that went on forever.",
+   "start": 3.629,
+   "end": 6.309,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "hum",
+   "text": "The lights buzzed. The carpet was wet. It smelled like old rain.",
+   "start": 6.76,
+   "end": 10.584,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "walk",
+   "text": "I walked for hours. Every hallway looked exactly the same.",
+   "start": 11.034,
+   "end": 14.272,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "tape",
+   "text": "Then I found a camcorder on the floor. Still recording.",
+   "start": 14.722,
+   "end": 17.761,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "watch",
+   "text": "I pressed play. It showed me, walking down this exact hallway.",
+   "start": 18.211,
+   "end": 22.013,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "behind",
+   "text": "And in the video, something was following me.",
+   "start": 22.463,
+   "end": 24.62,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "I turned around. Stay tuned for part two.",
+   "start": 27.503,
+   "end": 30.002,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "behind",
+   "text": "Keep walking.",
+   "speaker": "it",
+   "start": 25.07,
+   "end": 27.053,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 32.052,
+ "voice": "espeak-mbrola"
+}

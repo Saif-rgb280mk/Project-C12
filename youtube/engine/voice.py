@@ -20,16 +20,24 @@ def synth(text, path, creepy=False):
     hq2, hq = HERE / "voice_hq2" / path.name, HERE / "voice_hq" / path.name
     if hq2.exists():
         hq = hq2
+    if creepy == "tv":   # the emergency broadcast voice is always the robotic one
+        hq = HERE / "__no_such_file__"
     if hq.exists():
         raw.write_bytes(hq.read_bytes())
     elif PIPER.exists():
         subprocess.run(["python3", "-m", "piper", "-m", str(PIPER), "-f", str(raw), "--length-scale", "0.92"], input=text.encode(), check=True)
     else:
-        subprocess.run(["espeak-ng", "-v", "mb-us2", "-s", str(130 if creepy else VS.get("speed", 158)), "-p", str(VS.get("pitch", 52)), "-w", str(raw), text], check=True)
+        if creepy == "tv":
+            subprocess.run(["espeak-ng", "-v", "mb-us1", "-s", "138", "-p", "38", "-w", str(raw), text], check=True)
+        else:
+            subprocess.run(["espeak-ng", "-v", "mb-us2", "-s", str(130 if creepy else VS.get("speed", 158)), "-p", str(VS.get("pitch", 52)), "-w", str(raw), text], check=True)
     if creepy:  # character voices: "it" (deep layered whisper), "her" (breathy unsettling whisper), "kid" (a child)
         trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
         who = creepy if isinstance(creepy, str) else "it"
-        if who == "kid":
+        if who == "tv":   # emergency broadcast: robotic, narrow TV speaker, a little crushed, a short room slap
+            fc = (f"[0]{trim},aresample=48000,highpass=f=280,lowpass=f=3300,acrusher=bits=10:mix=0.25,"
+                  "equalizer=f=1800:t=q:w=1:g=5,aecho=0.6:0.3:22|40:0.25|0.15,apad=pad_dur=0.3,loudnorm=I=-15:TP=-1.5[out]")
+        elif who == "kid":
             fc = (f"[0]{trim},aresample=48000,rubberband=pitch=1.32:formant=shifted,highpass=f=120,equalizer=f=3000:t=q:w=1:g=3,"
                   "aecho=0.8:0.4:40|80:0.2|0.1,apad=pad_dur=0.4,loudnorm=I=-16:TP=-1.5[out]")
         elif who == "her":

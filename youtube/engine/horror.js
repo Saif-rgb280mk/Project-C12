@@ -437,3 +437,56 @@ HW.drawContact = (t, o = {}) => {
   ctx.fillStyle = "#9a9aa8"; ctx.font = "400 46px DejaVu Sans"; ctx.fillText("mobile", W / 2, 960); ctx.fillText(o.number || "My Number", W / 2, 1030);
   ctx.textAlign = "left";
 };
+
+// ---- "Emergency Alert" world: bedroom + CRT TV, the front door peephole, the empty street, the kitchen ----------
+HW.eas = (g, w, h, t, lines, o = {}) => {   // draws an emergency broadcast screen onto any 2D context
+  if (o.bars) { const cols = ["#c0c0c0", "#c0c000", "#00c0c0", "#00c000", "#c000c0", "#c00000", "#0000c0"]; cols.forEach((c, i) => { g.fillStyle = c; g.fillRect(i * w / 7, 0, w / 7 + 1, h * 0.75); }); g.fillStyle = "#111"; g.fillRect(0, h * 0.75, w, h * 0.25); return; }
+  g.fillStyle = o.red ? "#5a0006" : "#00125a"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#c8001a"; g.fillRect(0, h * 0.08, w, h * 0.13);
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `900 ${Math.round(Math.min(h * 0.075, w * 0.06))}px "DejaVu Sans", sans-serif`;
+  g.fillText("EMERGENCY ALERT SYSTEM", w / 2, h * 0.145);
+  g.font = `800 ${Math.round(Math.min(h * 0.07, w * 0.075))}px "DejaVu Sans", sans-serif`;
+  lines.forEach((l, i) => g.fillText(l, w / 2, h * (0.34 + i * 0.1)));
+  // the crawl along the bottom
+  g.fillStyle = "#000"; g.fillRect(0, h * 0.84, w, h * 0.1); g.fillStyle = "#ffd21f"; g.textAlign = "left"; g.font = `700 ${Math.round(h * 0.055)}px "DejaVu Sans Mono", monospace`;
+  const crawl = o.crawl || "STAY INDOORS ... LOCK ALL DOORS ... DO NOT OPEN YOUR DOOR FOR ANYONE ... THIS IS NOT A TEST ... ";
+  const x = w - ((t * w * 0.35) % (g.measureText(crawl).width + w)); g.fillText(crawl, x, h * 0.89);
+  g.textAlign = "left";
+};
+HW.alertBuild = () => {
+  HW.build();
+  S.box.visible = false; S.mirror.visible = false;
+  // a CRT TV on the desk, facing into the room
+  const tv = new THREE.Group(); tv.position.set(-1.62, 0.78, -0.55); tv.rotation.y = Math.PI / 2; scene.add(tv);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.5, 0.48), new THREE.MeshStandardMaterial({ color: "#2a2a2c", roughness: 0.6 })); body.position.y = 0.25; body.castShadow = true; tv.add(body);
+  S.tvTex = HW.canvasTex(512, 384, () => {}); S.tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.375), new THREE.MeshBasicMaterial({ map: S.tvTex, toneMapped: false })); S.tvScreen.position.set(0, 0.26, 0.241); tv.add(S.tvScreen);
+  S.tvLight = new THREE.PointLight("#5a7aff", 0, 5, 1.5); S.tvLight.position.set(-1.0, 1.1, -0.55); scene.add(S.tvLight);
+  // mom, out in the hallway
+  S.mom = HW.person({ shirt: "#7a2026", pants: "#2a2a30", skin: "#d6b49a" }); S.mom.g.position.set(-1.2, 0, 3.75); S.mom.g.rotation.y = 0;
+  const hairM = new THREE.MeshStandardMaterial({ color: "#2a1a10", roughness: 1 });
+  for (let i = 0; i < 7; i++) { const a = -1.4 + i * 0.45; const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 0.03), hairM); h2.position.set(Math.sin(a) * 0.12, -0.12, Math.cos(a) * 0.1 + 0.03); h2.rotation.y = a; S.mom.head.add(h2); }
+  S.momLight = new THREE.PointLight("#ffd9b0", 0, 3.5, 1.6); S.momLight.position.set(-1.2, 2.1, 3.0); scene.add(S.momLight);
+  // the street outside (its own set, far away): houses with every door open
+  S.street = new THREE.Group(); S.street.position.set(60, 0, 0); scene.add(S.street); S.street.visible = false;
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(10, 60), new THREE.MeshStandardMaterial({ color: "#1c1c20", roughness: 0.9 })); road.rotation.x = -Math.PI / 2; road.position.set(0, 0, -10); S.street.add(road);
+  for (const side of [-1, 1]) for (let i = 0; i < 5; i++) {
+    const hx = side * 9, hz = 4 - i * 9; const house = new THREE.Group(); house.position.set(hx, 0, hz); house.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; S.street.add(house);
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(6, 3.2, 5), new THREE.MeshStandardMaterial({ color: ["#5a5048", "#4a5058", "#585048"][i % 3], roughness: 0.9 })); walls.position.y = 1.6; house.add(walls);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 1.8, 4), new THREE.MeshStandardMaterial({ color: "#2a2020" })); roof.rotation.y = Math.PI / 4; roof.position.y = 4.1; house.add(roof);
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.1), new THREE.MeshBasicMaterial({ color: "#000000" })); door.position.set(0, 1.05, 2.51); house.add(door);
+    const lit = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.7), new THREE.MeshBasicMaterial({ color: "#ffd27a" })); lit.position.set(1.8, 2.0, 2.51); house.add(lit);
+  }
+  for (let i = 0; i < 3; i++) { const l = new THREE.PointLight("#ffb46a", 3, 16, 1.6); l.position.set(i % 2 ? 4 : -4, 5, -i * 12); S.street.add(l); }
+  // the kitchen (its own set)
+  S.kitchen = new THREE.Group(); S.kitchen.position.set(80, 0, 0); scene.add(S.kitchen); S.kitchen.visible = false;
+  const kf = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ color: "#6a6660" })); kf.rotation.x = -Math.PI / 2; S.kitchen.add(kf);
+  const kw = new THREE.Mesh(new THREE.PlaneGeometry(8, 2.6), new THREE.MeshStandardMaterial({ color: "#8a8270" })); kw.position.set(0, 1.3, -2); S.kitchen.add(kw);
+  for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.6), new THREE.MeshStandardMaterial({ color: "#c8c0b0" })); c.position.set(-2.5 + i * 0.95, 0.45, -1.7); S.kitchen.add(c); }
+  const fridge = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.9, 0.7), new THREE.MeshStandardMaterial({ color: "#dcdcdc", metalness: 0.3 })); fridge.position.set(2.2, 0.95, -1.65); S.kitchen.add(fridge);
+  S.kitchenLight = new THREE.PointLight("#bcd0ff", 0, 7, 1.5); S.kitchenLight.position.set(80, 2.4, 0.5); scene.add(S.kitchenLight);
+};
+// the peephole: a round fisheye window into the hallway
+HW.peephole = () => {
+  ctx.save(); ctx.globalCompositeOperation = "destination-in"; const g = ctx.createRadialGradient(W / 2, H * 0.45, W * 0.3, W / 2, H * 0.45, W * 0.44); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.restore();
+};

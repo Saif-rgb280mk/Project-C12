@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I broke rule one. I looked at the camera in aisle four.",
+   "start": 0.35,
+   "end": 3.17,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "cam",
+   "text": "A tall woman was standing in the aisle. Facing the shelf. Not moving.",
+   "start": 3.62,
+   "end": 7.619,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "empty",
+   "text": "But when I looked down the real aisle, it was empty.",
+   "start": 8.069,
+   "end": 10.611,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "bell",
+   "text": "Then the door chimed. A customer walked in.",
+   "start": 11.061,
+   "end": 13.489,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "glass",
+   "text": "I checked the glass door. He had no reflection.",
+   "start": 13.94,
+   "end": 16.712,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "counter",
+   "text": "He put a bottle on the counter, and smiled.",
+   "start": 17.162,
+   "end": 19.265,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And I sold it to him. Biggest mistake of my life. Part three is the last one.",
+   "start": 24.12,
+   "end": 28.733,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "counter",
+   "text": "Just this, please. And your name.",
+   "speaker": "it",
+   "start": 19.715,
+   "end": 23.67,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.783,
+ "voice": "espeak-mbrola"
+}
