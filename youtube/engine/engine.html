@@ -221,9 +221,9 @@ function buildCaptions() {
   }
 }
 function drawCaption(t, hi) {
-  const c = CAP.find(c => t >= c.t0 && t < c.t1 + 0.12); if (!c) return;
+  const c = CAP.find(c => t >= c.t0 && t < c.t1 + 0.12 && !(c.extra && EP.hideExtraCaptions)); if (!c) return;
   const age = t - c.t0, pop = 1 + 0.18 * Math.max(0, 1 - age / 0.12);
-  ctx.save(); ctx.translate(W / 2 + (c.extra ? Math.sin(t * 70) * 5 : 0), H * 0.64 + (c.extra ? Math.cos(t * 53) * 4 : 0)); ctx.scale(pop, pop);
+  ctx.save(); ctx.translate(W / 2 + (c.extra ? Math.sin(t * 70) * 5 : 0), H * (EP.captionY ? EP.captionY(beats[beatAt(t)].beat, t) : 0.64) + (c.extra ? Math.cos(t * 53) * 4 : 0)); ctx.scale(pop, pop);
   ctx.font = c.extra ? `italic 700 96px "DejaVu Serif", serif` : `900 92px "DejaVu Sans", sans-serif`; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
   const parts = c.words.map(o => c.extra ? o.w : o.w.toUpperCase()), gap = 26, widths = parts.map(s => ctx.measureText(s).width), total = widths.reduce((a, b) => a + b, 0) + gap * (parts.length - 1);
   const sc = Math.min(1, (W - 120) / total); ctx.scale(sc, sc);
