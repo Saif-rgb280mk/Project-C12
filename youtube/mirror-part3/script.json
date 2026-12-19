@@ -40,5 +40,13 @@
       "beat": "end",
       "text": "Tonight, I'm breaking it. Part four."
     }
+  ],
+  "voices": [
+    {
+      "after": "photo",
+      "text": "You look so peaceful when you sleep.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
   ]
 }

@@ -15,7 +15,7 @@ PIPER = Path(__file__).parent / "voices" / "en_US-ryan-high.onnx"
 GAP = 0.32      # silence between lines
 LEAD = 0.35     # silence before the first line
 
-def synth(text, path):
+def synth(text, path, creepy=False):
     raw = path.with_suffix(".raw.wav")
     hq2, hq = HERE / "voice_hq2" / path.name, HERE / "voice_hq" / path.name
     if hq2.exists():
@@ -25,7 +25,19 @@ def synth(text, path):
     elif PIPER.exists():
         subprocess.run(["python3", "-m", "piper", "-m", str(PIPER), "-f", str(raw), "--length-scale", "0.92"], input=text.encode(), check=True)
     else:
-        subprocess.run(["espeak-ng", "-v", "mb-us2", "-s", str(VS.get("speed", 158)), "-p", str(VS.get("pitch", 52)), "-w", str(raw), text], check=True)
+        subprocess.run(["espeak-ng", "-v", "mb-us2", "-s", str(130 if creepy else VS.get("speed", 158)), "-p", str(VS.get("pitch", 52)), "-w", str(raw), text], check=True)
+    if creepy:  # the thing in the mirror: slowed, pitched down, a whisper layer on top and a long cold echo
+        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+        fc = (f"[0]{trim},aresample=48000,asplit=3[a][b][c];"
+              "[a]rubberband=pitch=0.72:tempo=0.9,lowpass=f=3200,volume=1.0[low];"
+              "[b]rubberband=pitch=1.0:tempo=0.9,highpass=f=1800,volume=0.55[hi];"
+              "[c]rubberband=pitch=0.5:tempo=0.9,lowpass=f=700,volume=0.5[sub];"
+              "[low][hi][sub]amix=inputs=3:normalize=0,aecho=0.8:0.5:90|210|420:0.35|0.22|0.12,"
+              "apad=pad_dur=0.6,acompressor=threshold=-20dB:ratio=4,loudnorm=I=-15:TP=-1.5[out]")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "1", str(path)], check=True)
+        raw.unlink()
+        with wave.open(str(path)) as w:
+            return w.getnframes() / w.getframerate()
     # clean up: 48 kHz mono, trim silence, a touch of warmth, even loudness
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
     if hq.exists():  # studio AI voice: natural pitch, just cleaned up and evened out
@@ -37,13 +49,20 @@ def synth(text, path):
     with wave.open(str(path)) as w:
         return w.getnframes() / w.getframerate()
 
-t = LEAD; timeline = []
+t = LEAD; timeline = []; extras = []
 for i, line in enumerate(lines):
     p = out / f"line_{i:02d}.wav"
     d = synth(line["text"], p)
     timeline.append({"beat": line["beat"], "text": line["text"], "start": round(t, 3), "end": round(t + d, 3), "file": p.name})
     t += d + GAP
+    for e in SCRIPT.get("voices", []):  # lines spoken by a character, right after this narrator line
+        if e["after"] != line["beat"]:
+            continue
+        pe = out / e["file"]
+        de = synth(e["text"], pe, creepy=True)
+        extras.append({"after": e["after"], "text": e["text"], "speaker": e.get("speaker", "it"), "start": round(t, 3), "end": round(t + de, 3), "file": pe.name})
+        t += de + GAP
 total = t + 1.6  # hold the last shot
-json.dump({"lines": timeline, "total": round(total, 3), "voice": "hq" if (HERE / "voice_hq").exists() else "piper" if PIPER.exists() else "espeak-mbrola"}, open(HERE / "timeline.json", "w"), indent=1)
+json.dump({"lines": timeline, "extras": extras, "total": round(total, 3), "voice": "hq" if (HERE / "voice_hq").exists() else "piper" if PIPER.exists() else "espeak-mbrola"}, open(HERE / "timeline.json", "w"), indent=1)
 print("voice:", "hq" if (HERE / "voice_hq").exists() else "espeak-mbrola", "total %.2fs" % total)
 for l in timeline: print("%5.2f-%5.2f %s" % (l["start"], l["end"], l["text"]))

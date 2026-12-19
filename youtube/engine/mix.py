@@ -148,7 +148,7 @@ for e in events:
 
 # ---- voice on top; duck the music under it
 duck = np.ones(N)
-for l in tl["lines"]:
+for l in tl["lines"] + tl.get("extras", []):
     with wave.open(str(HERE / "voice" / l["file"])) as w:
         v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16) / 32768
     add(v * 1.0, l["start"])
@@ -157,7 +157,7 @@ for l in tl["lines"]:
 duck = np.convolve(duck, np.ones(2400) / 2400, mode="same")
 # apply duck to music+sfx only: rebuild = voice is added after scaling previous mix
 voice = np.zeros(N)
-for l in tl["lines"]:
+for l in tl["lines"] + tl.get("extras", []):
     with wave.open(str(HERE / "voice" / l["file"])) as w:
         v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16) / 32768
     i = int(l["start"] * SR); voice[i:i + len(v)] += v[: N - i]

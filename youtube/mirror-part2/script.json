@@ -40,5 +40,19 @@
       "beat": "end",
       "text": "Part three. Don't look behind you."
     }
+  ],
+  "voices": [
+    {
+      "after": "knock",
+      "text": "Let me out.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    },
+    {
+      "after": "behind",
+      "text": "Your turn.",
+      "file": "ent_01.wav",
+      "speaker": "it"
+    }
   ]
 }

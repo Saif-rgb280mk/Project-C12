@@ -40,5 +40,13 @@
       "beat": "end",
       "text": "Now look at your screen. Is yours?"
     }
+  ],
+  "voices": [
+    {
+      "after": "smile",
+      "text": "Thank you for letting me out.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
   ]
 }

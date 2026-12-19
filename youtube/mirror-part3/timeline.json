@@ -1,0 +1,69 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I checked my order history. That's when it got worse.",
+   "start": 0.35,
+   "end": 3.211,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "app",
+   "text": "Order delivered. One mirror.",
+   "start": 3.531,
+   "end": 5.068,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "returned",
+   "text": "Return processed. One person.",
+   "start": 5.388,
+   "end": 7.393,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "reviews",
+   "text": "It had ten thousand reviews. Every single one was posted at three oh three A M.",
+   "start": 7.713,
+   "end": 11.982,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "said",
+   "text": "And every single one said the same thing. It's still watching.",
+   "start": 12.302,
+   "end": 15.698,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "bell",
+   "text": "Then my doorbell rang.",
+   "start": 16.018,
+   "end": 17.074,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "box2",
+   "text": "Another orange box. With my name on it.",
+   "start": 17.394,
+   "end": 19.668,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "photo",
+   "text": "Inside was a photo of me, sleeping. Taken from inside the mirror.",
+   "start": 19.988,
+   "end": 23.666,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Tonight, I'm breaking it. Part four.",
+   "start": 23.986,
+   "end": 26.236,
+   "file": "line_08.wav"
+  }
+ ],
+ "total": 28.156,
+ "voice": "espeak-mbrola"
+}

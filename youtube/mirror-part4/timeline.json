@@ -1,0 +1,69 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "This is the last video I will ever post about the mirror.",
+   "start": 0.35,
+   "end": 2.761,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "hammer",
+   "text": "At three oh two, I picked up a hammer.",
+   "start": 3.081,
+   "end": 4.993,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "smash",
+   "text": "One swing. The glass exploded.",
+   "start": 5.313,
+   "end": 7.41,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "shards",
+   "text": "Every piece showed a different version of me. And all of them were smiling.",
+   "start": 7.73,
+   "end": 11.377,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "dark",
+   "text": "Then the lights went out.",
+   "start": 11.697,
+   "end": 12.888,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "morning",
+   "text": "When I woke up, the mirror was gone. Like it was never there.",
+   "start": 13.208,
+   "end": 16.468,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "phone",
+   "text": "I opened my camera to film this for you.",
+   "start": 16.788,
+   "end": 18.619,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "smile",
+   "text": "I'm not smiling. But my reflection is.",
+   "start": 18.939,
+   "end": 21.371,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Now look at your screen. Is yours?",
+   "start": 21.691,
+   "end": 23.616,
+   "file": "line_08.wav"
+  }
+ ],
+ "total": 25.536,
+ "voice": "espeak-mbrola"
+}
