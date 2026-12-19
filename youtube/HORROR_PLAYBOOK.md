@@ -86,6 +86,21 @@ Treat exact numbers from blogs as rough: most come from creator-tool companies, 
 2. "Who Tucks You In at Night?" 😨 (Part 2) #shorts
 3. Every Camera Recorded Her at 2:14 AM (Part 3 FINAL) #shorts
 
+**Level 0 (Backrooms)**
+1. I Fell Through a Wall Into the Backrooms 😨 (Part 1) #shorts
+2. Rule #1 of the Backrooms: Don't Run (Part 2) #shorts
+3. I Escaped the Backrooms… or Did I? (Part 3 FINAL) #shorts
+
+**Emergency Alert**
+1. Every TV Turned On at 2 AM 📺 (Part 1) #shorts
+2. It Sounded EXACTLY Like My Mom… (Part 2) #shorts
+3. Would You Open the Door? (Part 3 FINAL) #shorts
+
+**Night Shift Rules**
+1. My Night Shift Job Came With Rules… 📜 (Part 1) #shorts
+2. He Had No Reflection (Part 2) #shorts
+3. The Store Burned Down in 2003… (Part 3 FINAL) #shorts
+
 **Description template:** "Part X of [Series] 👀 Watch all parts in order… if you dare. #horror #scarystory #horrorstory #creepy #shorts"
 
 ## Posting schedule: one full series per day (Amman time)
@@ -98,6 +113,21 @@ Post every part of a series on the same day, a few hours apart, so viewers who f
 | **Tue Dec 22** | Floor 13 | 4:00 pm | 6:30 pm | 9:00 pm | 11:00 pm |
 | **Wed Dec 23** | Unknown Number | 5:00 pm | 8:00 pm | 10:30 pm | |
 | **Thu Dec 24** | Camera 4 | 5:00 pm | 8:00 pm | 10:30 pm | |
+| **Fri Dec 25** | Level 0 (Backrooms) | 5:00 pm | 8:00 pm | 10:30 pm | |
+| **Sat Dec 26** | Emergency Alert | 5:00 pm | 8:00 pm | 10:30 pm | |
+| **Sun Dec 27** | Night Shift Rules | 5:00 pm | 8:00 pm | 10:30 pm | |
+
+## 9. Round 3 research: why these three series
+- **Backrooms / liminal spaces** are the biggest internet-horror trend going into 2026. Kane Parsons' Backrooms series became an A24 feature film, and liminal-space horror (empty offices, pools, hallways) keeps spreading. Everyone already knows the setting, so the hook needs no explaining.
+- **Analog horror / Emergency Alert (EAS)** works because the format feels real: a fake official broadcast, robotic voice, crawling text and rules ("do not open the door"). It is one of the best-known analog-horror formats.
+- **Rules horror** ("My job came with rules") builds suspense right away. Each rule is a promise that something will go wrong, so viewers stay to see which rule breaks. It also gets comments ("I would have broken rule 2").
+
+## 10. Retention lessons to use next (Round 3)
+- **Viewed vs. swiped away** in YouTube Studio is the first number to check. The decision happens in 1–2 seconds, so never open on a wide calm shot: open on the scariest frame (our 1-second cold open does this).
+- **Loops count as views** (since March 2025). Ending lines that lead back into the first line ("…and that's when the TV turned on.") get rewatches. Try this on the next series.
+- **Silence before scares:** cut all sound for half a second before a jump scare. The silence makes viewers lean in, then the sting hits harder. Keep jump scares rare (1 per part) so they still work.
+- **Low drones and clashing notes** (dissonance) under the narration feel uneasy without the viewer knowing why.
+- **Test one thing at a time** over 10–20 Shorts (title style, hook type, length) before deciding what works.
 
 Schedule them all at once in YouTube (Upload → Visibility → Schedule). Pin a comment on each part pointing to the next one, and put each series in its own playlist.
 
@@ -107,4 +137,5 @@ Schedule them all at once in YouTube (Upload → Visibility → Schedule). Pin a
 - [LBB – Horror sound design secrets](https://lbbonline.com/news/horror-sound-designs-secrets-how-audio-experts-craft-bone-chilling-scares) · [Scientific American – Horror music](https://www.scientificamerican.com/article/how-composers-make-horror-movie-music-sound-terrifying/) · [Atlas Obscura – Hidden sounds of horror](https://www.atlasobscura.com/articles/how-the-hidden-sounds-of-horror-movie-soundtracks-freak-you-out) · [Carleton – Terror in the quiet](https://carleton.ca/news/story/frightful-films-conjure-terror-quiet/)
 - [No Film School – Analog horror](https://nofilmschool.com/what-is-analog-horror) · [Backstage – Analog horror lessons](https://www.backstage.com/magazine/article/analog-horror-explained-examples-78326/) · [StudioBinder – Analog horror](https://www.studiobinder.com/blog/what-is-analog-horror-definition/)
 - [Uncanny valley (Wikipedia)](https://en.wikipedia.org/wiki/Uncanny_valley) · [PMC – Uncanny valley and facial expression](https://pmc.ncbi.nlm.nih.gov/articles/PMC4264966)
+- Round 3: [Analog horror media (Wikipedia)](https://en.wikipedia.org/wiki/List_of_analog_horror_media) · [Kane Parsons (Wikipedia)](https://en.wikipedia.org/wiki/Kane_Parsons) · [Horror trends 2026](https://blog.markwatsonbooks.com/blog/horror-trends-in-2026-whats-reshaping-the-genre) · [SCMP – Backrooms & Exit 8 liminal trend](https://www.scmp.com/lifestyle/entertainment/article/3355521/how-films-backrooms-and-exit-8-are-turning-liminal-spaces-horror-trend) · [AV Club – Liminal horror](https://www.avclub.com/liminal-horror-rise-internet-subgenre-backrooms-dream-pools-dreamcore-outwaters) · [No Film School – Backrooms explained](https://nofilmschool.com/backrooms-short-film-explained) · [Best analog horror series 2026](https://www.documentarytube.com/blog/25-best-analog-horror-series-on-youtube-ranked-2026/) · [Frontiers – Why we like horror](https://www.frontiersin.org/article/10.3389/fpsyg.2019.02298/full) · [BPS – The lure of horror](https://bps.org.uk/psychologist/lure-horror) · [Opus – Shorts hook formulas](https://www.opus.pro/blog/youtube-shorts-hook-formulas) · [Aibrify – Shorts retention curve](https://aibrify.com/en/blog/youtube-shorts-retention-curve-playbook) · [Heaven of Horror – Audio design](https://www.heavenofhorror.com/movies/how-audio-design-shapes-horror-experiences/)
 - [Typecast – Horror narration](https://typecast.ai/learn/horror-narration-scripts-pauses-voice-direction/) · [Tanya Eby – Tension in narration](https://tanyaeby.substack.com/p/how-to-create-tension-while-narrating)
