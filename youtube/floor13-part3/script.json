@@ -1,0 +1,52 @@
+{
+  "title": "Floor 13 (Part 3)",
+  "world": "elevator",
+  "music": "horror2",
+  "out": "Floor13_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "If you ever get stuck on floor twenty, don't look at the people in the doorways."
+    },
+    {
+      "beat": "looked",
+      "text": "I looked. They all had my face."
+    },
+    {
+      "beat": "close",
+      "text": "I hit the close button. Again, and again, and again."
+    },
+    {
+      "beat": "drop",
+      "text": "The elevator dropped. Floor after floor. In total darkness."
+    },
+    {
+      "beat": "lobby",
+      "text": "Then it stopped. Floor one. My lobby."
+    },
+    {
+      "beat": "ran",
+      "text": "I ran out, and swore I would never take that elevator again."
+    },
+    {
+      "beat": "note",
+      "text": "The next morning, there was a note taped to my door."
+    },
+    {
+      "beat": "text",
+      "text": "It said: you left something on floor thirteen."
+    },
+    {
+      "beat": "end",
+      "text": "Since then, my reflection has been one second late. Part four is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "text",
+      "text": "Come back up.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}
