@@ -14,5 +14,5 @@ export -f job; export CTA
   for p in 1 2 3 4; do echo "floor13-part$p Floor13_Part$p.mp4 $p 4 horror"; done
   for p in 1 2 3; do echo "unknown-part$p Unknown_Part$p.mp4 $p 3 horror"; done
   for p in 1 2 3; do echo "camera4-part$p Camera4_Part$p.mp4 $p 3 horror"; done
-} | xargs -P 4 -L 1 bash -c 'job "$@"' _
+} | xargs -P 2 -L 1 bash -c 'job "$@"' _
 echo ALL FINISHED
