@@ -72,12 +72,12 @@
   },
   {
    "beat": "end",
-   "text": "What did Bloxy land on? Comment your guess. Part four is the last one.",
+   "text": "What did Bloxy land on? Comment your guess, and wait for part four.",
    "start": 26.575,
-   "end": 31.269,
+   "end": 30.937,
    "file": "line_10.wav"
   }
  ],
- "total": 33.189,
+ "total": 32.857,
  "voice": "espeak-mbrola"
 }

@@ -72,12 +72,12 @@
   },
   {
    "beat": "end",
-   "text": "Nobody has ever seen stage eleven. Should Bloxy go in? Comment below.",
+   "text": "Nobody has ever seen stage eleven. Should Bloxy go in? Wait for part two.",
    "start": 28.453,
-   "end": 32.775,
+   "end": 32.928,
    "file": "line_10.wav"
   }
  ],
- "total": 34.695,
+ "total": 34.848,
  "voice": "espeak-mbrola"
 }
