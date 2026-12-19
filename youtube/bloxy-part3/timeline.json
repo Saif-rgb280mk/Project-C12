@@ -4,80 +4,81 @@
    "beat": "hook",
    "text": "There was another Bloxy in stage eleven. And it had no face.",
    "start": 0.35,
-   "end": 4.04,
+   "end": 3.862,
    "file": "line_00.wav"
   },
   {
    "beat": "copy",
    "text": "It copied everything he did.",
-   "start": 4.361,
-   "end": 5.998,
+   "start": 4.182,
+   "end": 5.818,
    "file": "line_01.wav"
   },
   {
    "beat": "jump",
    "text": "When Bloxy jumped, it jumped.",
-   "start": 6.318,
-   "end": 7.911,
+   "start": 6.138,
+   "end": 8.027,
    "file": "line_02.wav"
   },
   {
    "beat": "stop",
    "text": "When Bloxy stopped, it stopped.",
-   "start": 8.231,
-   "end": 9.85,
+   "start": 8.347,
+   "end": 10.2,
    "file": "line_03.wav"
   },
   {
    "beat": "wave",
    "text": "So Bloxy tried a trick. He waved.",
-   "start": 10.17,
-   "end": 12.29,
+   "start": 10.52,
+   "end": 12.938,
    "file": "line_04.wav"
   },
   {
    "beat": "nowave",
    "text": "The copy did not wave back.",
-   "start": 12.61,
-   "end": 14.005,
+   "start": 13.258,
+   "end": 14.872,
    "file": "line_05.wav"
   },
   {
    "beat": "smile",
    "text": "Instead, a smile slowly appeared on its empty face.",
-   "start": 14.325,
-   "end": 17.351,
+   "start": 15.192,
+   "end": 18.827,
    "file": "line_06.wav"
   },
   {
    "beat": "walk",
    "text": "Then it started walking toward him.",
-   "start": 17.671,
-   "end": 19.367,
+   "start": 19.147,
+   "end": 20.812,
    "file": "line_07.wav"
   },
   {
    "beat": "fall",
    "text": "Bloxy jumped off the edge, into the dark.",
-   "start": 19.687,
-   "end": 22.044,
+   "start": 21.132,
+   "end": 23.596,
    "file": "line_08.wav"
   },
   {
    "beat": "land",
    "text": "He landed on something soft. Something warm.",
-   "start": 22.364,
-   "end": 25.038,
+   "start": 23.916,
+   "end": 26.504,
    "file": "line_09.wav"
   },
   {
    "beat": "end",
    "text": "What did Bloxy land on? Comment your guess, and wait for part four.",
-   "start": 25.358,
-   "end": 29.156,
+   "start": 26.824,
+   "end": 31.0,
    "file": "line_10.wav"
   }
  ],
- "total": 31.076,
+ "extras": [],
+ "total": 32.92,
  "voice": "hq"
 }
