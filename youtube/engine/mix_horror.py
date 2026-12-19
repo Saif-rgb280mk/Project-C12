@@ -81,6 +81,13 @@ while t < T - 1:
         place(music, piano(f / 2), t, 0.06)
     t += 2.4 if k % 2 == 0 else 1.6; k += 1
 
+# world ambience
+world = SCRIPT.get("world", "horror")
+if world == "elevator":   # mains hum, fan, cable creaks
+    music += (np.sin(2 * np.pi * 60 * tt) * 0.5 + np.sin(2 * np.pi * 120 * tt) * 0.25) * 0.02 + smooth_noise(N, 12) * 0.05
+elif world == "cctv":     # tape hiss + a faint camera whine
+    music += np.diff(smooth_noise(N, 2), prepend=0) * 0.06 + np.sin(2 * np.pi * 15734 * tt) * 0.002 + np.sin(2 * np.pi * 50 * tt) * 0.008
+
 # ---------------------------------------------------------------- sound effects
 sfx = np.zeros(N)
 duck_music = np.ones(N)   # silence the music right before big scares
@@ -156,6 +163,45 @@ for e in events:
         n = int(0.3 * SR); place(sfx, rng.standard_normal(n) * np.exp(-ts(n) * 12), t, 0.6)
     elif kind == "ring":  # tinnitus after a loud hit
         n = int(3 * SR); place(sfx, np.sin(2 * np.pi * 4200 * ts(n)) * env(n, 0.3, 2.0), t, 0.02)
+    elif kind == "shepard":  # a tone that seems to rise forever (stacked octaves, fading in and out)
+        d = 4.0; n = int(d * SR); x = ts(n); sig = np.zeros(n)
+        for o in range(6):
+            pos = (o / 6 + x / d / 2) % 1.0; f = 55 * 2 ** (pos * 6); amp = np.sin(np.pi * pos) ** 2
+            sig += np.sin(2 * np.pi * np.cumsum(f) / SR) * amp
+        place(sfx, sig / 3 * np.minimum(1, x / 0.8) * (0.4 + 0.6 * x / d), t, 0.22)
+    elif kind == "breath":  # slow breathing close to the mic
+        for j in range(3):
+            n = int(1.1 * SR); x = ts(n); w = smooth_noise(n, 3) * 3
+            shape = np.sin(np.pi * x / 1.1) ** 3
+            place(sfx, lp(w, 0.35) * shape, t + j * 1.25, 0.18)
+    elif kind == "dread":  # felt more than heard
+        n = int(5 * SR); x = ts(n); place(sfx, np.sin(2 * np.pi * 29 * x) * np.sin(np.pi * x / 5) ** 2, t, 0.5)
+    elif kind == "tremolo":  # nervous string tremolo
+        n = int(3.5 * SR); x = ts(n); sig = sum(lp(np.sign(np.sin(2 * np.pi * f * x)), 0.15) for f in (220, 233.1, 311.1)) / 3
+        place(sfx, sig * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 14 * x))) * env(n, 0.8, 0.8), t, 0.12)
+    elif kind == "ding":
+        n = int(2.2 * SR); x = ts(n); place(sfx, (np.sin(2 * np.pi * 1318.5 * x) + 0.3 * np.sin(2 * np.pi * 2637 * x)) * np.exp(-x * 2.2), t, 0.25)
+    elif kind == "doors":  # elevator doors sliding
+        n = int(1.4 * SR); x = ts(n); w = lp(smooth_noise(n, 4) * 4, 0.2) * env(n, 0.15, 0.3) + np.sin(2 * np.pi * 90 * x) * 0.3 * env(n, 0.1, 0.2)
+        place(sfx, w, t, 0.3); place(sfx, np.sin(2 * np.pi * 70 * ts(int(0.2 * SR))) * np.exp(-ts(int(0.2 * SR)) * 20), t + 1.35, 0.5)
+    elif kind == "drop":  # elevator free fall: rushing air + a falling tone
+        n = int(3.0 * SR); x = ts(n); f = 400 * np.exp(-x * 0.9) + 40
+        place(sfx, smooth_noise(n, 3) * 3 * (x / 3) + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.4, t, 0.4)
+    elif kind == "beep":  # motion alert
+        for j in range(2):
+            n = int(0.12 * SR); place(sfx, np.sin(2 * np.pi * 2200 * ts(n)) * env(n, 0.005, 0.02), t + j * 0.18, 0.2)
+    elif kind == "steps":
+        for j in range(6):
+            n = int(0.12 * SR); x = ts(n); place(sfx, (np.sin(2 * np.pi * 85 * x) * np.exp(-x * 40) + smooth_noise(n, 3) * np.exp(-x * 60)), t + j * 0.55, 0.45 * (0.6 + 0.4 * j / 5))
+    elif kind == "unlock":
+        for off in (0, 0.09):
+            n = int(0.05 * SR); place(sfx, rng.standard_normal(n) * np.exp(-ts(n) * 150), t + off, 0.4)
+    elif kind == "buzz":
+        n = int(0.5 * SR); x = ts(n); place(sfx, np.sign(np.sin(2 * np.pi * 160 * x)) * 0.3 * env(n, 0.01, 0.05), t, 0.2); place(sfx, np.sign(np.sin(2 * np.pi * 160 * x)) * 0.3 * env(n, 0.01, 0.05), t + 0.7, 0.2)
+    elif kind == "flicker":
+        n = int(0.6 * SR); x = ts(n); place(sfx, np.sin(2 * np.pi * 120 * x) * (rng.random(n) > 0.4) * 0.5, t, 0.15)
+    elif kind == "static":
+        n = int(0.4 * SR); place(sfx, rng.standard_normal(n) * env(n, 0.005, 0.1), t, 0.22)
     elif kind == "birds":
         for j in range(8):
             n = int(0.18 * SR); x = ts(n); f = 3000 + 1200 * np.sin(x * 60)

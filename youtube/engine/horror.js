@@ -347,3 +347,43 @@ HW.cameraScreen = (on, sec = 0) => {
   g.strokeStyle = "#fff"; g.lineWidth = 8; g.beginPath(); g.arc(W2 / 2, H2 - 100, 52, 0, 7); g.stroke(); g.fillStyle = "#ff2a2a"; g.beginPath(); g.arc(W2 / 2, H2 - 100, 40, 0, 7); g.fill();
   S.camUI.needsUpdate = true;
 };
+
+// ---- CCTV / found footage ------------------------------------------------
+// a little brother asleep, a closet, the tall lady, and fixed security cameras in the room
+HW.cctvBuild = () => {
+  HW.build();
+  S.box.visible = false; renderer.toneMappingExposure = 2.4;
+  S.kid = HW.person({ shirt: "#5a6a8a", pants: "#3a4a6a" }); S.kid.g.scale.setScalar(0.62); S.kid.g.rotation.y = Math.PI; S.kid.g.position.set(1.0, 0.62, -1.55); S.kid.pose("bed", 0);
+  const wood = new THREE.MeshStandardMaterial({ color: "#3a2a1e", roughness: 0.7 });
+  S.closet = new THREE.Group(); scene.add(S.closet); S.closet.position.set(1.72, 0, 0.9);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.1, 1.1), wood); body.position.y = 1.05; body.castShadow = body.receiveShadow = true; S.closet.add(body);
+  S.closetDoor = new THREE.Group(); S.closetDoor.position.set(-0.28, 0, -0.55); S.closet.add(S.closetDoor);
+  const cd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 2.0, 0.54), wood); cd.position.set(0, 1.05, 0.27); S.closetDoor.add(cd);
+  S.lady = HW.figure(); S.lady.g.visible = false;
+  S.ladyFace = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.33), new THREE.MeshBasicMaterial({ map: HW.faceTexture(33) })); S.ladyFace.position.set(0, 2.28, -0.118); S.ladyFace.rotation.y = Math.PI; S.lady.g.add(S.ladyFace);
+  // long hair hanging down her back and sides
+  const hairM = new THREE.MeshStandardMaterial({ color: "#020202", roughness: 1 });
+  for (let i = 0; i < 9; i++) { const a = -1.2 + i * 0.3; const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.85, 0.02), hairM); h2.position.set(Math.sin(a) * 0.13, 1.95, Math.cos(a) * 0.1 + 0.02); h2.rotation.y = a; S.lady.g.add(h2); }
+  // the infrared light every cheap security camera has
+  S.ir = new THREE.PointLight("#ffffff", 0, 9, 1.4); scene.add(S.ir);
+};
+// fixed camera positions
+HW.CAMS = {
+  bed:    { pos: V(-1.8, 2.42, 2.25), look: V(0.8, 0.5, -1.2), fov: 78 },
+  door:   { pos: V(1.85, 2.42, -2.3), look: V(-0.9, 1.0, 1.9), fov: 78 },
+  closet: { pos: V(-1.8, 2.42, -2.3), look: V(1.2, 0.8, 0.6), fov: 74 },
+  hall:   { pos: V(-1.25, 2.3, 5.4), look: V(-1.2, 0.8, 2.6), fov: 70 },
+};
+// the security camera look on the 2D layer: timestamp, camera name, REC, motion box
+HW.cctvOverlay = (t, cam, clock, o = {}) => {
+  ctx.save(); ctx.font = "700 44px DejaVu Sans Mono"; ctx.fillStyle = "#f2f2f2"; ctx.shadowColor = "#000"; ctx.shadowBlur = 6;
+  ctx.fillText(cam, 60, 330); ctx.textAlign = "right"; ctx.fillText(clock, W - 60, 330);
+  ctx.textAlign = "left"; if (Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = "#ff2020"; ctx.beginPath(); ctx.arc(76, 392, 14, 0, 7); ctx.fill(); ctx.fillStyle = "#f2f2f2"; ctx.fillText("REC", 104, 408); }
+  ctx.font = "600 30px DejaVu Sans Mono"; ctx.fillText("IR ON", 60, H - 470);
+  if (o.motion) { ctx.strokeStyle = "#ff3030"; ctx.lineWidth = 6; const [x, y, w, h] = o.motion; ctx.strokeRect(x, y, w, h); ctx.fillStyle = "#ff3030"; ctx.font = "700 32px DejaVu Sans Mono"; ctx.fillText("MOTION", x, y - 14); }
+  ctx.restore();
+  // corner brackets
+  ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 5; const m = 40, L = 90;
+  for (const [x, y, dx, dy] of [[m, 260, 1, 1], [W - m, 260, -1, 1], [m, H - 400, 1, -1], [W - m, H - 400, -1, -1]]) { ctx.beginPath(); ctx.moveTo(x, y + dy * L); ctx.lineTo(x, y); ctx.lineTo(x + dx * L, y); ctx.stroke(); }
+};
+HW.clock = (base, t) => { const s = Math.floor(base + t); const hh = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = s % 60; return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")} AM`; };

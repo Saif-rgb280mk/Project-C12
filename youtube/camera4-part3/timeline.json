@@ -1,0 +1,79 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Every camera in the house recorded something at two fourteen.",
+   "start": 0.35,
+   "end": 3.158,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "cam1",
+   "text": "Camera one. The front door unlocked itself.",
+   "start": 3.608,
+   "end": 6.172,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "cam2",
+   "text": "Camera two. Footsteps on the stairs. Nobody there.",
+   "start": 6.622,
+   "end": 9.861,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "cam3",
+   "text": "Camera three. My brother's bed was empty.",
+   "start": 10.311,
+   "end": 12.713,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "cam4",
+   "text": "Camera four. My room. Me, asleep. And her, standing over me.",
+   "start": 13.163,
+   "end": 17.705,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "woke",
+   "text": "I woke up and stared at the corner. Nothing.",
+   "start": 18.155,
+   "end": 20.762,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "buzz",
+   "text": "Then my phone buzzed. Motion detected. Camera four.",
+   "start": 21.212,
+   "end": 24.55,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "screen",
+   "text": "On the screen, she was right next to me. Smiling into the camera.",
+   "start": 25.0,
+   "end": 28.798,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "end",
+   "text": "My brother is fine. He says she only wanted to babysit. Should I keep the cameras on? Comment below.",
+   "start": 31.51,
+   "end": 37.69,
+   "file": "line_08.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "screen",
+   "text": "Goodnight.",
+   "speaker": "her",
+   "start": 29.248,
+   "end": 31.06,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 39.74,
+ "voice": "espeak-mbrola"
+}
