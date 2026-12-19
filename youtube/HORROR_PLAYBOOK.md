@@ -39,7 +39,17 @@ Treat exact numbers from blogs as rough: most come from creator-tool companies, 
 - The uncanny valley: almost-human faces with wrong details unsettle us; fear lives in the eyes and upper face.
 - Used here: a smile that doesn't move the eyes, too-wide grins with too many teeth, hollow eye sockets with tiny pupils, a reflection that smiles when you don't. Jump-scare face flashes are scary without gore.
 
-## 7. Engagement
+## 7. Getting subscribers (where the "subscribe" goes)
+- **Never at the start**: asking before you've given anything hurts retention, and retention matters most.
+- **Max 2 prompts per Short.**
+- **Prompt 1, mid-video, right after a reveal** (the "peak moment", never on top of the scare itself): a small animated button tied to the series, "Don't miss Part 2", tapped by a hand, with a soft click. Visual only, so the story keeps flowing.
+- **Prompt 2, the end card** (reported as the strongest spot): after the narrator says "stay tuned for part X", the last frame holds and a big card says "SUBSCRIBE FOR PART X", with a tap, a bell and "Turn on notifications". Spoken and visual asks land together.
+- **Specific beats generic**: "for Part 2" instead of "subscribe for more".
+- **Safe zone**: centered, away from the bottom ~20% and right edge where YouTube's buttons sit.
+- **Cold open**: every video now opens with a 1-second flash-forward to its scariest reveal, then the story starts, so people stay to see how it gets there.
+- Series themselves convert well: viewers who land on Part 3 subscribe so they don't miss Part 4.
+
+## 8. Engagement
 - End with a question people want to answer: "Should Bloxy go in?", "Should I keep the cameras on?", "Season 2?".
 - Pin a comment pointing to the next part. Put each series in its own playlist.
 - Post consistently (one part a day) so viewers come back for the next part.
@@ -47,6 +57,12 @@ Treat exact numbers from blogs as rough: most come from creator-tool companies, 
 ---
 
 ## Titles (hook first, part number last)
+
+**Bloxy (Roblox story)**
+1. This Roblox Obby Has a Secret Stage… 😳 (Part 1) #shorts
+2. Never Go Through This Door in Roblox 😨 (Part 2) #shorts
+3. The Bloxy With NO FACE… 👤 (Part 3) #shorts
+4. The Ending Nobody Expected… 😱 (Part 4 FINAL) #shorts
 
 **The $1 Mirror**
 1. I Bought a $1 Mirror Online… Never Again 😨 (Part 1) #shorts
@@ -72,18 +88,21 @@ Treat exact numbers from blogs as rough: most come from creator-tool companies, 
 
 **Description template:** "Part X of [Series] 👀 Watch all parts in order… if you dare. #horror #scarystory #horrorstory #creepy #shorts"
 
-## Posting schedule (Amman time, one horror part per night at 9:30 pm)
-| Date | Video |
-|---|---|
-| Sat Dec 19 – Sun Dec 20 | Bloxy Parts 1–4 (as planned) |
-| Mon Dec 21 → Thu Dec 24 | The $1 Mirror, Parts 1 → 4 |
-| Fri Dec 25 → Mon Dec 28 | Floor 13, Parts 1 → 4 |
-| Tue Dec 29 → Thu Dec 31 | Unknown Number, Parts 1 → 3 |
-| Fri Jan 1 → Sun Jan 3 | Camera 4, Parts 1 → 3 |
+## Posting schedule: one full series per day (Amman time)
+Post every part of a series on the same day, a few hours apart, so viewers who find Part 1 can binge the rest.
 
-Schedule them all at once in YouTube (Upload → Visibility → Schedule). After the first week, check YouTube Studio → Analytics → "When your viewers are on YouTube" and move the time if needed.
+| Day | Series | Part 1 | Part 2 | Part 3 | Part 4 |
+|---|---|---|---|---|---|
+| **Sun Dec 20** | Bloxy (Roblox) | 2:00 pm | 4:00 pm | 6:00 pm | 8:00 pm |
+| **Mon Dec 21** | The $1 Mirror | 4:00 pm | 6:30 pm | 9:00 pm | 11:00 pm |
+| **Tue Dec 22** | Floor 13 | 4:00 pm | 6:30 pm | 9:00 pm | 11:00 pm |
+| **Wed Dec 23** | Unknown Number | 5:00 pm | 8:00 pm | 10:30 pm | |
+| **Thu Dec 24** | Camera 4 | 5:00 pm | 8:00 pm | 10:30 pm | |
+
+Schedule them all at once in YouTube (Upload → Visibility → Schedule). Pin a comment on each part pointing to the next one, and put each series in its own playlist.
 
 ## Sources
+- [Virvid – Turning Shorts views into subscribers](https://virvid.ai/blog/turning-shorts-views-into-subscribers-2026) · [TryMyPost – Shorts end screen strategy](https://www.trymypost.com/blog/youtube-shorts-end-screen-strategy-2026) · [YTShark – Shorts viewers to subscribers](https://ytshark.com/youtube-shorts-viewers-to-subscribers/) · [CapCut – Subscribers on Shorts](https://www.capcut.com/resource/how-to-get-subscribers-on-youtube-shorts) · [Metricool – Grow on YouTube](https://metricool.com/how-to-grow-on-youtube/)
 - [vidIQ – Shorts algorithm](https://vidiq.com/blog/post/youtube-shorts-algorithm/) · [vidIQ – Hooks](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/) · [EasyViral – 500 viral faceless Shorts](https://easyviral.ai/blog/we-analyzed-500-viral-faceless-shorts) · [Fluxnote – Horror Shorts ideas](https://fluxnote.io/guides/horror-youtube-shorts-ideas)
 - [LBB – Horror sound design secrets](https://lbbonline.com/news/horror-sound-designs-secrets-how-audio-experts-craft-bone-chilling-scares) · [Scientific American – Horror music](https://www.scientificamerican.com/article/how-composers-make-horror-movie-music-sound-terrifying/) · [Atlas Obscura – Hidden sounds of horror](https://www.atlasobscura.com/articles/how-the-hidden-sounds-of-horror-movie-soundtracks-freak-you-out) · [Carleton – Terror in the quiet](https://carleton.ca/news/story/frightful-films-conjure-terror-quiet/)
 - [No Film School – Analog horror](https://nofilmschool.com/what-is-analog-horror) · [Backstage – Analog horror lessons](https://www.backstage.com/magazine/article/analog-horror-explained-examples-78326/) · [StudioBinder – Analog horror](https://www.studiobinder.com/blog/what-is-analog-horror-definition/)

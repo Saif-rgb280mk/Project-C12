@@ -208,7 +208,7 @@ for e in events:
             place(sfx, np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.01, 0.08), t + j * 0.35 + rng.random() * 0.2, 0.05)
 
 duck_music = np.convolve(duck_music, np.ones(2400) / 2400, mode="same")
-bed = reverb(music * duck_music + sfx, 2.8, 0.32)
+bed = reverb(music * 1.3 * duck_music + sfx * 1.5, 2.8, 0.32)  # music and sound effects up front, as in the playbook
 
 # ---------------------------------------------------------------- voices
 voice = np.zeros(N); duck = np.ones(N)
@@ -218,7 +218,7 @@ for l in tl["lines"] + tl.get("extras", []):
     if l in tl.get("extras", []):
         v = reverb(np.concatenate([v, np.zeros(SR)]), 2.0, 0.45)
     place(voice, v, l["start"], 1.0)
-    a, b = int(l["start"] * SR), int(l["end"] * SR); duck[max(0, a - 2400):b + 4800] = 0.5
+    a, b = int(l["start"] * SR), int(l["end"] * SR); duck[max(0, a - 2400):b + 4800] = 0.6
 duck = np.convolve(duck, np.ones(2400) / 2400, mode="same")
 voice = reverb(voice, 0.9, 0.08)  # a little room around the narrator
 
