@@ -387,3 +387,53 @@ HW.cctvOverlay = (t, cam, clock, o = {}) => {
   for (const [x, y, dx, dy] of [[m, 260, 1, 1], [W - m, 260, -1, 1], [m, H - 400, 1, -1], [W - m, H - 400, -1, -1]]) { ctx.beginPath(); ctx.moveTo(x, y + dy * L); ctx.lineTo(x, y); ctx.lineTo(x + dx * L, y); ctx.stroke(); }
 };
 HW.clock = (base, t) => { const s = Math.floor(base + t); const hh = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = s % 60; return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")} AM`; };
+
+// ---- screenlife: a full-screen phone UI drawn on the 2D layer -----------------
+// msgs: [{ from: "them" | "me", text, at, img }] (img: a canvas). Shows the ones whose time has come.
+HW.drawChat = (t, msgs, o = {}) => {
+  const top = 0, P = 60;
+  ctx.fillStyle = "#0b0b0e"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#17171c"; ctx.fillRect(0, 0, W, 400);
+  ctx.fillStyle = "#f2f2f2"; ctx.font = "600 40px DejaVu Sans"; ctx.fillText("3:03", P, 300 - 160);
+  ctx.textAlign = "center"; ctx.fillStyle = "#3a3a44"; ctx.beginPath(); ctx.arc(W / 2, 290, 46, 0, 7); ctx.fill();
+  ctx.fillStyle = "#9a9aa8"; ctx.font = "700 46px DejaVu Sans"; ctx.fillText("?", W / 2, 306);
+  ctx.fillStyle = "#f2f2f2"; ctx.font = "600 40px DejaVu Sans"; ctx.fillText(o.header || "Unknown", W / 2, 378); ctx.textAlign = "left";
+  // bubbles from the bottom up
+  const shown = msgs.filter(m => t >= m.at); let y = H - 520 - (o.typing ? 130 : 0);
+  ctx.font = "500 56px DejaVu Sans";
+  const wrap = (txt, maxW) => { const words = txt.split(" "), lines = []; let cur = ""; for (const w of words) { const test = cur ? cur + " " + w : w; if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test; } lines.push(cur); return lines; };
+  for (let i = shown.length - 1; i >= 0 && y > 700; i--) {
+    const m = shown[i], age = t - m.at, pop = Math.min(1, age / 0.18), me = m.from === "me";
+    let bw, bh, lines = [];
+    if (m.img) { bw = 520; bh = 700; } else { lines = wrap(m.text, 760); bw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 80; bh = lines.length * 72 + 52; }
+    const x = me ? W - P - bw : P; y -= bh;
+    ctx.save(); ctx.translate(x + (me ? bw : 0), y + bh); ctx.scale(0.6 + 0.4 * pop, 0.6 + 0.4 * pop); ctx.translate(-(x + (me ? bw : 0)), -(y + bh)); ctx.globalAlpha = pop;
+    ctx.fillStyle = me ? "#2f7bf6" : "#2a2a31"; ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 40); ctx.fill();
+    if (m.img) { ctx.drawImage(m.img, x + 14, y + 14, bw - 28, bh - 28); }
+    else { ctx.fillStyle = "#f6f6f6"; lines.forEach((l, k) => ctx.fillText(l, x + 40, y + 76 + k * 72)); }
+    ctx.restore(); y -= 26;
+    if (i === shown.length - 1 && m.read) { ctx.fillStyle = "#7a7a88"; ctx.font = "400 30px DejaVu Sans"; ctx.fillText("Read 3:03 AM", W - P - 210, y + bh + 70); ctx.font = "500 56px DejaVu Sans"; }
+  }
+  if (o.typing) { const x = P, yy = H - 640; ctx.fillStyle = "#2a2a31"; ctx.beginPath(); ctx.roundRect(x, yy, 170, 100, 50); ctx.fill(); for (let k = 0; k < 3; k++) { ctx.fillStyle = `rgba(200,200,210,${0.35 + 0.65 * Math.max(0, Math.sin(t * 6 - k * 0.8))})`; ctx.beginPath(); ctx.arc(x + 48 + k * 37, yy + 50, 13, 0, 7); ctx.fill(); } }
+  if (o.banner) { ctx.fillStyle = "rgba(200,30,40,0.95)"; ctx.beginPath(); ctx.roundRect(P, 560, W - 2 * P, 110, 30); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "700 44px DejaVu Sans"; ctx.textAlign = "center"; ctx.fillText(o.banner, W / 2, 630); ctx.textAlign = "left"; }
+  // the text box
+  ctx.fillStyle = "#17171c"; ctx.fillRect(0, H - 470, W, 470); ctx.fillStyle = "#24242b"; ctx.beginPath(); ctx.roundRect(P, H - 440, W - 2 * P - 120, 96, 48); ctx.fill();
+  ctx.fillStyle = "#6c6c78"; ctx.font = "400 40px DejaVu Sans"; ctx.fillText("Text message", P + 40, H - 378); ctx.fillStyle = "#2f7bf6"; ctx.beginPath(); ctx.arc(W - P - 48, H - 392, 44, 0, 7); ctx.fill();
+};
+HW.drawCall = (t, o = {}) => {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1a1420"); g.addColorStop(1, "#050507"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = "center"; ctx.fillStyle = "#3a3a44"; ctx.beginPath(); ctx.arc(W / 2, 640, 130, 0, 7); ctx.fill(); ctx.fillStyle = "#9a9aa8"; ctx.font = "700 130px DejaVu Sans"; ctx.fillText("?", W / 2, 685);
+  ctx.fillStyle = "#f2f2f2"; ctx.font = "600 72px DejaVu Sans"; ctx.fillText(o.name || "Unknown", W / 2, 900);
+  ctx.fillStyle = "#a0a0b0"; ctx.font = "400 44px DejaVu Sans"; ctx.fillText(o.connected ? "00:0" + Math.floor(o.sec || 0) : "incoming call…", W / 2, 975);
+  if (!o.connected) { const pulse = 1 + 0.08 * Math.sin(t * 8); for (const [x, c] of [[W * 0.28, "#e5484d"], [W * 0.72, "#30a46c"]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, H - 640, 95 * (c === "#30a46c" ? pulse : 1), 0, 7); ctx.fill(); } }
+  else { ctx.fillStyle = "#e5484d"; ctx.beginPath(); ctx.arc(W / 2, H - 640, 95, 0, 7); ctx.fill(); }
+  ctx.textAlign = "left";
+};
+HW.drawContact = (t, o = {}) => {
+  ctx.fillStyle = "#0b0b0e"; ctx.fillRect(0, 0, W, H); ctx.textAlign = "center";
+  ctx.fillStyle = "#3a5a8a"; ctx.beginPath(); ctx.arc(W / 2, 600, 150, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "700 130px DejaVu Sans"; ctx.fillText(o.initial || "M", W / 2, 645);
+  const reveal = o.reveal == null ? 1 : o.reveal;
+  ctx.fillStyle = "#f2f2f2"; ctx.font = "700 92px DejaVu Sans"; ctx.globalAlpha = reveal; ctx.fillText(o.name || "Me", W / 2, 880); ctx.globalAlpha = 1;
+  ctx.fillStyle = "#9a9aa8"; ctx.font = "400 46px DejaVu Sans"; ctx.fillText("mobile", W / 2, 960); ctx.fillText(o.number || "My Number", W / 2, 1030);
+  ctx.textAlign = "left";
+};
