@@ -40,7 +40,7 @@ window.EP = {
     // "me" in the reflection / in the selfie camera
     const selfie = name === "phone" || name === "smile" || (TL.extras && TL.extras[0] && t >= TL.extras[0].start && !after(t, "end"));
     S.me.g.visible = !morning || selfie; S.me.pose("standing");
-    if (selfie) { S.me.g.position.set(1.0, -0.15, 0.95); S.me.g.rotation.y = Math.PI; }
+    if (selfie) { S.me.g.position.set(1.0, -0.15, 0.95); S.me.g.rotation.y = 0; }
     const grin = after(t, "smile") ? Math.min(1, local(t, "smile") * 1.6) : 0; S.me.drawFace(grin, grin > 0.5);
     S.phone.visible = selfie; S.phoneLight.intensity = selfie ? 0.6 : 0; if (!selfie) HW.cameraScreen(false);
     if (selfie) {
