@@ -10,12 +10,12 @@ YT = Path(__file__).resolve().parent.parent
 REPO = YT.parent
 todo = list(sys.argv[1:])
 running = {}
-MAX = 3
+MAX = 2
 
 
 def expected(folder):
     s = json.loads((YT / folder / "script.json").read_text())
-    return len(s["lines"]) + len(s.get("voices", []))
+    return len(s["lines"]) + len([v for v in s.get("voices", []) if v.get("speaker") != "tv"])
 
 
 def have(folder):
@@ -27,10 +27,16 @@ def pull():
     subprocess.run(["git", "-C", str(REPO), "pull", "-q", "--no-rebase", "--no-edit", "origin", "claude/website-app-idea-2pu8ao"], capture_output=True)
 
 
+def part_of(folder):  # "level0-part2" -> "2 3"
+    base, n = folder.rsplit("-part", 1)
+    return f"{n} {len(list(YT.glob(base + '-part*')))}"
+
+
 def start(folder):
     out = json.loads((YT / folder / "script.json").read_text())["out"]
     cmd = (f"cd {YT} && python3 engine/voice.py {folder} > /dev/null && cd engine && node render.js ../{folder} > /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1 "
-           f"&& python3 mix_horror.py ../{folder} >> /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1")
+           f"&& python3 mix_horror.py ../{folder} >> /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1 "
+           f"&& cd .. && python3 engine/post.py {folder} {out} {part_of(folder)} /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/cta >> /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1 && rm -f {folder}/_post_* {folder}/post_audio*.wav")
     running[folder] = (subprocess.Popen(["bash", "-c", cmd]), out)
 
 

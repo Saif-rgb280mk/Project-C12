@@ -100,7 +100,7 @@ class Reflector extends Mesh {
 			virtualCamera.up.applyMatrix4( rotationMatrix );
 			virtualCamera.up.reflect( normal );
 			virtualCamera.lookAt( target );
-			virtualCamera.layers.mask = camera.layers.mask | 2; // also show reflection-only objects (layer 1)
+			virtualCamera.layers.mask = (camera.layers.mask | 2) & ~8;  // layer 3 = things with no reflection // also show reflection-only objects (layer 1)
 
 			virtualCamera.far = camera.far; // Used in WebGLBackground
 

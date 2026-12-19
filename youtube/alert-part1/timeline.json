@@ -1,0 +1,74 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "At two A M, every TV in my house turned on by itself.",
+   "start": 0.35,
+   "end": 3.221,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "alert",
+   "text": "It was an emergency alert. The beeping was so loud.",
+   "start": 3.671,
+   "end": 6.261,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "alone",
+   "text": "I was home alone. My parents were at a wedding.",
+   "start": 13.035,
+   "end": 15.609,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "text",
+   "text": "Then my phone buzzed. A text from my mom.",
+   "start": 16.059,
+   "end": 18.602,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "knock",
+   "text": "Then someone knocked on the front door. Three times.",
+   "start": 23.957,
+   "end": 26.863,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And the TV said one more thing. Stay tuned for part two.",
+   "start": 27.313,
+   "end": 30.525,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "alert",
+   "text": "This is not a test. Stay inside. Lock your doors. Do not open them for anyone.",
+   "speaker": "tv",
+   "start": 6.711,
+   "end": 12.585,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "text",
+   "text": "We're home early, sweetie. Open the door.",
+   "speaker": "her",
+   "start": 19.052,
+   "end": 23.507,
+   "file": "ent_01.wav"
+  },
+  {
+   "after": "end",
+   "text": "If they knock, they are not your family.",
+   "speaker": "tv",
+   "start": 30.975,
+   "end": 33.252,
+   "file": "ent_02.wav"
+  }
+ ],
+ "total": 35.302,
+ "voice": "espeak-mbrola"
+}
