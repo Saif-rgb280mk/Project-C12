@@ -4,56 +4,56 @@
    "beat": "hook",
    "text": "I put a camera in my little brother's room. Now I wish I hadn't.",
    "start": 0.35,
-   "end": 3.496,
+   "end": 4.058,
    "file": "line_00.wav"
   },
   {
    "beat": "setup",
    "text": "Our parents were away, so I was babysitting for the weekend.",
-   "start": 3.946,
-   "end": 6.9,
+   "start": 4.508,
+   "end": 7.554,
    "file": "line_01.wav"
   },
   {
    "beat": "normal",
    "text": "Night one. Camera four. Everything looked normal.",
-   "start": 7.35,
-   "end": 10.466,
+   "start": 8.004,
+   "end": 11.891,
    "file": "line_02.wav"
   },
   {
    "beat": "door",
    "text": "At two fourteen A M, his door opened. By itself.",
-   "start": 10.916,
-   "end": 13.848,
+   "start": 12.341,
+   "end": 15.879,
    "file": "line_03.wav"
   },
   {
    "beat": "motion",
    "text": "Nobody came in. But the motion alert kept going off.",
-   "start": 14.298,
-   "end": 17.338,
+   "start": 16.329,
+   "end": 19.559,
    "file": "line_04.wav"
   },
   {
    "beat": "closer",
    "text": "Every time the camera glitched, something by the closet was closer to his bed.",
-   "start": 22.131,
-   "end": 26.154,
+   "start": 23.087,
+   "end": 27.195,
    "file": "line_05.wav"
   },
   {
    "beat": "ran",
    "text": "I ran to his room. He was fast asleep. Nothing was there.",
-   "start": 26.604,
-   "end": 30.168,
+   "start": 27.645,
+   "end": 32.42,
    "file": "line_06.wav"
   },
   {
    "beat": "end",
    "text": "When I looked back at my phone, camera four was looking at me. Stay tuned for part two.",
-   "start": 30.618,
-   "end": 35.371,
+   "start": 32.87,
+   "end": 38.298,
    "file": "line_07.wav"
   }
  ],
@@ -62,11 +62,11 @@
    "after": "motion",
    "text": "Shhh. He's sleeping.",
    "speaker": "her",
-   "start": 17.788,
-   "end": 21.681,
+   "start": 20.009,
+   "end": 22.637,
    "file": "ent_00.wav"
   }
  ],
- "total": 37.421,
- "voice": "espeak-mbrola"
+ "total": 40.348,
+ "voice": "hq"
 }
