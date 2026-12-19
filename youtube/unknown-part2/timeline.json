@@ -4,42 +4,42 @@
    "beat": "hook",
    "text": "The unknown number texted me again, while something knocked inside my closet.",
    "start": 0.35,
-   "end": 4.354,
+   "end": 5.266,
    "file": "line_00.wav"
   },
   {
    "beat": "block",
    "text": "I blocked the number. Two seconds later, a new text.",
-   "start": 4.804,
-   "end": 8.046,
+   "start": 5.716,
+   "end": 9.844,
    "file": "line_01.wav"
   },
   {
    "beat": "photo",
    "text": "It sent a photo. Of me. Holding my phone. Right now.",
-   "start": 11.613,
-   "end": 15.421,
+   "start": 13.339,
+   "end": 17.769,
    "file": "line_02.wav"
   },
   {
    "beat": "angle",
    "text": "It was taken from inside the closet. Through the gap in the door.",
-   "start": 15.871,
-   "end": 19.2,
+   "start": 18.219,
+   "end": 22.665,
    "file": "line_03.wav"
   },
   {
    "beat": "call",
    "text": "Then my phone started ringing. Unknown number.",
-   "start": 19.65,
-   "end": 22.166,
+   "start": 23.115,
+   "end": 25.979,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "I answered. And I heard my own voice. Part three is the last one.",
-   "start": 22.616,
-   "end": 26.203,
+   "start": 26.429,
+   "end": 32.007,
    "file": "line_05.wav"
   }
  ],
@@ -48,19 +48,19 @@
    "after": "block",
    "text": "blocking me won't help.",
    "speaker": "it",
-   "start": 8.496,
-   "end": 11.163,
+   "start": 10.294,
+   "end": 12.889,
    "file": "ent_00.wav"
   },
   {
    "after": "end",
    "text": "hi. it's me. open the closet.",
    "speaker": "it",
-   "start": 26.653,
-   "end": 29.516,
+   "start": 32.457,
+   "end": 36.965,
    "file": "ent_01.wav"
   }
  ],
- "total": 31.566,
- "voice": "espeak-mbrola"
+ "total": 39.015,
+ "voice": "hq"
 }
