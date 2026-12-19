@@ -1,0 +1,50 @@
+{
+  "title": "Emergency Alert (Part 2)",
+  "world": "alert",
+  "music": "horror2",
+  "out": "Alert_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The thing outside my door sounded exactly like my mom."
+    },
+    {
+      "beat": "voice",
+      "text": "It kept calling my name, over and over."
+    },
+    {
+      "beat": "peep",
+      "text": "I looked through the peephole. It was her. Same coat. Same smile."
+    },
+    {
+      "beat": "tv2",
+      "text": "Then the TV changed again."
+    },
+    {
+      "beat": "smile",
+      "text": "When I looked back, her smile was wider. Way too wide."
+    },
+    {
+      "beat": "call",
+      "text": "Then my phone rang. It was my mom. The real one. Still at the wedding."
+    },
+    {
+      "beat": "end",
+      "text": "So who was knocking? Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "voice",
+      "text": "Sweetie, please. It's so cold out here.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    },
+    {
+      "after": "tv2",
+      "text": "Do not look at them. They are learning your face.",
+      "file": "ent_01.wav",
+      "speaker": "tv"
+    }
+  ]
+}

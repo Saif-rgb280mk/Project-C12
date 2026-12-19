@@ -1,0 +1,50 @@
+{
+  "title": "Emergency Alert (Part 3)",
+  "world": "alert",
+  "music": "horror2",
+  "out": "Alert_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "This is the last emergency alert I ever got."
+    },
+    {
+      "beat": "quiet",
+      "text": "At four A M, the knocking stopped. Everything went quiet."
+    },
+    {
+      "beat": "tv3",
+      "text": "The TV came back on. One last message."
+    },
+    {
+      "beat": "open",
+      "text": "I opened the door. The street was empty. And every house had its door open."
+    },
+    {
+      "beat": "home",
+      "text": "My parents came home in the morning. They hugged me. Everything was normal."
+    },
+    {
+      "beat": "kitchen",
+      "text": "But that night, I saw my mom in the kitchen. Smiling at the wall. For hours."
+    },
+    {
+      "beat": "end",
+      "text": "She hasn't blinked since. Would you have opened the door? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "tv3",
+      "text": "The event is over. You may now open your doors.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    },
+    {
+      "after": "kitchen",
+      "text": "Goodnight, sweetie.",
+      "file": "ent_01.wav",
+      "speaker": "her"
+    }
+  ]
+}
