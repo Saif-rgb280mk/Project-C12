@@ -82,14 +82,15 @@ while t < t_door:
     t += step
     i += 1
 # fade the beat out into the door, then a low mysterious drone
-fade = int(0.4 * SR); jd = int(t_door * SR)
-music[jd - fade:jd] *= np.linspace(1, 0, fade)
-music[jd:] = 0
-dl = N - jd
-tt = np.arange(dl) / SR
-drone = (np.sin(2 * np.pi * 55 * tt) * 0.25 + np.sin(2 * np.pi * 82.4 * tt + np.sin(tt * 0.7)) * 0.15 + np.sin(2 * np.pi * 110.3 * tt) * 0.08)
-drone *= np.minimum(1, tt / 1.2) * 0.6
-music[jd:] += drone
+if STYLE == "chiptune":
+    fade = int(0.4 * SR); jd = int(t_door * SR)
+    music[jd - fade:jd] *= np.linspace(1, 0, fade)
+    music[jd:] = 0
+    dl = N - jd
+    tt = np.arange(dl) / SR
+    drone = (np.sin(2 * np.pi * 55 * tt) * 0.25 + np.sin(2 * np.pi * 82.4 * tt + np.sin(tt * 0.7)) * 0.15 + np.sin(2 * np.pi * 110.3 * tt) * 0.08)
+    drone *= np.minimum(1, tt / 1.2) * 0.6
+    music[jd:] += drone
 if STYLE == "horror":
     tt = np.arange(N) / SR
     music = (np.sin(2 * np.pi * 49 * tt) * 0.22 + np.sin(2 * np.pi * 51.9 * tt) * 0.16 + np.sin(2 * np.pi * 73.4 * tt + 2 * np.sin(tt * 0.3)) * 0.07
