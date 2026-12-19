@@ -1,0 +1,83 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Bloxy went through the secret door. He should have stayed outside.",
+   "start": 0.35,
+   "end": 3.971,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "dark",
+   "text": "Stage eleven was dark. Completely silent.",
+   "start": 4.291,
+   "end": 6.967,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "float",
+   "text": "The platforms were floating in nothing.",
+   "start": 7.287,
+   "end": 9.226,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "steps",
+   "text": "Then he heard footsteps. But he wasn't moving.",
+   "start": 9.546,
+   "end": 12.502,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "He turned around. Nothing there.",
+   "start": 12.822,
+   "end": 14.816,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "out",
+   "text": "He jumped to the next platform, and the lights went out.",
+   "start": 15.136,
+   "end": 18.511,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "eyes",
+   "text": "When they came back on, two red eyes were watching him.",
+   "start": 18.831,
+   "end": 21.667,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "run",
+   "text": "Bloxy ran faster than he ever had.",
+   "start": 21.987,
+   "end": 23.87,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "red",
+   "text": "He reached a checkpoint. But it wasn't green. It was red.",
+   "start": 24.19,
+   "end": 27.982,
+   "file": "line_08.wav"
+  },
+  {
+   "beat": "whisper",
+   "text": "And a voice whispered, you are not the first Bloxy here.",
+   "start": 28.302,
+   "end": 31.141,
+   "file": "line_09.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Who else is in stage eleven? Follow for part three.",
+   "start": 31.461,
+   "end": 34.377,
+   "file": "line_10.wav"
+  }
+ ],
+ "total": 36.297,
+ "voice": "espeak-mbrola"
+}

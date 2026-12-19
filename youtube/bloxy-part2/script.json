@@ -1,0 +1,18 @@
+{
+  "title": "Inside Stage 11 (Part 2)",
+  "voice": {"speed": 150, "pitch": 44},
+  "music": "horror",
+  "lines": [
+    {"beat": "hook",    "text": "Bloxy went through the secret door. He should have stayed outside."},
+    {"beat": "dark",    "text": "Stage eleven was dark. Completely silent."},
+    {"beat": "float",   "text": "The platforms were floating in nothing."},
+    {"beat": "steps",   "text": "Then he heard footsteps. But he wasn't moving."},
+    {"beat": "turn",    "text": "He turned around. Nothing there."},
+    {"beat": "out",     "text": "He jumped to the next platform, and the lights went out."},
+    {"beat": "eyes",    "text": "When they came back on, two red eyes were watching him."},
+    {"beat": "run",     "text": "Bloxy ran faster than he ever had."},
+    {"beat": "red",     "text": "He reached a checkpoint. But it wasn't green. It was red."},
+    {"beat": "whisper", "text": "And a voice whispered, you are not the first Bloxy here."},
+    {"beat": "end",     "text": "Who else is in stage eleven? Follow for part three."}
+  ]
+}

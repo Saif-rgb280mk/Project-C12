@@ -1,0 +1,18 @@
+{
+  "title": "The Other Bloxy (Part 3)",
+  "voice": {"speed": 150, "pitch": 44},
+  "music": "horror",
+  "lines": [
+    {"beat": "hook",   "text": "There was another Bloxy in stage eleven. And it had no face."},
+    {"beat": "copy",   "text": "It copied everything he did."},
+    {"beat": "jump",   "text": "When Bloxy jumped, it jumped."},
+    {"beat": "stop",   "text": "When Bloxy stopped, it stopped."},
+    {"beat": "wave",   "text": "So Bloxy tried a trick. He waved."},
+    {"beat": "nowave", "text": "The copy did not wave back."},
+    {"beat": "smile",  "text": "Instead, a smile slowly appeared on its empty face."},
+    {"beat": "walk",   "text": "Then it started walking toward him."},
+    {"beat": "fall",   "text": "Bloxy jumped off the edge, into the dark."},
+    {"beat": "land",   "text": "He landed on something soft. Something warm."},
+    {"beat": "end",    "text": "What did Bloxy land on? Comment your guess. Part four is the last one."}
+  ]
+}
