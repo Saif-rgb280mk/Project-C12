@@ -75,6 +75,6 @@ window.EP = {
     if (name === "smile") edgeGlow("rgba(255,0,20,0.9)", ease(f) * 0.6);
     if (name === "fall") darkness(ease((f - 0.5) * 2) * 0.6);
     if (name === "land" || name === "end") edgeGlow("rgba(255,0,20,0.9)", 0.3 + Math.pow(Math.max(0, Math.sin(t * 7.4)), 8) * 0.4);
-    if (name === "end") { stamp("WHAT IS IT?", t, at("end", 0.4), H * 0.27, "#ffffff", 110, -0.03); stamp("COMMENT YOUR GUESS", t, at("end", 0.6), H * 0.27 + 130, "#ff4d5a", 60, -0.03); }
+    if (name === "end") { stamp("WHAT IS IT?", t, at("end", 0.4), H * 0.27, "#ffffff", 110, -0.03); stamp("WAIT FOR PART 4...", t, at("end", 0.6), H * 0.27 + 130, "#ff4d5a", 60, -0.03); }
   }
 };

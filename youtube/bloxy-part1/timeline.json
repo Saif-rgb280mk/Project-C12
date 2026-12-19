@@ -2,82 +2,82 @@
  "lines": [
   {
    "beat": "hook",
-   "text": "Everyone said the last stage of Rainbow Obby was impossible.",
+   "text": "This obby has a secret stage that nobody has ever found.",
    "start": 0.35,
-   "end": 3.116,
+   "end": 3.121,
    "file": "line_00.wav"
   },
   {
    "beat": "meet",
-   "text": "Bloxy didn't believe them.",
-   "start": 3.436,
-   "end": 4.911,
+   "text": "Until Bloxy.",
+   "start": 3.441,
+   "end": 4.295,
    "file": "line_01.wav"
   },
   {
    "beat": "easy",
    "text": "Stage one. Easy jumps. Too easy.",
-   "start": 5.231,
-   "end": 7.688,
+   "start": 4.615,
+   "end": 7.072,
    "file": "line_02.wav"
   },
   {
    "beat": "strips",
    "text": "Stage four. Lava strips. Still easy.",
-   "start": 8.008,
-   "end": 10.802,
+   "start": 7.392,
+   "end": 10.185,
    "file": "line_03.wav"
   },
   {
    "beat": "vanish",
    "text": "Then, on stage five, the floors started vanishing.",
-   "start": 11.122,
-   "end": 13.98,
+   "start": 10.505,
+   "end": 13.364,
    "file": "line_04.wav"
   },
   {
    "beat": "rise",
    "text": "And behind him, the lava started rising.",
-   "start": 14.3,
-   "end": 16.632,
+   "start": 13.684,
+   "end": 16.015,
    "file": "line_05.wav"
   },
   {
    "beat": "run",
    "text": "He ran. Faster than ever.",
-   "start": 16.952,
-   "end": 18.585,
+   "start": 16.335,
+   "end": 17.969,
    "file": "line_06.wav"
   },
   {
    "beat": "spinner",
    "text": "The spinning bar. One jump. No second chances.",
-   "start": 18.905,
-   "end": 22.157,
+   "start": 18.289,
+   "end": 21.541,
    "file": "line_07.wav"
   },
   {
    "beat": "trophy",
    "text": "He made it. The gold trophy was right there.",
-   "start": 22.477,
-   "end": 24.912,
+   "start": 21.861,
+   "end": 24.295,
    "file": "line_08.wav"
   },
   {
    "beat": "door",
    "text": "But when he touched it, a secret door opened. Stage eleven.",
-   "start": 25.232,
-   "end": 28.749,
+   "start": 24.615,
+   "end": 28.133,
    "file": "line_09.wav"
   },
   {
    "beat": "end",
    "text": "Nobody has ever seen stage eleven. Should Bloxy go in? Comment below.",
-   "start": 29.069,
-   "end": 33.391,
+   "start": 28.453,
+   "end": 32.775,
    "file": "line_10.wav"
   }
  ],
- "total": 35.311,
+ "total": 34.695,
  "voice": "espeak-mbrola"
 }

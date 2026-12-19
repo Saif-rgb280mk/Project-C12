@@ -421,7 +421,7 @@ function frame(t) {
   if (name === "end") {
     const l = beats[idx("end")], ct = l.start + (l.end - l.start) * 0.62;
     stamp("GO IN  or  RUN?", t, ct, H * 0.28, "#ffe14a", 104, -0.03);
-    stamp("COMMENT BELOW", t, ct + 0.3, H * 0.28 + 130, "#ffffff", 64, -0.03);
+    stamp("WAIT FOR PART 2...", t, ct + 0.3, H * 0.28 + 130, "#ffffff", 64, -0.03);
   }
   drawCaption(t);
   return out.toDataURL("image/jpeg", 0.93);
