@@ -65,10 +65,10 @@ HW.figure = () => {
 
 // ---- the room -----------------------------------------------------------
 HW.build = () => {
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 2.1;
   camera.near = 0.02; camera.far = 60; camera.layers.set(0); scene.add(camera);
   setSky("#000000", "#000000"); scene.fog = new THREE.FogExp2("#05070c", 0.06);
-  S.hemi.color.set("#5c6b8a"); S.hemi.groundColor.set("#08080c"); S.hemi.intensity = 0.06;
+  S.hemi.color.set("#5c6b8a"); S.hemi.groundColor.set("#08080c"); S.hemi.intensity = 0.22;
   S.sun.intensity = 0; S.sun.castShadow = false; S.fill.intensity = 0;
 
   const wood = HW.canvasTex(512, 512, (g, w, h) => {
@@ -120,11 +120,12 @@ HW.build = () => {
   mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.03, 16), mat("#222"), -1.75, 0.79, -1.0);
   mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.35, 8), mat("#222"), -1.75, 0.96, -1.0);
   mesh(new THREE.ConeGeometry(0.12, 0.14, 20, 1, true), mat("#d8c9a0", { side: THREE.DoubleSide, emissive: "#ffcf80", emissiveIntensity: 0 }), -1.75, 1.17, -1.0);
-  S.lamp = new THREE.PointLight("#ffbf70", 0, 5, 2); S.lamp.position.set(-1.72, 1.08, -0.95); S.lamp.castShadow = true; S.lamp.shadow.mapSize.set(512, 512); scene.add(S.lamp);
+  S.lamp = new THREE.PointLight("#ffbf70", 0, 5, 2); S.lamp.position.set(-1.72, 1.08, -0.95); scene.add(S.lamp);
   // window with moonlight on the left wall
   const win = HW.canvasTex(256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#0d1a33"); gr.addColorStop(1, "#1d2c4a"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); g.fillStyle = "#e9eefc"; g.beginPath(); g.arc(180, 70, 22, 0, 7); g.fill(); for (let k = 0; k < 40; k++) { g.fillStyle = "rgba(255,255,255,0.6)"; g.fillRect(rnd(k) * 256, rnd(k, 5) * 160, 2, 2); } g.fillStyle = "#05070c"; g.fillRect(0, 200, 256, 56); g.fillStyle = "#2a1f18"; g.fillRect(124, 0, 8, 256); g.fillRect(0, 124, 256, 8); });
   S.windowM = new THREE.MeshBasicMaterial({ map: win }); const wn = mesh(new THREE.PlaneGeometry(1.0, 1.1), S.windowM, -1.985, 1.5, 1.0); wn.rotation.y = Math.PI / 2;
-  S.moon = new THREE.SpotLight("#8fa8ff", 2.2, 9, 0.55, 0.6, 1.5); S.moon.position.set(-2.6, 2.2, 1.0); S.moon.target.position.set(0.6, 0.2, 0.2); S.moon.castShadow = true; S.moon.shadow.mapSize.set(1024, 1024); scene.add(S.moon, S.moon.target);
+  S.moon = new THREE.SpotLight("#8fa8ff", 2.2, 12, 0.75, 0.5, 1.2); S.moon.position.set(-2.6, 2.2, 1.0); S.moon.target.position.set(0.6, 0.2, 0.2); S.moon.castShadow = true; S.moon.shadow.mapSize.set(512, 512); scene.add(S.moon, S.moon.target);
+  S.mirrorFill = new THREE.PointLight("#6f86c9", 1.4, 6, 1.5); S.mirrorFill.position.set(0.6, 1.8, 0.6); scene.add(S.mirrorFill);
   // a poster and some clutter so the room feels lived in
   const poster = HW.canvasTex(256, 360, (g) => { g.fillStyle = "#1d1410"; g.fillRect(0, 0, 256, 360); g.fillStyle = "#8a2a1a"; g.font = "900 54px DejaVu Sans"; g.fillText("NIGHT", 30, 120); g.fillText("DRIVE", 30, 180); g.fillStyle = "#c9a14a"; g.fillRect(30, 220, 196, 6); });
   const ps = mesh(new THREE.PlaneGeometry(0.5, 0.7), mat("#ffffff", { map: poster }), 1.985, 1.6, 0.6); ps.rotation.y = -Math.PI / 2;
@@ -135,7 +136,7 @@ HW.build = () => {
   const frameM = mat("#2a1a10", { roughness: 0.45, metalness: 0.2 });
   for (const [w, h, x, y] of [[1.0, 0.09, 0, 0.82], [1.0, 0.09, 0, -0.82], [0.09, 1.73, -0.455, 0], [0.09, 1.73, 0.455, 0]]) mesh(new THREE.BoxGeometry(w, h, 0.05), frameM, x, y, 0, S.mirror);
   mesh(new THREE.SphereGeometry(0.06, 12, 8), mat("#6b5320", { metalness: 0.7, roughness: 0.4 }), 0, 0.9, 0.0, S.mirror);
-  S.glass = new Reflector(new THREE.PlaneGeometry(0.82, 1.55), { textureWidth: 512, textureHeight: 968, color: 0x9aa5a0, clipBias: 0.003 });
+  S.glass = new Reflector(new THREE.PlaneGeometry(0.82, 1.55), { textureWidth: 360, textureHeight: 680, color: 0x9aa5a0, clipBias: 0.003 });
   S.glass.position.z = 0.005; S.mirror.add(S.glass);
   S.dirt = HW.canvasTex(256, 484, (g, w, h) => { const rg = g.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, w * 0.8); rg.addColorStop(0, "rgba(0,0,0,0)"); rg.addColorStop(1, "rgba(10,8,4,0.75)"); g.fillStyle = rg; g.fillRect(0, 0, w, h); for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(200,190,160,${rnd(k) * 0.05})`; g.beginPath(); g.arc(rnd(k, 1) * w, rnd(k, 2) * h, 4 + rnd(k, 3) * 20, 0, 7); g.fill(); } });
   S.crack = HW.canvasTex(256, 484, () => {});
@@ -145,7 +146,8 @@ HW.build = () => {
   S.patch = mesh(new THREE.PlaneGeometry(1.0, 1.73), mat("#7d8a7b"), 1.0, 1.35, 2.495); S.patch.rotation.y = Math.PI; S.patch.visible = false;
   // blanket over the mirror (Part 2)
   const bg = new THREE.PlaneGeometry(1.15, 2.0, 24, 36); S.blanketBase = bg.attributes.position.array.slice();
-  S.blanket = mesh(bg, mat("#6e6a63", { side: THREE.DoubleSide, roughness: 1 })); S.blanket.position.set(1.0, 1.3, 2.38); S.blanket.rotation.y = Math.PI; S.blanket.visible = false;
+  const fabric = HW.canvasTex(256, 512, (g, w, h) => { g.fillStyle = "#5b4a3e"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { g.fillStyle = "rgba(140,40,30,0.55)"; g.fillRect(x, 0, 10, h); } for (let y = 0; y < h; y += 32) { g.fillStyle = "rgba(140,40,30,0.4)"; g.fillRect(0, y, w, 10); } for (let x = 0; x < w; x += 6) { const k = 0.5 + 0.5 * Math.sin(x * 0.11) * Math.sin(x * 0.037); g.fillStyle = `rgba(0,0,0,${0.45 * k})`; g.fillRect(x, 0, 6, h); } });
+  S.blanket = mesh(bg, mat("#ffffff", { map: fabric, side: THREE.DoubleSide, roughness: 1 })); S.blanket.position.set(1.0, 1.3, 2.38); S.blanket.rotation.y = Math.PI; S.blanket.visible = false;
 
   // ---- the orange box + the note
   S.box = new THREE.Group(); scene.add(S.box);
@@ -159,7 +161,7 @@ HW.build = () => {
   S.box.position.set(1.05, 0.66, -0.6);
   S.note = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.11), new THREE.MeshStandardMaterial({ roughness: 0.9, map: HW.canvasTex(512, 352, (g) => {
     g.fillStyle = "#ece4cf"; g.fillRect(0, 0, 512, 352); for (let k = 0; k < 200; k++) { g.fillStyle = `rgba(120,90,40,${rnd(k) * 0.06})`; g.fillRect(rnd(k, 1) * 512, rnd(k, 2) * 352, 6, 6); }
-    g.fillStyle = "#5a0d0d"; g.font = "italic 700 54px DejaVu Serif"; g.textAlign = "center"; g.fillText("Never cover it.", 256, 140); g.fillText("Never turn it around.", 256, 230);
+    g.fillStyle = "#5a0d0d"; g.font = "italic 700 42px DejaVu Serif"; g.textAlign = "center"; g.fillText("Never cover it.", 256, 140); g.fillText("Never turn it around.", 256, 230);
   }) }));
   S.note.rotation.x = -Math.PI / 2; S.note.position.set(1.05, 0.665, -0.6); S.note.visible = false; scene.add(S.note);
   // a second box (Part 3), out in the hallway
@@ -172,13 +174,14 @@ HW.build = () => {
   S.fig = HW.figure(); onLayer(S.fig.g, 1); S.fig.g.visible = false;
 
   // ---- things held in front of the camera (POV hands)
-  const skin = mat("#c9a68a");
+  const skin = mat("#7a5c4a");
   S.phone = new THREE.Group(); camera.add(S.phone); S.phone.position.set(0.0, -0.06, -0.32); S.phone.visible = false;
   mesh(new THREE.BoxGeometry(0.075, 0.155, 0.008), mat("#0b0b0d", { roughness: 0.3 }), 0, 0, 0, S.phone);
   S.screenTex = HW.canvasTex(540, 1120, () => {});
   S.screen = new THREE.Mesh(new THREE.PlaneGeometry(0.069, 0.145), new THREE.MeshBasicMaterial({ map: S.screenTex, toneMapped: false })); S.screen.position.z = 0.0045; S.phone.add(S.screen);
-  mesh(new THREE.CapsuleGeometry(0.02, 0.07, 4, 8), skin, 0.045, -0.05, 0.01, S.phone).rotation.z = 0.3;
-  mesh(new THREE.CapsuleGeometry(0.014, 0.05, 4, 8), skin, -0.04, 0.0, 0.006, S.phone).rotation.z = -0.4;
+  S.screenAppM = S.screen.material;
+  S.camUI = HW.canvasTex(540, 1120, () => {});
+  S.camUIM = new THREE.Mesh(new THREE.PlaneGeometry(0.069, 0.145), new THREE.MeshBasicMaterial({ map: S.camUI, transparent: true, toneMapped: false })); S.camUIM.position.z = 0.005; S.camUIM.visible = false; S.phone.add(S.camUIM);
   S.phoneLight = new THREE.PointLight("#bcd0ff", 0, 1.6, 2); S.phoneLight.position.set(0, 0.0, 0.05); S.phone.add(S.phoneLight);
   S.hammer = new THREE.Group(); camera.add(S.hammer); S.hammer.position.set(0.16, -0.2, -0.42); S.hammer.visible = false;
   mesh(new THREE.CylinderGeometry(0.014, 0.017, 0.32, 10), mat("#6b4a2b"), 0, 0, 0, S.hammer);
@@ -187,7 +190,8 @@ HW.build = () => {
   S.flash = new THREE.SpotLight("#f1f4ff", 0, 8, 0.45, 0.5, 1.6); S.flash.position.set(0.05, -0.05, 0); camera.add(S.flash); camera.add(S.flash.target); S.flash.target.position.set(0, -0.1, -2);
 
   // ---- photo and phone-camera views (render targets)
-  S.rt = new THREE.WebGLRenderTarget(512, 1024); S.rt.texture.encoding = THREE.sRGBEncoding;
+  S.rt = new THREE.WebGLRenderTarget(512, 1024); renderer.shadowMap.type = THREE.PCFShadowMap;
+  S.screenCamM = new THREE.MeshBasicMaterial({ map: S.rt.texture, toneMapped: false }); S.rt.texture.encoding = THREE.sRGBEncoding;
   S.rtCam = new THREE.PerspectiveCamera(50, 0.5, 0.02, 30); S.rtCam.layers.enable(1);
   S.photo = new THREE.Group(); camera.add(S.photo); S.photo.position.set(0, -0.02, -0.3); S.photo.visible = false;
   mesh(new THREE.PlaneGeometry(0.12, 0.16), new THREE.MeshBasicMaterial({ color: "#efeae0" }), 0, 0, -0.001, S.photo);
@@ -253,8 +257,8 @@ HW.screen = (page, o = {}) => {
 // render the photo / phone camera view from a viewpoint (sees reflection-only things)
 HW.snapshot = (pos, look, fov = 50) => {
   S.rtCam.position.copy(pos); S.rtCam.fov = fov; S.rtCam.updateProjectionMatrix(); S.rtCam.lookAt(look);
-  const was = S.phone.visible; S.phone.visible = false; S.photo.visible = false;
-  renderer.setRenderTarget(S.rt); renderer.render(scene, S.rtCam); renderer.setRenderTarget(null); S.phone.visible = was;
+  const was = S.phone.visible, wasP = S.photo.visible; S.phone.visible = false; S.photo.visible = false;
+  renderer.setRenderTarget(S.rt); renderer.render(scene, S.rtCam); renderer.setRenderTarget(null); S.phone.visible = was; S.photo.visible = wasP;
 };
 // read the render target into a canvas (for the phone camera screen)
 HW.rtCanvas = () => {
@@ -284,4 +288,62 @@ HW.post = (t, o = {}) => {
   ctx.save(); ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = 0.25; ctx.fillStyle = o.grade || "#1a3a5a"; ctx.fillRect(0, 0, W, H); ctx.restore();
   ctx.save(); ctx.globalAlpha = 0.55; ctx.imageSmoothingEnabled = false; ctx.drawImage(S.grain[Math.floor(t * 24) % 4], 0, 0, W, H); ctx.restore();
   ctx.fillStyle = "rgba(0,0,0,0.25)"; for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 1);
+};
+
+// ---- the face of the thing in the mirror (used for jump scares and close-ups)
+// draws onto any 2D context, centred at (cx, cy), face height h. k = how "open" the eyes and mouth are (0..1)
+HW.drawScareFace = (g, cx, cy, h, k = 1, seed = 1) => {
+  g.save(); g.translate(cx, cy);
+  const w = h * 0.68;
+  // head: pale, sickly, lit from below
+  const skin = g.createRadialGradient(0, h * 0.18, h * 0.05, 0, 0, h * 0.62);
+  skin.addColorStop(0, "#d9d4c8"); skin.addColorStop(0.55, "#9c978c"); skin.addColorStop(1, "#1d1c1a");
+  g.fillStyle = skin; g.beginPath(); g.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); g.fill();
+  // stringy black hair falling over the face
+  g.strokeStyle = "rgba(5,5,6,0.95)"; g.lineCap = "round";
+  for (let i = 0; i < 70; i++) {
+    const x0 = (rnd(i, seed) - 0.5) * w * 1.15, len = h * (0.35 + rnd(i, seed + 1) * 0.65);
+    g.lineWidth = 2 + rnd(i, seed + 2) * 5; g.beginPath(); g.moveTo(x0, -h * 0.52);
+    g.bezierCurveTo(x0 + (rnd(i, 3) - 0.5) * 30, -h * 0.2, x0 * 1.1 + (rnd(i, 4) - 0.5) * 40, len * 0.4, x0 * (Math.abs(x0) > w * 0.22 ? 1.25 : 1.05), -h * 0.52 + len); g.stroke();
+  }
+  // veins
+  g.strokeStyle = "rgba(60,30,60,0.35)"; g.lineWidth = 1.5;
+  for (let i = 0; i < 14; i++) { let x = (rnd(i, 9) - 0.5) * w * 0.8, y = (rnd(i, 10) - 0.2) * h * 0.6; g.beginPath(); g.moveTo(x, y); for (let s = 0; s < 6; s++) { x += (rnd(i, s + 11) - 0.5) * 22; y += (rnd(i, s + 21) - 0.5) * 22; g.lineTo(x, y); } g.stroke(); }
+  // hollow eye sockets with tiny white pupils
+  for (const sx of [-1, 1]) {
+    const ex = sx * w * 0.2, ey = -h * 0.06, er = h * (0.075 + 0.03 * k);
+    const sock = g.createRadialGradient(ex, ey, er * 0.2, ex, ey, er * 1.9); sock.addColorStop(0, "#000"); sock.addColorStop(0.55, "#060405"); sock.addColorStop(1, "rgba(20,10,15,0)");
+    g.fillStyle = sock; g.beginPath(); g.ellipse(ex, ey, er * 1.9, er * 1.6, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#000"; g.beginPath(); g.ellipse(ex, ey, er, er * (0.75 + 0.25 * k), 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#f6f6f2"; g.shadowColor = "#fff"; g.shadowBlur = h * 0.02; g.beginPath(); g.arc(ex + sx * er * 0.15, ey, er * 0.16, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+  }
+  // a smile that is far too wide, with too many teeth
+  const mw = w * (0.3 + 0.18 * k), my = h * 0.22, mo = h * (0.03 + 0.09 * k);
+  g.fillStyle = "#0b0405"; g.beginPath(); g.moveTo(-mw, my - h * 0.04); g.quadraticCurveTo(0, my + mo * 2.2, mw, my - h * 0.04); g.quadraticCurveTo(0, my + mo * 0.6, -mw, my - h * 0.04); g.fill();
+  g.fillStyle = "#e6e0cc";
+  for (let i = 0; i < 18; i++) { const u = i / 17, x = -mw * 0.92 + u * mw * 1.84, edge = (1 - Math.pow(2 * u - 1, 2)); const yTop = my - h * 0.04 + edge * mo * 0.62; g.beginPath(); g.moveTo(x - mw * 0.05, yTop); g.lineTo(x + mw * 0.05, yTop); g.lineTo(x, yTop + h * 0.035 * (0.6 + edge)); g.fill(); }
+  // cracks at the corners of the mouth
+  g.strokeStyle = "rgba(40,10,10,0.7)"; g.lineWidth = 2; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * mw, my - h * 0.04); g.lineTo(sx * (mw + w * 0.08), my - h * 0.09); g.lineTo(sx * (mw + w * 0.12), my - h * 0.07); g.stroke(); }
+  g.restore();
+};
+// full-screen jump scare: a face rushing at the camera, k = 0..1 over the scare
+HW.jumpScare = (k, seed = 1) => {
+  if (k <= 0 || k >= 1) return;
+  const zoom = 0.75 + 0.55 * Math.pow(k, 0.5), shake = (1 - k) * 26;
+  ctx.fillStyle = `rgba(0,0,0,${0.85})`; ctx.fillRect(0, 0, W, H);
+  HW.drawScareFace(ctx, W / 2 + Math.sin(k * 90) * shake, H * 0.46 + Math.cos(k * 77) * shake, H * 0.62 * zoom, 1, seed);
+  tint("#ff0010", 0.12 * (1 - k)); if (k < 0.08) tint("#ffffff", 0.6);
+};
+// texture of the face for the figure's head
+HW.faceTexture = (seed = 1) => HW.canvasTex(512, 640, (g) => { g.fillStyle = "#000"; g.fillRect(0, 0, 512, 640); HW.drawScareFace(g, 256, 330, 560, 0.7, seed); });
+
+// the phone shows its front camera live (render target) with a recording overlay
+HW.cameraScreen = (on, sec = 0) => {
+  S.screen.material = on ? S.screenCamM : S.screenAppM; S.camUIM.visible = on; if (!on) return;
+  const key = "rec" + sec; if (S.camKey === key) return; S.camKey = key;
+  const g = S.camUI.canvas.getContext("2d"), W2 = 540, H2 = 1120; g.clearRect(0, 0, W2, H2);
+  g.fillStyle = "rgba(0,0,0,0.45)"; g.fillRect(0, 0, W2, 110); g.fillRect(0, H2 - 200, W2, 200);
+  g.fillStyle = "#ff2a2a"; g.beginPath(); g.arc(60, 56, 12, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "600 30px DejaVu Sans"; g.fillText("REC 00:0" + sec, 84, 66);
+  g.strokeStyle = "#fff"; g.lineWidth = 8; g.beginPath(); g.arc(W2 / 2, H2 - 100, 52, 0, 7); g.stroke(); g.fillStyle = "#ff2a2a"; g.beginPath(); g.arc(W2 / 2, H2 - 100, 40, 0, 7); g.fill();
+  S.camUI.needsUpdate = true;
 };

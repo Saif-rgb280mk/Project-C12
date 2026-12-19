@@ -59,11 +59,21 @@
   {
    "beat": "end",
    "text": "Part two. If I'm still here.",
-   "start": 25.607,
-   "end": 27.336,
+   "start": 28.155,
+   "end": 29.883,
    "file": "line_08.wav"
   }
  ],
- "total": 29.256,
+ "extras": [
+  {
+   "after": "turn",
+   "text": "Go back to sleep.",
+   "speaker": "it",
+   "start": 25.607,
+   "end": 27.835,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.803,
  "voice": "espeak-mbrola"
 }

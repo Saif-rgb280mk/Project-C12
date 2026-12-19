@@ -59,11 +59,21 @@
   {
    "beat": "end",
    "text": "Tonight, I'm breaking it. Part four.",
-   "start": 23.986,
-   "end": 26.236,
+   "start": 27.438,
+   "end": 29.688,
    "file": "line_08.wav"
   }
  ],
- "total": 28.156,
+ "extras": [
+  {
+   "after": "photo",
+   "text": "You look so peaceful when you sleep.",
+   "speaker": "it",
+   "start": 23.986,
+   "end": 27.118,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.608,
  "voice": "espeak-mbrola"
 }

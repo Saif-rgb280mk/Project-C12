@@ -255,7 +255,7 @@ function setup(timeline) {
   TL = timeline; beats = TL.lines;
   if (THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
   renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputEncoding = THREE.sRGBEncoding;
+  const RS = (window.EP && EP.renderScale) || 1; renderer.setPixelRatio(1); renderer.setSize(Math.round(W * RS), Math.round(H * RS), false); renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   out = document.createElement("canvas"); out.width = W; out.height = H; ctx = out.getContext("2d"); document.body.appendChild(out);
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 400);
@@ -284,7 +284,7 @@ function frame(t) {
   S.fill.position.copy(camera.position);
   S.sun.position.set(focus.x + 8, focus.y + 16, focus.z + 6); S.sun.target.position.copy(focus);
   renderer.render(scene, camera);
-  ctx.drawImage(renderer.domElement, 0, 0);
+  ctx.drawImage(renderer.domElement, 0, 0, W, H);
   const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(0,0,0,${EP.vignette || 0.35})`);
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   if (EP.overlay) EP.overlay(t, name, f);

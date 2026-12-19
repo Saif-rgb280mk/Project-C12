@@ -1,0 +1,188 @@
+"""Horror soundtrack: room tone, low drones, a sparse detuned piano, risers into stingers, a heartbeat,
+knocks, whispers, glass, jump-scare screeches, all through a long dark reverb. Then the narrator and the
+character voice on top, with the music ducked under the voice. Joins the result to video_silent.mp4.
+
+Usage: python3 mix_horror.py ../mirror-part1
+"""
+import json, subprocess, sys, wave
+from pathlib import Path
+import numpy as np
+
+HERE = Path(sys.argv[1]).resolve()
+SR = 48000
+SCRIPT = json.loads((HERE / "script.json").read_text())
+tl = json.loads((HERE / "timeline.json").read_text())
+events = json.loads((HERE / "events.json").read_text())
+OUT = SCRIPT.get("out", HERE.name + ".mp4")
+T = tl["total"]; N = int(T * SR) + SR
+rng = np.random.default_rng(13)
+ts = lambda n: np.arange(n) / SR
+
+
+def place(buf, sig, t, gain=1.0):
+    i = int(t * SR)
+    if i < 0:
+        sig, i = sig[-i:], 0
+    if i >= len(buf):
+        return
+    sig = sig[: len(buf) - i]
+    buf[i:i + len(sig)] += sig * gain
+
+
+def lp(x, k):  # simple one-pole lowpass, k in (0,1)
+    y = np.empty_like(x); acc = 0.0
+    for i in range(len(x)):
+        acc += k * (x[i] - acc); y[i] = acc
+    return y
+
+
+def smooth_noise(n, width):
+    return np.convolve(rng.standard_normal(n), np.ones(width) / width, mode="same")
+
+
+def reverb(x, secs=2.6, wet=0.35):
+    n = int(secs * SR); tt = ts(n)
+    ir = rng.standard_normal(n) * np.exp(-tt * 6.9 / secs)
+    ir = np.convolve(ir, np.ones(6) / 6, mode="same")  # darker tail
+    ir /= np.sqrt(np.sum(ir ** 2))
+    L = 1 << int(np.ceil(np.log2(len(x) + n)))
+    y = np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(ir, L), L)[: len(x)]
+    return x * (1 - wet) + y * wet
+
+
+def env(n, a, r):
+    e = np.ones(n); na, nr = max(1, int(a * SR)), max(1, int(r * SR))
+    e[:na] = np.linspace(0, 1, na); e[-nr:] *= np.linspace(1, 0, nr); return e
+
+
+# ---------------------------------------------------------------- music bed
+music = np.zeros(N)
+tt = ts(N)
+# room tone + wind
+room = smooth_noise(N, 60) * 0.5
+music += room * 0.08
+# low drone: detuned pair + slow swell
+swell = 0.6 + 0.4 * np.sin(tt * 0.35)
+music += (np.sin(2 * np.pi * 43.65 * tt) + 0.7 * np.sin(2 * np.pi * 44.1 * tt) + 0.25 * np.sin(2 * np.pi * 87.3 * tt + np.sin(tt * 0.5))) * 0.11 * swell
+# high eerie tone that comes and goes
+music += np.sin(2 * np.pi * 1244.5 * tt + 3 * np.sin(2 * np.pi * 5.5 * tt)) * 0.006 * (0.5 + 0.5 * np.sin(tt * 0.21))
+# sparse detuned piano: A minor with a flat second (very horror)
+notes = [57, 60, 58, 64, 57, 63, 60, 56]
+def piano(f, dur=3.0):
+    n = int(dur * SR); x = ts(n)
+    s = sum(np.sin(2 * np.pi * f * h * x * (1 + 0.0007 * h)) * np.exp(-x * (1.2 + h * 0.9)) / h for h in (1, 2, 3, 4, 6))
+    s += 0.5 * np.sin(2 * np.pi * f * 1.004 * x) * np.exp(-x * 1.4)  # out-of-tune string
+    return s * np.minimum(1, x / 0.004)
+t = 1.2; k = 0
+while t < T - 1:
+    f = 440 * 2 ** ((notes[k % len(notes)] - 69) / 12)
+    place(music, piano(f), t, 0.09)
+    if k % 3 == 2:
+        place(music, piano(f / 2), t, 0.06)
+    t += 2.4 if k % 2 == 0 else 1.6; k += 1
+
+# ---------------------------------------------------------------- sound effects
+sfx = np.zeros(N)
+duck_music = np.ones(N)   # silence the music right before big scares
+for e in events:
+    t, kind = e["t"], e["type"]
+    if kind == "whoosh":
+        n = int(0.5 * SR); w = smooth_noise(n, 40) * np.sin(np.linspace(0, np.pi, n)) ** 2
+        place(sfx, w * 3, t - 0.25, 0.10)
+    elif kind == "click":
+        n = int(0.03 * SR); place(sfx, rng.standard_normal(n) * np.exp(-ts(n) * 300), t, 0.25)
+    elif kind == "box":
+        for j in range(6):
+            n = int(0.09 * SR); place(sfx, smooth_noise(n, 8) * 4 * np.exp(-ts(n) * 30), t + j * 0.11 + rng.random() * 0.05, 0.25)
+    elif kind == "paper":
+        n = int(0.6 * SR); place(sfx, np.diff(smooth_noise(n, 3), prepend=0) * 6 * env(n, 0.05, 0.3), t, 0.35)
+    elif kind == "thud":
+        n = int(0.4 * SR); x = ts(n); place(sfx, np.sin(2 * np.pi * (60 + 80 * np.exp(-x * 30)) * x) * np.exp(-x * 12), t, 0.6)
+    elif kind == "lamp_off":
+        n = int(0.04 * SR); place(sfx, rng.standard_normal(n) * np.exp(-ts(n) * 200), t, 0.4)
+        n = int(0.8 * SR); x = ts(n); place(sfx, np.sin(2 * np.pi * 120 * x) * np.exp(-x * 4), t, 0.05)
+    elif kind == "creak":
+        n = int(1.2 * SR); x = ts(n); f = 180 + 120 * np.sin(x * 2.6) + 40 * np.sin(x * 17)
+        s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5; s = lp(s, 0.08)
+        place(sfx, s * env(n, 0.1, 0.4) * (0.6 + 0.4 * np.sin(x * 23)), t, 0.22)
+    elif kind in ("riser", "riser_short"):
+        d = 2.0 if kind == "riser" else 1.1; n = int(d * SR); x = ts(n); p = x / d
+        s = sum(np.sin(2 * np.pi * np.cumsum(f0 * (1 + 2.5 * p ** 2)) / SR) for f0 in (220, 233, 330, 349)) / 4
+        s += np.diff(smooth_noise(n, 2), prepend=0) * 4 * p
+        place(sfx, s * p ** 2.2, t, 0.35 if kind == "riser" else 0.22)
+    elif kind in ("sting", "sting_small", "scare"):
+        big = kind != "sting_small"; d = 2.2 if big else 1.2; n = int(d * SR); x = ts(n)
+        cluster = sum(np.sign(np.sin(2 * np.pi * f * x + 2 * np.sin(2 * np.pi * 6.5 * x))) for f in (622, 659, 698, 740, 1245)) / 5
+        cluster = lp(cluster, 0.25) * np.exp(-x * (1.6 if big else 3.5))
+        sub = np.sin(2 * np.pi * (32 + 70 * np.exp(-x * 9)) * x) * np.exp(-x * 2.2)
+        hit = rng.standard_normal(n) * np.exp(-x * 25)
+        s = cluster * 0.7 + sub * (1.0 if big else 0.6) + hit * 0.5
+        if kind == "scare":  # a screech for the jump scare
+            f = 900 + 1800 * np.exp(-x * 1.5); s += lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR + 3 * np.sin(2 * np.pi * 37 * x))), 0.3) * np.exp(-x * 2.5) * 0.8
+        place(sfx, s, t, 0.75 if big else 0.4)
+        if big:  # a beat of silence before the hit makes it land
+            a, b = int((t - 0.45) * SR), int(t * SR); duck_music[max(0, a):max(0, b)] = 0.05
+    elif kind == "heartbeat":
+        for j in range(5):
+            for off, g in ((0, 0.9), (0.26, 0.6)):
+                n = int(0.18 * SR); x = ts(n); place(sfx, np.sin(2 * np.pi * (42 + 30 * np.exp(-x * 25)) * x) * np.exp(-x * 18) * g, t + j * 0.62 + off, 0.7)
+    elif kind == "whisper":
+        n = int(1.8 * SR); x = ts(n); w = np.diff(smooth_noise(n, 2), prepend=0) * 6
+        syl = np.clip(np.sin(2 * np.pi * 3.2 * x + np.sin(x * 7)), 0, 1) ** 2
+        place(sfx, reverb(w * syl * env(n, 0.2, 0.6), 1.5, 0.5), t, 0.12)
+    elif kind == "knock":
+        for j in range(3):
+            n = int(0.25 * SR); x = ts(n); s = np.sin(2 * np.pi * 95 * x) * np.exp(-x * 30) + np.sin(2 * np.pi * 210 * x) * np.exp(-x * 45) * 0.5 + rng.standard_normal(n) * np.exp(-x * 120) * 0.4
+            place(sfx, s, t + j * 0.42, 0.9)
+    elif kind == "doorbell":
+        for f, off in ((659.3, 0), (523.3, 0.55)):
+            n = int(2.0 * SR); x = ts(n); place(sfx, (np.sin(2 * np.pi * f * x) + 0.4 * np.sin(2 * np.pi * f * 2.01 * x)) * np.exp(-x * 1.8), t + off, 0.3)
+    elif kind == "glitch":
+        n = int(0.35 * SR); s = np.sign(np.sin(2 * np.pi * 3000 * ts(n))) * (rng.random(n) > 0.6) * 0.3 + rng.standard_normal(n) * 0.3
+        place(sfx, s * env(n, 0.005, 0.05), t, 0.25)
+    elif kind == "dark":
+        n = int(1.4 * SR); x = ts(n); f = 120 * np.exp(-x * 2.2) + 20
+        place(sfx, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 1.5), t, 0.4)
+        a = int(t * SR); duck_music[a:a + int(1.5 * SR)] = np.minimum(duck_music[a:a + int(1.5 * SR)], 0.15)
+    elif kind == "boom":
+        n = int(2.5 * SR); x = ts(n); place(sfx, np.sin(2 * np.pi * (28 + 50 * np.exp(-x * 5)) * x) * np.exp(-x * 1.4), t, 0.8)
+    elif kind == "crack":
+        for j in range(5):
+            n = int(0.06 * SR); place(sfx, rng.standard_normal(n) * np.exp(-ts(n) * 60), t + j * 0.04, 0.4)
+    elif kind == "shatter":
+        for j in range(70):
+            f = 2500 + rng.random() * 5000; d = 0.05 + rng.random() * 0.35; n = int(d * SR)
+            place(sfx, np.sin(2 * np.pi * f * ts(n)) * np.exp(-ts(n) * 18), t + rng.random() * 0.9, 0.06)
+        n = int(0.3 * SR); place(sfx, rng.standard_normal(n) * np.exp(-ts(n) * 12), t, 0.6)
+    elif kind == "ring":  # tinnitus after a loud hit
+        n = int(3 * SR); place(sfx, np.sin(2 * np.pi * 4200 * ts(n)) * env(n, 0.3, 2.0), t, 0.02)
+    elif kind == "birds":
+        for j in range(8):
+            n = int(0.18 * SR); x = ts(n); f = 3000 + 1200 * np.sin(x * 60)
+            place(sfx, np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.01, 0.08), t + j * 0.35 + rng.random() * 0.2, 0.05)
+
+duck_music = np.convolve(duck_music, np.ones(2400) / 2400, mode="same")
+bed = reverb(music * duck_music + sfx, 2.8, 0.32)
+
+# ---------------------------------------------------------------- voices
+voice = np.zeros(N); duck = np.ones(N)
+for l in tl["lines"] + tl.get("extras", []):
+    with wave.open(str(HERE / "voice" / l["file"])) as w:
+        v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16) / 32768
+    if l in tl.get("extras", []):
+        v = reverb(np.concatenate([v, np.zeros(SR)]), 2.0, 0.45)
+    place(voice, v, l["start"], 1.0)
+    a, b = int(l["start"] * SR), int(l["end"] * SR); duck[max(0, a - 2400):b + 4800] = 0.5
+duck = np.convolve(duck, np.ones(2400) / 2400, mode="same")
+voice = reverb(voice, 0.9, 0.08)  # a little room around the narrator
+
+mix = bed * duck + voice
+mix = mix[: int(T * SR)]
+mix = np.tanh(mix * 1.2) / np.tanh(1.2)  # gentle saturation, keeps peaks in check
+mix /= max(1e-9, np.abs(mix).max()) / 0.9
+pcm = (mix * 32767).astype(np.int16)
+with wave.open(str(HERE / "soundtrack.wav"), "wb") as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(HERE / "video_silent.mp4"), "-i", str(HERE / "soundtrack.wav"),
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-shortest", "-movflags", "+faststart", str(HERE / OUT)], check=True)
+print("wrote", OUT)

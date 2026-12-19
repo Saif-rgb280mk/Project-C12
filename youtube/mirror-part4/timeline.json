@@ -59,11 +59,21 @@
   {
    "beat": "end",
    "text": "Now look at your screen. Is yours?",
-   "start": 21.691,
-   "end": 23.616,
+   "start": 24.687,
+   "end": 26.613,
    "file": "line_08.wav"
   }
  ],
- "total": 25.536,
+ "extras": [
+  {
+   "after": "smile",
+   "text": "Thank you for letting me out.",
+   "speaker": "it",
+   "start": 21.691,
+   "end": 24.367,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 28.533,
  "voice": "espeak-mbrola"
 }

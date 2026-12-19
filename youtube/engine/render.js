@@ -20,6 +20,13 @@ const fs = require("fs"), path = require("path");
   const FPS = 30, n = info.frames;
   if (si > 0) {
     const ts = process.argv[si + 1].split(",").map(Number); let i = 0;
+    if (process.argv.includes("--fast")) {  // only render a few frames before each still (camera settles), not the whole timeline
+      for (const t of ts) {
+        let url; for (const dt of [0.4, 0.3, 0.2, 0.1, 0]) url = await page.evaluate(tt => frame(tt), Math.max(0, t - dt));
+        fs.writeFileSync(path.join(dir, `still_${t}.jpg`), Buffer.from(url.split(",")[1], "base64"));
+      }
+      console.log("stills done; errors:", errors); await browser.close(); process.exit(errors.length ? 1 : 0);
+    }
     for (let f = 0; f < n && i < ts.length; f++) {
       const t = f / FPS, want = Math.abs(t - ts[i]) < 0.5 / FPS;
       const url = await page.evaluate(([t, w]) => { const u = frame(t); return w ? u : null; }, [t, want]);
