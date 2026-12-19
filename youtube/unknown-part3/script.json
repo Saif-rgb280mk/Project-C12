@@ -1,0 +1,44 @@
+{
+  "title": "Unknown Number (Part 3)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "Unknown_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "This is the last text I got from the unknown number."
+    },
+    {
+      "beat": "open",
+      "text": "I opened the closet. It was empty. Just my clothes."
+    },
+    {
+      "beat": "relief",
+      "text": "I laughed. Some stupid prank."
+    },
+    {
+      "beat": "contact",
+      "text": "Then I checked the number. It was saved in my contacts."
+    },
+    {
+      "beat": "name",
+      "text": "The name on it was mine."
+    },
+    {
+      "beat": "last",
+      "text": "One more text came in."
+    },
+    {
+      "beat": "end",
+      "text": "Now, every night at three A M, I text someone new. Check your phone. Are you awake?"
+    }
+  ],
+  "voices": [
+    {
+      "after": "last",
+      "text": "thanks for letting me out. your turn to wait in the closet.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}
