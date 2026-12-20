@@ -42,7 +42,7 @@ window.EP = {
     if (name === "power" && f > 0.3) darkness(0.35);
     if (speaking) edgeGlow(name === "look" ? "rgba(200,0,10,0.9)" : "rgba(255,30,30,0.8)", 0.5);
     if (S.scareAt) HW.jumpScare((t - S.scareAt) / 0.55, 83);
-    if (name === "end" && f > 0.3) { darkness(Math.min(0.82, (f - 0.3) * 2)); stamp("WOULD YOU LOOK?", t, at("end", 0.4), H * 0.3, "#ff2a2a", 100, 0); }
+    if (name === "end" && f > 0.3) { darkness(Math.min(0.82, (f - 0.3) * 2)); stamp("WOULD YOU LOOK?", t, at("end", 0.4), H * 0.3, "#ff2a2a", 80, 0); }
     HW.post(t, { glitch: speaking ? 0.6 : 0, grade: "#2a0a14" });
   }
 };

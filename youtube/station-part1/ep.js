@@ -21,7 +21,7 @@ window.EP = {
     if (name === "walker") { SZ.walk(S.walker, 0.85, -17, -5, f, t); S.walker.head.rotation.x = 0.35; S.walker.drawFace(0, false); }
     else S.walker.g.visible = false;
     // the poster that watches
-    const eyes = name === "poster" && f > 0.4;
+    const eyes = (name === "poster" && f > 0.4) || name === "end";
     S.posters[1].material.map = eyes ? S.posterEyes : S.posterTex[1]; S.posters[1].material.emissiveMap = S.posters[1].material.map;
     return V(0, 1, -8);
   },

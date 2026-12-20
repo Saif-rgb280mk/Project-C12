@@ -16,11 +16,11 @@ window.EP = {
   update(t, name, f) {
     const x = TL.extras || [], talking = x.some(e => t >= e.start && t < e.end);
     const cam = name === "play" || name === "second";
-    S.lamp.intensity = name === "hook" ? 1.6 : 0; S.moon.intensity = cam ? 2.6 : name === "end" ? 1.2 : 2.0; HW.setClock(name === "hook" ? "8:12" : cam ? "3:07" : "3:12");
+    S.lamp.intensity = name === "hook" ? 1.6 : 0; S.moon.intensity = cam ? 2.6 : name === "end" ? 2.6 : 2.0; HW.setClock(name === "hook" ? "8:12" : cam ? "3:07" : "3:12");
     S.sleeper.g.visible = cam; S.nvLight.intensity = cam ? 3.5 : 0;
     S.visitor.g.visible = (name === "second" && f > 0.3) || (S.lastAt && t > S.lastAt);
     if (name === "second") S.visitor.g.rotation.y = x[0] && t > x[0].end ? lerp(-Math.PI / 2, Math.PI / 2, ease((t - x[0].end) / 0.25)) : -Math.PI / 2;
-    if (S.lastAt && t > S.lastAt) { S.visitor.g.position.set(0.0, 0, -0.95); S.visitor.g.rotation.y = -Math.PI / 2 - 0.9; } else S.visitor.g.position.set(0.3, 0, -1.7);
+    if (S.lastAt && t > S.lastAt) { S.visitor.g.position.set(0.0, 0, -0.95); S.visitor.g.rotation.y = -Math.PI / 2 - 0.9; } else S.visitor.g.position.set(0.05, 0, -1.95);
     const off = name === "unplug" ? f > 0.47 : name === "end";
     NV.ring(name === "end" ? "#ff2020" : "#3a7bff", off ? (talking ? 0.6 : 0) : 1, t, talking);
     return V(0, 1, -1);
@@ -28,7 +28,8 @@ window.EP = {
   shot(name, f, t) {
     const spk = V(-1.68, 0.88, -0.25);
     if (name === "hook") return { pos: V(-1.15, 1.1, -0.75), look: spk, fov: 36 };
-    if (name === "play" || name === "second") return { pos: V(-1.6, 1.0, -0.3), look: V(0.9, 0.55, -1.75), fov: name === "second" ? lerp(62, 48, ease(f)) : 62 };
+    if (name === "play") return { pos: V(-1.6, 1.0, -0.3), look: V(0.9, 0.55, -1.75), fov: 62 };
+    if (name === "second") return { pos: V(-1.6, 1.0, -0.3), look: V(lerp(0.9, 0.2, ease(f * 2)), lerp(0.55, 1.75, ease(f * 2)), lerp(-1.75, -1.9, ease(f * 2))), fov: lerp(62, 58, ease(f)) };
     if (name === "who") return { pos: V(-0.9, 1.25, -0.8), look: spk, fov: lerp(40, 26, ease(f)) };
     if (name === "unplug") return { pos: V(-1.2, 1.05, -0.6), look: spk, fov: 30 };
     if (S.lastAt && t > S.lastAt) return { pos: V(1.0, 0.95, -1.9), look: V(0.0, 1.5, -0.95), fov: lerp(55, 40, ease((t - S.lastAt) / 1.2)) };

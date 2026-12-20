@@ -101,6 +101,16 @@ Treat exact numbers from blogs as rough: most come from creator-tool companies, 
 2. He Had No Reflection (Part 2) #shorts
 3. The Store Burned Down in 2003… (Part 3 FINAL) #shorts
 
+**Station Zero**
+1. The Last Train Stopped at a Station With No Exit 🚇 (Part 1) #shorts
+2. If Anything Looks Wrong… Turn Back (Part 2) #shorts
+3. The Man in the Hallway Had MY Face (Part 3 FINAL) #shorts
+
+**NOVA**
+1. My Smart Speaker Woke Me Up at 3 AM… 🔊 (Part 1) #shorts
+2. I Played Back What It Heard While I Slept (Part 2) #shorts
+3. It Was Never Talking to Me (Part 3 FINAL) #shorts
+
 **Description template:** "Part X of [Series] 👀 Watch all parts in order… if you dare. #horror #scarystory #horrorstory #creepy #shorts"
 
 ## Posting schedule: one full series per day (Amman time)
@@ -116,11 +126,16 @@ Post every part of a series on the same day, a few hours apart, so viewers who f
 | **Fri Dec 25** | Level 0 (Backrooms) | 5:00 pm | 8:00 pm | 10:30 pm | |
 | **Sat Dec 26** | Emergency Alert | 5:00 pm | 8:00 pm | 10:30 pm | |
 | **Sun Dec 27** | Night Shift Rules | 5:00 pm | 8:00 pm | 10:30 pm | |
+| **Mon Dec 28** | Station Zero | 5:00 pm | 8:00 pm | 10:30 pm | |
+| **Tue Dec 29** | NOVA | 5:00 pm | 8:00 pm | 10:30 pm | |
 
 ## 9. Round 3 research: why these three series
 - **Backrooms / liminal spaces** are the biggest internet-horror trend going into 2026. Kane Parsons' Backrooms series became an A24 feature film, and liminal-space horror (empty offices, pools, hallways) keeps spreading. Everyone already knows the setting, so the hook needs no explaining.
 - **Analog horror / Emergency Alert (EAS)** works because the format feels real: a fake official broadcast, robotic voice, crawling text and rules ("do not open the door"). It is one of the best-known analog-horror formats.
 - **Rules horror** ("My job came with rules") builds suspense right away. Each rule is a promise that something will go wrong, so viewers stay to see which rule breaks. It also gets comments ("I would have broken rule 2").
+
+- **Station Zero (spot the anomaly):** "spot what's different" horror is one of the most popular liminal formats right now. 5 hidden strange things across the 3 parts (poster eyes, an extra door, the smiling man, red lights, the man with your face) make people rewatch and comment what they found. The last part asks directly: "How many did you spot?"
+- **NOVA (smart-speaker horror):** a device almost every viewer has in their room, a robot voice that says things nobody asked, and night-vision playback (found-footage style). It feels close to home, which makes it scarier.
 
 ## 10. Retention lessons to use next (Round 3)
 - **Viewed vs. swiped away** in YouTube Studio is the first number to check. The decision happens in 1–2 seconds, so never open on a wide calm shot: open on the scariest frame (our 1-second cold open does this).
