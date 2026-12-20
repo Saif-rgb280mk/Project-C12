@@ -4,49 +4,49 @@
    "beat": "hook",
    "text": "The thing outside my door sounded exactly like my mom.",
    "start": 0.35,
-   "end": 3.125,
+   "end": 3.739,
    "file": "line_00.wav"
   },
   {
    "beat": "voice",
    "text": "It kept calling my name, over and over.",
-   "start": 3.575,
-   "end": 5.914,
+   "start": 4.189,
+   "end": 6.435,
    "file": "line_01.wav"
   },
   {
    "beat": "peep",
    "text": "I looked through the peephole. It was her. Same coat. Same smile.",
-   "start": 11.771,
-   "end": 16.024,
+   "start": 11.401,
+   "end": 16.226,
    "file": "line_02.wav"
   },
   {
    "beat": "tv2",
    "text": "Then the TV changed again.",
-   "start": 16.474,
-   "end": 17.89,
+   "start": 16.676,
+   "end": 18.763,
    "file": "line_03.wav"
   },
   {
    "beat": "smile",
    "text": "When I looked back, her smile was wider. Way too wide.",
-   "start": 21.711,
-   "end": 24.704,
+   "start": 22.584,
+   "end": 26.173,
    "file": "line_04.wav"
   },
   {
    "beat": "call",
    "text": "Then my phone rang. It was my mom. The real one. Still at the wedding.",
-   "start": 25.154,
-   "end": 29.497,
+   "start": 26.623,
+   "end": 30.815,
    "file": "line_05.wav"
   },
   {
    "beat": "end",
    "text": "So who was knocking? Part three is the last one.",
-   "start": 29.947,
-   "end": 32.615,
+   "start": 31.265,
+   "end": 35.638,
    "file": "line_06.wav"
   }
  ],
@@ -55,19 +55,19 @@
    "after": "voice",
    "text": "Sweetie, please. It's so cold out here.",
    "speaker": "her",
-   "start": 6.364,
-   "end": 11.321,
+   "start": 6.885,
+   "end": 10.951,
    "file": "ent_00.wav"
   },
   {
    "after": "tv2",
    "text": "Do not look at them. They are learning your face.",
    "speaker": "tv",
-   "start": 18.34,
-   "end": 21.261,
+   "start": 19.213,
+   "end": 22.134,
    "file": "ent_01.wav"
   }
  ],
- "total": 34.665,
- "voice": "espeak-mbrola"
+ "total": 37.688,
+ "voice": "hq"
 }

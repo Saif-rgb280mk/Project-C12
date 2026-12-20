@@ -4,49 +4,49 @@
    "beat": "hook",
    "text": "My new night shift job came with a list of rules. I thought it was a joke.",
    "start": 0.35,
-   "end": 4.005,
+   "end": 5.059,
    "file": "line_00.wav"
   },
   {
    "beat": "rule1",
    "text": "Rule one. Never look at the security camera in aisle four.",
-   "start": 4.455,
-   "end": 7.574,
+   "start": 5.509,
+   "end": 9.228,
    "file": "line_01.wav"
   },
   {
    "beat": "rule2",
    "text": "Rule two. If a customer has no reflection in the door, don't sell them anything.",
-   "start": 8.024,
-   "end": 12.452,
+   "start": 9.678,
+   "end": 14.319,
    "file": "line_02.wav"
   },
   {
    "beat": "rule3",
    "text": "Rule three. At three A M, the freezer will knock. Do not open it.",
-   "start": 12.902,
-   "end": 16.78,
+   "start": 14.769,
+   "end": 18.868,
    "file": "line_03.wav"
   },
   {
    "beat": "quiet",
    "text": "My first night was quiet. Too quiet.",
-   "start": 17.23,
-   "end": 19.547,
+   "start": 19.318,
+   "end": 21.565,
    "file": "line_04.wav"
   },
   {
    "beat": "knock",
    "text": "At three A M, the freezer started knocking.",
-   "start": 19.998,
-   "end": 22.254,
+   "start": 22.015,
+   "end": 24.26,
    "file": "line_05.wav"
   },
   {
    "beat": "end",
    "text": "And on the camera in aisle four, someone was standing inside it. Stay tuned for part two.",
-   "start": 27.397,
-   "end": 32.165,
+   "start": 29.555,
+   "end": 34.995,
    "file": "line_06.wav"
   }
  ],
@@ -55,11 +55,11 @@
    "after": "knock",
    "text": "It's so cold in here. Let me out.",
    "speaker": "her",
-   "start": 22.704,
-   "end": 26.947,
+   "start": 24.71,
+   "end": 29.105,
    "file": "ent_00.wav"
   }
  ],
- "total": 34.215,
- "voice": "espeak-mbrola"
+ "total": 37.045,
+ "voice": "hq"
 }

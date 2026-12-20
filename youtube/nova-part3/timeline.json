@@ -1,0 +1,66 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Nova was unplugged. But she kept talking.",
+   "start": 0.35,
+   "end": 2.729,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "power",
+   "text": "Then the power went out. In the whole building.",
+   "start": 3.179,
+   "end": 5.89,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "ring",
+   "text": "Her light turned on anyway. Blue. Then red.",
+   "start": 6.34,
+   "end": 9.503,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "tired",
+   "text": "She said the thing under my bed was tired of waiting.",
+   "start": 9.953,
+   "end": 13.04,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "look",
+   "text": "I turned on my flashlight. And slowly looked under the bed.",
+   "start": 16.841,
+   "end": 20.736,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Nova was never talking to me. Would you look? Comment below.",
+   "start": 23.183,
+   "end": 27.667,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "tired",
+   "text": "She says you can stop pretending to sleep.",
+   "speaker": "tv",
+   "start": 13.49,
+   "end": 16.391,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "look",
+   "text": "Found you.",
+   "speaker": "it",
+   "start": 21.186,
+   "end": 22.733,
+   "file": "ent_01.wav"
+  }
+ ],
+ "total": 29.717,
+ "voice": "hq"
+}

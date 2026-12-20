@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I got off the last train. And the station had no exit.",
+   "start": 0.35,
+   "end": 3.629,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "sign",
+   "text": "Just one sign. If you see anything strange, turn back.",
+   "start": 4.079,
+   "end": 8.23,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "walk",
+   "text": "If everything is normal, keep walking. Find exit zero.",
+   "start": 8.68,
+   "end": 13.168,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "walker",
+   "text": "A man in a suit walked past me. He never looked up.",
+   "start": 13.618,
+   "end": 16.973,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "loop",
+   "text": "I turned the corner. And I was back at the start.",
+   "start": 17.423,
+   "end": 20.517,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "poster",
+   "text": "Same hallway. Same posters. But one poster was looking at me.",
+   "start": 20.967,
+   "end": 26.148,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "I should have turned back. Stay tuned for part two.",
+   "start": 28.594,
+   "end": 31.254,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "poster",
+   "text": "You noticed.",
+   "speaker": "it",
+   "start": 26.598,
+   "end": 28.144,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 33.304,
+ "voice": "hq"
+}
