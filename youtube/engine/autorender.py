@@ -36,7 +36,7 @@ def start(folder):
     out = json.loads((YT / folder / "script.json").read_text())["out"]
     cmd = (f"cd {YT} && python3 engine/voice.py {folder} > /dev/null && cd engine && node render.js ../{folder} > /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1 "
            f"&& python3 mix_horror.py ../{folder} >> /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1 "
-           f"&& cd .. && python3 engine/post.py {folder} {out} {part_of(folder)} /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/cta >> /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1 && rm -f {folder}/_post_* {folder}/post_audio*.wav")
+           f"&& cd .. && python3 engine/post.py {folder} {out} {part_of(folder)} /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/cta >> /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1 && rm -f {folder}/_post_* {folder}/post_audio*.wav && engine/loud.sh {folder}/{out} >> /tmp/claude-0/-home-user-Project-C12/0031ee46-ad2a-5e58-a84e-60c82abc892a/scratchpad/yt/auto_{folder}.log 2>&1")
     running[folder] = (subprocess.Popen(["bash", "-c", cmd]), out)
 
 
