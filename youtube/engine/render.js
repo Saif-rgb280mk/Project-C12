@@ -12,13 +12,15 @@ const fs = require("fs"), path = require("path");
   const errors = []; page.on("pageerror", e => errors.push(e.message)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto("file://" + path.join(__dirname, "engine.html"));
   const world = JSON.parse(fs.readFileSync(path.join(dir, "script.json"))).world;
-  if (["horror", "cctv", "elevator", "backrooms", "alert", "store"].includes(world)) {
+  if (["horror", "cctv", "elevator", "backrooms", "alert", "store", "station", "nova"].includes(world)) {
     await page.addScriptTag({ path: path.join(__dirname, "reflector.js") });
     await page.addScriptTag({ path: path.join(__dirname, "horror.js") });
   }
   if (world === "elevator") await page.addScriptTag({ path: path.join(__dirname, "elevator.js") });
   if (world === "backrooms") await page.addScriptTag({ path: path.join(__dirname, "backrooms.js") });
   if (world === "store") await page.addScriptTag({ path: path.join(__dirname, "store.js") });
+  if (world === "station") await page.addScriptTag({ path: path.join(__dirname, "station.js") });
+  if (world === "nova") await page.addScriptTag({ path: path.join(__dirname, "nova.js") });
   await page.addScriptTag({ path: path.join(dir, "ep.js") });
   const info = await page.evaluate(tl => setup(tl), timeline);
   const FPS = 30, n = info.frames;
