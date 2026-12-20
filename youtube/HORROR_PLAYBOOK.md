@@ -113,7 +113,7 @@ Treat exact numbers from blogs as rough: most come from creator-tool companies, 
 
 **Description template:** "Part X of [Series] 👀 Watch all parts in order… if you dare. #horror #scarystory #horrorstory #creepy #shorts"
 
-## Posting schedule: one full series per day (Amman time)
+## Posting schedule: one full series per day (your local time)
 Post every part of a series on the same day, a few hours apart, so viewers who find Part 1 can binge the rest.
 
 | Day | Series | Part 1 | Part 2 | Part 3 | Part 4 |

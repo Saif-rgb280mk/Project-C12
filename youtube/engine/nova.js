@@ -59,7 +59,7 @@ NV.app = (t, page, o = {}) => {
   if (page === "setup") {
     ctx.fillStyle = "#fff"; ctx.font = "800 52px DejaVu Sans"; ctx.fillText("Hi! I'm Nova.", W / 2, y0 + 480);
     ctx.fillStyle = "#9aa3b2"; ctx.font = "500 36px DejaVu Sans"; ctx.fillText("Your new smart speaker", W / 2, y0 + 540);
-    const items = ["Alarms  7:00 AM", "Weather  Amman 14°", "Your name  saved \u2713"]; ctx.font = "600 38px DejaVu Sans";
+    const items = ["Alarms  7:00 AM", "Weather  Cloudy 14°", "Bedroom  connected \u2713"]; ctx.font = "600 38px DejaVu Sans";
     items.forEach((s, i) => { if ((o.k || 1) * 3 > i) { ctx.fillStyle = "#1b2130"; ctx.beginPath(); ctx.roundRect(x0 + 50, y0 + 600 + i * 90, w - 100, 70, 20); ctx.fill(); ctx.fillStyle = "#e8ecf4"; ctx.fillText(s, W / 2, y0 + 648 + i * 90); } });
   } else if (page === "playback") {
     ctx.fillStyle = "#fff"; ctx.font = "800 46px DejaVu Sans"; ctx.fillText("Recording  \u2022  3:07 AM", W / 2, y0 + 470);
