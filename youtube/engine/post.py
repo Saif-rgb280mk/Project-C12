@@ -32,6 +32,10 @@ def clear(t0):
 gaps = [l["end"] - 0.1 for l in tl["lines"][:-1]]
 cands = [g for g in gaps if 0.35 * D < g < 0.8 * D and clear(g)]
 tm = min(cands, key=lambda g: abs(g - 0.6 * D)) if cands else 0.6 * D
+# manual picks: an episode folder may hold post.json {"tease": seconds, "cta": seconds} when the automatic choice is weak
+over = json.loads((HERE / "post.json").read_text()) if (HERE / "post.json").exists() else {}
+if "tease" in over: tt = max(0.0, min(float(over["tease"]), D - TEASE - 0.1))
+if "cta" in over: tm = float(over["cta"])
 nxt = f"p{PART + 1}" if PART < OF else "final"
 mid, end = CTA / f"mid_{nxt}", CTA / f"end_{nxt}"
 

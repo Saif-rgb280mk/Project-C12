@@ -35,7 +35,10 @@ window.EP = {
   shake(name) { return name === "knock" ? 0.004 : 0.002; },
   overlay(t, name, f) {
     const x = TL.extras || [], speaking = x.some(e => t >= e.start && t < e.end);
-    if (name === "alert") HW.eas(ctx, W, H * 0.72, t, ["THIS IS NOT A TEST", "STAY INSIDE", "LOCK YOUR DOORS"]);
+    if (name === "alert") {   // full-screen broadcast, pushed below the series label so the banner and crawl stay clear of the captions
+      ctx.fillStyle = "#00125a"; ctx.fillRect(0, 0, W, H * 0.86);
+      ctx.save(); ctx.translate(0, H * 0.14); HW.eas(ctx, W, H * 0.72, t, ["THIS IS NOT A TEST", "STAY INSIDE", "LOCK YOUR DOORS"]); ctx.restore();
+    }
     if (name === "text") HW.drawChat(t, S.msgs, { header: "Mom ❤" });
     if (name === "knock") { let k2 = 0; for (const k of S.knocks) if (t > k && t < k + 0.1) k2 = 1; if (k2) tint("#000", 0.3); }
     if (name === "end") edgeGlow("rgba(200,0,10,0.9)", 0.5);

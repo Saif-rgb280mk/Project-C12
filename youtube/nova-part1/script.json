@@ -1,0 +1,46 @@
+{
+  "title": "NOVA (Part 1)",
+  "world": "nova",
+  "music": "horror2",
+  "out": "Nova_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "My new smart speaker was only supposed to play music."
+    },
+    {
+      "beat": "setup",
+      "text": "I named her Nova. She knew my alarms, the weather, my name."
+    },
+    {
+      "beat": "night",
+      "text": "At three A M, her light turned on by itself."
+    },
+    {
+      "beat": "ask",
+      "text": "I asked her what was wrong. She said."
+    },
+    {
+      "beat": "alone",
+      "text": "I live alone. I checked the closet. The hallway. Nothing."
+    },
+    {
+      "beat": "end",
+      "text": "Then Nova said one more thing. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "ask",
+      "text": "Someone else is breathing in your room.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    },
+    {
+      "after": "end",
+      "text": "Not there. Look down.",
+      "file": "ent_01.wav",
+      "speaker": "tv"
+    }
+  ]
+}
