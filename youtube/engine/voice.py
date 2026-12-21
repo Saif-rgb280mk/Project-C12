@@ -16,6 +16,9 @@ GAP = 0.45 if SCRIPT.get("music") == "horror2" else 0.32      # silence between 
 LEAD = 0.35     # silence before the first line
 
 def synth(text, path, creepy=False):
+    keep = None   # KEEP_LEN=1: a re-voiced character line keeps the exact length of the old file, so the video timing stays identical
+    if os.environ.get("KEEP_LEN") and creepy and path.exists():
+        with wave.open(str(path)) as w0: keep = w0.getnframes() / w0.getframerate()
     raw = path.with_suffix(".raw.wav")
     hq2, hq = HERE / "voice_hq2" / path.name, HERE / "voice_hq" / path.name
     if hq2.exists():
@@ -64,6 +67,7 @@ def synth(text, path, creepy=False):
               "[low][hi][sub][pre]amix=inputs=4:normalize=0,afreqshift=shift=-18,vibrato=f=4.5:d=0.06,acrusher=bits=12:mix=0.12,"
               "aecho=0.8:0.5:90|210|420:0.35|0.22|0.12,"
               "apad=pad_dur=0.6,acompressor=threshold=-20dB:ratio=4,loudnorm=I=-15:TP=-1.5[out]")
+        if keep: fc = fc[:-len("[out]")] + f",apad=whole_dur={keep:.4f},atrim=end={keep:.4f}[out]"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "1", str(path)], check=True)
         raw.unlink()
         with wave.open(str(path)) as w:
