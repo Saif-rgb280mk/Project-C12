@@ -490,3 +490,29 @@ HW.peephole = () => {
   ctx.save(); ctx.globalCompositeOperation = "destination-in"; const g = ctx.createRadialGradient(W / 2, H * 0.45, W * 0.3, W / 2, H * 0.45, W * 0.44); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
   ctx.save(); ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.restore();
 };
+// ---- "Only on Camera": full-screen phone camera UI (the 3D view is the phone's view), gallery grid -----------------
+HW.camUI = (t, o = {}) => {
+  ctx.save(); ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, 0, W, 270); ctx.fillRect(0, H - 430, W, 430);
+  ctx.fillStyle = "#fff"; ctx.font = "600 40px DejaVu Sans"; ctx.textAlign = "center";
+  ["VIDEO", "PHOTO", "SELFIE"].forEach((m, i) => { ctx.fillStyle = m === (o.mode || "PHOTO") ? "#ffd23f" : "#cfcfcf"; ctx.fillText(m, W / 2 + (i - 1) * 230, H - 330); });
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(W / 2, H - 190, 78, 0, 7); ctx.stroke();
+  ctx.fillStyle = o.mode === "VIDEO" ? "#ff3030" : "#fff"; ctx.beginPath(); ctx.arc(W / 2, H - 190, o.press ? 52 : 62, 0, 7); ctx.fill();
+  ctx.fillStyle = "#3a3a3a"; ctx.beginPath(); ctx.roundRect(110, H - 240, 100, 100, 18); ctx.fill();
+  if (o.flash) { ctx.fillStyle = "#ffd23f"; ctx.font = "700 44px DejaVu Sans"; ctx.fillText("\u26A1", 120, 250); }
+  if (o.mode === "VIDEO") { ctx.fillStyle = "#ff3030"; ctx.beginPath(); ctx.arc(W / 2 - 110, 236, 14, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "700 40px DejaVu Sans Mono"; ctx.fillText("00:0" + Math.floor(o.sec || 0) % 10 + ":" + String(Math.floor((o.sec || 0) * 30) % 30).padStart(2, "0"), W / 2 + 30, 250); }
+  // focus square
+  if (o.focus) { const [x, y] = o.focus; ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 5; ctx.strokeRect(x - 90, y - 90, 180, 180); }
+  ctx.restore();
+};
+HW.gallery = (t, k, o = {}) => {
+  ctx.fillStyle = "#0b0b0e"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.font = "800 56px DejaVu Sans"; ctx.textAlign = "left"; ctx.fillText("Recents", 50, 330);
+  ctx.fillStyle = "#9a9aa8"; ctx.font = "500 38px DejaVu Sans"; ctx.fillText((o.count || 200) + " new photos  \u2022  3:00 \u2013 5:41 AM", 50, 390);
+  const n = Math.floor(clamp(k, 0, 1) * 24), cell = (W - 40) / 4;
+  for (let i = 0; i < n; i++) {
+    const x = 20 + (i % 4) * cell, y = 440 + Math.floor(i / 4) * cell;
+    ctx.fillStyle = `rgb(${14 + rnd(i) * 10},${16 + rnd(i, 2) * 10},${24 + rnd(i, 3) * 14})`; ctx.fillRect(x + 4, y + 4, cell - 8, cell - 8);
+    ctx.fillStyle = "#26324a"; ctx.fillRect(x + 20, y + cell * 0.55, cell - 40, cell * 0.25);   // the bed from above
+    ctx.fillStyle = "#c9a68a"; ctx.beginPath(); ctx.arc(x + cell * 0.32, y + cell * 0.62, 12, 0, 7); ctx.fill();
+    if (i === n - 1 && o.video) { ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(x + 4, y + 4, cell - 8, cell - 8); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x + cell * 0.4, y + cell * 0.32); ctx.lineTo(x + cell * 0.66, y + cell * 0.5); ctx.lineTo(x + cell * 0.4, y + cell * 0.68); ctx.fill(); if (o.hi) { ctx.strokeStyle = "#ff3030"; ctx.lineWidth = 8; ctx.strokeRect(x, y, cell, cell); } }
+  }
+};
