@@ -516,3 +516,96 @@ HW.gallery = (t, k, o = {}) => {
     if (i === n - 1 && o.video) { ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(x + 4, y + 4, cell - 8, cell - 8); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x + cell * 0.4, y + cell * 0.32); ctx.lineTo(x + cell * 0.66, y + cell * 0.5); ctx.lineTo(x + cell * 0.4, y + cell * 0.68); ctx.fill(); if (o.hi) { ctx.strokeStyle = "#ff3030"; ctx.lineWidth = 8; ctx.strokeRect(x, y, cell, cell); } }
   }
 };
+
+// ---- 3D monster head (procedural): stretched skull-like face, deep eye sockets with pinpoint glowing pupils,
+// a too-wide mouth with jagged teeth, sunken cheeks, veined pale skin, wet sheen. Used for the 3D jump scares.
+HW.head3d = (seed = 1) => {
+  const g = new THREE.Group();
+  const skin = HW.canvasTex(512, 512, (c, w, h) => {
+    c.fillStyle = "#c4c2b8"; c.fillRect(0, 0, w, h);
+    for (let k = 0; k < 60; k++) { const rg = c.createRadialGradient(rnd(k, seed) * w, rnd(k, seed + 1) * h, 2, rnd(k, seed) * w, rnd(k, seed + 1) * h, 20 + rnd(k, 3) * 60); rg.addColorStop(0, `rgba(${80 + rnd(k, 4) * 40},${70 + rnd(k, 5) * 30},${60},0.35)`); rg.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = rg; c.fillRect(0, 0, w, h); }
+    c.strokeStyle = "rgba(60,30,50,0.55)"; c.lineWidth = 2;   // veins
+    for (let v = 0; v < 26; v++) { let x = rnd(v, seed + 7) * w, y = rnd(v, seed + 8) * h; c.beginPath(); c.moveTo(x, y); for (let s = 0; s < 14; s++) { x += (rnd(v, s) - 0.5) * 30; y += (rnd(s, v) - 0.3) * 26; c.lineTo(x, y); } c.stroke(); }
+    c.strokeStyle = "rgba(30,15,15,0.6)"; c.lineWidth = 1.5;   // cracks
+    for (let v = 0; v < 14; v++) { let x = rnd(v, seed + 9) * w, y = rnd(v, seed + 10) * h; c.beginPath(); c.moveTo(x, y); for (let s = 0; s < 6; s++) { x += (rnd(v + 3, s) - 0.5) * 50; y += (rnd(s + 5, v) - 0.5) * 50; c.lineTo(x, y); } c.stroke(); }
+  });
+  const geo = new THREE.SphereGeometry(1, 128, 128), p = geo.attributes.position, col = [];
+  const dent = (x, y, z, cx, cy, cz, r) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / (r * r));
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    y *= 1.38; if (y < -0.2) { x *= 1 + (y + 0.2) * 0.42; z *= 1 + (y + 0.2) * 0.12; }   // long face, narrow jaw
+    if (y > 0.5) { x *= 1 + (y - 0.5) * 0.08; }
+    let d = 0, dark = 0;
+    for (const sx of [-1, 1]) {
+      const e = dent(x, y, z, sx * 0.36, sx > 0 ? 0.24 : 0.3, 0.88, sx > 0 ? 0.24 : 0.31); d += 0.36 * e; dark = Math.max(dark, Math.min(1, e * 1.6));           // deep eye sockets
+      d += 0.13 * dent(x, y, z, sx * 0.55, -0.25, 0.72, 0.28);                                              // sunken cheeks
+      d -= 0.06 * dent(x, y, z, sx * 0.52, 0.02, 0.8, 0.16);                                                // cheekbones
+    }
+    d -= 0.07 * dent(x, y, z, 0, 0.62, 0.84, 0.35);                                                         // brow ridge
+    d += 0.05 * dent(x, y, z, 0, 0.0, 1.0, 0.1);                                                           // missing nose (two slits)
+    // the mouth: a too-wide curved gash
+    const my = -0.5 + 0.22 * x * x, inMouth = Math.abs(x) < 0.68 && z > 0.3 ? Math.exp(-((y - my + 0.02) ** 2) / 0.055) * Math.max(0, 1 - Math.abs(x) / 0.7) : 0;
+    d += 0.36 * inMouth; dark = Math.max(dark, Math.min(1, inMouth * 1.8));
+    const len = Math.sqrt(x * x + y * y + z * z), k = 1 - d;
+    p.setXYZ(i, x * k, y * k, z * k);
+    const sh = 1 - Math.min(1, dark) * 0.985; col.push(sh, sh * 0.97, sh * 0.95);
+  }
+  geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+  const head = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: skin, vertexColors: true, roughness: 0.42, metalness: 0.05 })); g.add(head);
+  // nostril slits
+  for (const sx of [-1, 1]) { const n = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.08, 4, 8), new THREE.MeshBasicMaterial({ color: "#050202" })); n.position.set(sx * 0.05, -0.02, 0.93); n.rotation.z = sx * 0.25; g.add(n); }
+  // eyes: dark sockets with tiny glowing pupils deep inside
+  g.eyes = [];
+  for (const sx of [-1, 1]) {
+    const eyeT = HW.canvasTex(128, 64, (c) => { c.fillStyle = "#e6dcb0"; c.fillRect(0, 0, 128, 64); c.strokeStyle = "rgba(170,20,20,0.8)"; c.lineWidth = 1.5; for (let v = 0; v < 18; v++) { let x = rnd(v, 31) * 128, y = rnd(v, 32) * 64; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < 5; q++) { x += (rnd(v, q) - 0.5) * 20; y += (rnd(q, v) - 0.5) * 14; c.lineTo(x, y); } c.stroke(); } });
+    const ey = sx > 0 ? 0.255 : 0.32, br = sx > 0 ? 0.068 : 0.082;
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(br, 24, 16), new THREE.MeshBasicMaterial({ map: eyeT })); ball.position.set(sx * 0.36, ey, 0.6); g.add(ball);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.015, 12, 8), new THREE.MeshBasicMaterial({ color: "#000" })); pupil.position.set(sx * 0.36 - sx * 0.01, ey, 0.6 + br - 0.002); g.add(pupil);
+    const glint = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), new THREE.MeshBasicMaterial({ color: "#fff" })); glint.position.set(sx * 0.36 - 0.018, ey + 0.014, 0.6 + br + 0.004); g.add(glint);
+    g.eyes.push(ball);
+  }
+  // teeth: jagged, uneven, yellowed, along the mouth curve (upper and lower rows)
+  const toothM = new THREE.MeshStandardMaterial({ color: "#d9cfa8", roughness: 0.35 });
+  for (let i = 0; i < 30; i++) {
+    const x = -0.6 + (i % 15) * 0.086 + (rnd(i, seed) - 0.5) * 0.02, upper = i < 15, my = -0.5 + 0.22 * x * x;
+    const t = new THREE.Mesh(new THREE.ConeGeometry(0.022 + rnd(i, 2) * 0.012, 0.09 + rnd(i, 3) * 0.08, 6), toothM);
+    const zz = Math.sqrt(Math.max(0.05, 1 - x * x * 0.9 - my * my * 0.45)) * 0.86;
+    t.position.set(x, my + (upper ? 0.11 : -0.07), zz); t.rotation.z = upper ? Math.PI : 0; t.rotation.x = upper ? -0.2 : 0.2; g.add(t);
+  }
+  // inside of the mouth (dark, wet)
+  const throat = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 16), new THREE.MeshBasicMaterial({ color: "#120404" })); throat.scale.set(1.2, 0.5, 0.5); throat.position.set(0, -0.5, 0.42); g.add(throat);
+  // long wet hair falling from the top and back
+  const hairM = new THREE.MeshStandardMaterial({ color: "#050505", roughness: 0.3 });
+  for (let i = 0; i < 70; i++) { const a = -2.2 + rnd(i, 21) * 4.4, r = 0.95, len = 1.4 + rnd(i, 22) * 1.2; const h = new THREE.Mesh(new THREE.BoxGeometry(0.03, len, 0.02), hairM); const zz = Math.cos(a) * r; if (zz > 0.55 && Math.abs(Math.sin(a)) < 0.55) continue; h.position.set(Math.sin(a) * r, 0.9 - len / 2, zz - 0.05); h.rotation.set((rnd(i, 23) - 0.5) * 0.2, a, (rnd(i, 24) - 0.5) * 0.15); g.add(h); }
+  return g;
+};
+// a 3D jump scare: the head lunges at the camera in its own little scene, drawn over the frame (k 0..1)
+HW.jumpScare3d = (k, seed = 1) => {
+  if (k <= 0 || k >= 1) return false;
+  if (!HW._scare) {
+    const sc = new THREE.Scene(); sc.background = new THREE.Color("#030202"); sc.fog = new THREE.Fog("#030202", 2.5, 7);
+    const head = HW.head3d(seed); sc.add(head);
+    const under = new THREE.PointLight("#9a1a10", 3, 6, 1.5); under.position.set(0, -1.8, 1.2); sc.add(under);
+    const rim = new THREE.PointLight("#9ac0ff", 8, 6, 1.5); rim.position.set(-1.8, 1.2, -0.4); sc.add(rim);
+    const key = new THREE.PointLight("#dfe8f0", 5, 7, 1.5); key.position.set(1.4, 1.6, 1.8); sc.add(key);
+    sc.add(new THREE.AmbientLight("#101418", 0.3));
+    const cam = new THREE.PerspectiveCamera(45, W / H, 0.05, 20);
+    HW._scare = { sc, head, cam };
+  }
+  const s = HW._scare, lunge = 1 - Math.pow(1 - Math.min(1, k / 0.35), 3);
+  const shake = (1 - k) * 0.06;
+  s.head.position.set(Math.sin(k * 97) * shake, Math.cos(k * 83) * shake, lerp(-5, -0.55, lunge) + Math.max(0, k - 0.35) * 0.4);
+  s.head.rotation.set(-0.08 + Math.sin(k * 40) * 0.05, Math.sin(k * 23) * 0.12, Math.sin(k * 61) * 0.08 * (1 - k) + 0.12);
+  s.head.eyes.forEach(e => e.scale.setScalar(0.9 + 0.2 * Math.sin(k * 120)));
+  s.cam.position.set(0, 0.05, 2.6); s.cam.lookAt(0, 0.05, 0); s.cam.aspect = W / H; s.cam.updateProjectionMatrix();
+  const was = renderer.toneMappingExposure; renderer.toneMappingExposure = 1.25;
+  renderer.render(s.sc, s.cam); renderer.toneMappingExposure = was;
+  ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  // chromatic split + flashes
+  ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = 0.35 * (1 - k); ctx.drawImage(renderer.domElement, 12, 0, W, H); ctx.restore();
+  tint("#ff0010", 0.18 * (1 - k)); if (k < 0.06) tint("#ffffff", 0.7);
+  return true;
+};
+// all jump scares now use the 3D head (the old painted face stays as the fallback)
+HW.jumpScare2d = HW.jumpScare;
+HW.jumpScare = (k, seed = 1) => { if (k <= 0 || k >= 1) return; if (!HW.jumpScare3d(k, seed)) HW.jumpScare2d(k, seed); };
