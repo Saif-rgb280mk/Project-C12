@@ -123,11 +123,6 @@ Post every part of a series on the same day, a few hours apart, so viewers who f
 | **Tue Dec 22** | Floor 13 | 4:00 pm | 6:30 pm | 9:00 pm | 11:00 pm |
 | **Wed Dec 23** | Unknown Number | 5:00 pm | 8:00 pm | 10:30 pm | |
 | **Thu Dec 24** | Camera 4 | 5:00 pm | 8:00 pm | 10:30 pm | |
-| **Fri Dec 25** | Level 0 (Backrooms) | 5:00 pm | 8:00 pm | 10:30 pm | |
-| **Sat Dec 26** | Emergency Alert | 5:00 pm | 8:00 pm | 10:30 pm | |
-| **Sun Dec 27** | Night Shift Rules | 5:00 pm | 8:00 pm | 10:30 pm | |
-| **Mon Dec 28** | Station Zero | 5:00 pm | 8:00 pm | 10:30 pm | |
-| **Tue Dec 29** | NOVA | 5:00 pm | 8:00 pm | 10:30 pm | |
 
 ## 9. Round 3 research: why these three series
 - **Backrooms / liminal spaces** are the biggest internet-horror trend going into 2026. Kane Parsons' Backrooms series became an A24 feature film, and liminal-space horror (empty offices, pools, hallways) keeps spreading. Everyone already knows the setting, so the hook needs no explaining.
@@ -143,6 +138,25 @@ Post every part of a series on the same day, a few hours apart, so viewers who f
 - **Silence before scares:** cut all sound for half a second before a jump scare. The silence makes viewers lean in, then the sting hits harder. Keep jump scares rare (1 per part) so they still work.
 - **Low drones and clashing notes** (dissonance) under the narration feel uneasy without the viewer knowing why.
 - **Test one thing at a time** over 10–20 Shorts (title style, hook type, length) before deciding what works.
+
+### Round 3: 6 posts a day, every 4 hours (two series a day)
+| Date and time | Video |
+|---|---|
+| Fri Dec 25, 8:00 am | Level 0 Part 1 |
+| Fri Dec 25, 12:00 pm | Level 0 Part 2 |
+| Fri Dec 25, 4:00 pm | Level 0 Part 3 |
+| Fri Dec 25, 8:00 pm | Emergency Alert Part 1 |
+| Sat Dec 26, 12:00 am | Emergency Alert Part 2 |
+| Sat Dec 26, 4:00 am | Emergency Alert Part 3 |
+| Sat Dec 26, 8:00 am | Night Shift Rules Part 1 |
+| Sat Dec 26, 12:00 pm | Night Shift Rules Part 2 |
+| Sat Dec 26, 4:00 pm | Night Shift Rules Part 3 |
+| Sat Dec 26, 8:00 pm | Station Zero Part 1 |
+| Sun Dec 27, 12:00 am | Station Zero Part 2 |
+| Sun Dec 27, 4:00 am | Station Zero Part 3 |
+| Sun Dec 27, 8:00 am | NOVA Part 1 |
+| Sun Dec 27, 12:00 pm | NOVA Part 2 |
+| Sun Dec 27, 4:00 pm | NOVA Part 3 |
 
 Schedule them all at once in YouTube (Upload → Visibility → Schedule). Pin a comment on each part pointing to the next one, and put each series in its own playlist.
 
