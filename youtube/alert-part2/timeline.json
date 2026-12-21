@@ -17,36 +17,36 @@
   {
    "beat": "peep",
    "text": "I looked through the peephole. It was her. Same coat. Same smile.",
-   "start": 11.401,
-   "end": 16.226,
+   "start": 11.367,
+   "end": 16.192,
    "file": "line_02.wav"
   },
   {
    "beat": "tv2",
    "text": "Then the TV changed again.",
-   "start": 16.676,
-   "end": 18.763,
+   "start": 16.642,
+   "end": 18.729,
    "file": "line_03.wav"
   },
   {
    "beat": "smile",
    "text": "When I looked back, her smile was wider. Way too wide.",
-   "start": 22.584,
-   "end": 26.173,
+   "start": 22.55,
+   "end": 26.139,
    "file": "line_04.wav"
   },
   {
    "beat": "call",
    "text": "Then my phone rang. It was my mom. The real one. Still at the wedding.",
-   "start": 26.623,
-   "end": 30.815,
+   "start": 26.589,
+   "end": 30.78,
    "file": "line_05.wav"
   },
   {
    "beat": "end",
    "text": "So who was knocking? Part three is the last one.",
-   "start": 31.265,
-   "end": 35.638,
+   "start": 31.23,
+   "end": 35.604,
    "file": "line_06.wav"
   }
  ],
@@ -56,18 +56,18 @@
    "text": "Sweetie, please. It's so cold out here.",
    "speaker": "her",
    "start": 6.885,
-   "end": 10.951,
+   "end": 10.917,
    "file": "ent_00.wav"
   },
   {
    "after": "tv2",
    "text": "Do not look at them. They are learning your face.",
    "speaker": "tv",
-   "start": 19.213,
-   "end": 22.134,
+   "start": 19.179,
+   "end": 22.1,
    "file": "ent_01.wav"
   }
  ],
- "total": 37.688,
+ "total": 37.654,
  "voice": "hq"
 }

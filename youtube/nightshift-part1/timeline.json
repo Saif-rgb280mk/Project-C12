@@ -45,8 +45,8 @@
   {
    "beat": "end",
    "text": "And on the camera in aisle four, someone was standing inside it. Stay tuned for part two.",
-   "start": 29.555,
-   "end": 34.995,
+   "start": 29.551,
+   "end": 34.991,
    "file": "line_06.wav"
   }
  ],
@@ -56,10 +56,10 @@
    "text": "It's so cold in here. Let me out.",
    "speaker": "her",
    "start": 24.71,
-   "end": 29.105,
+   "end": 29.101,
    "file": "ent_00.wav"
   }
  ],
- "total": 37.045,
+ "total": 37.041,
  "voice": "hq"
 }

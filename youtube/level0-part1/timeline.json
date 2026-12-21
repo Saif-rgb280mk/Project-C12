@@ -52,8 +52,8 @@
   {
    "beat": "end",
    "text": "I turned around. Stay tuned for part two.",
-   "start": 30.101,
-   "end": 32.473,
+   "start": 30.381,
+   "end": 32.753,
    "file": "line_07.wav"
   }
  ],
@@ -63,10 +63,10 @@
    "text": "Keep walking.",
    "speaker": "it",
    "start": 28.012,
-   "end": 29.651,
+   "end": 29.931,
    "file": "ent_00.wav"
   }
  ],
- "total": 34.523,
+ "total": 34.803,
  "voice": "hq"
 }

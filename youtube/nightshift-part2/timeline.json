@@ -45,8 +45,8 @@
   {
    "beat": "end",
    "text": "And I sold it to him. Biggest mistake of my life. Part three is the last one.",
-   "start": 26.6,
-   "end": 32.431,
+   "start": 26.548,
+   "end": 32.38,
    "file": "line_06.wav"
   }
  ],
@@ -56,10 +56,10 @@
    "text": "Just this, please. And your name.",
    "speaker": "it",
    "start": 21.681,
-   "end": 26.15,
+   "end": 26.098,
    "file": "ent_00.wav"
   }
  ],
- "total": 34.481,
+ "total": 34.43,
  "voice": "hq"
 }
