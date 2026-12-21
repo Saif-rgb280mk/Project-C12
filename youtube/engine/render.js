@@ -29,6 +29,19 @@ const fs = require("fs"), path = require("path");
   await page.addScriptTag({ path: path.join(dir, "ep.js") });
   const info = await page.evaluate(tl => setup(tl), timeline);
   const FPS = 30, n = info.frames;
+  const sc = process.argv.indexOf("--scares");
+  if (sc > 0) {   // render only the jump-scare windows (0.55 s each) as JPEG frames: <outdir>/s<k>_<frameIndex>.jpg + list.json
+    const out = process.argv[sc + 1]; fs.mkdirSync(out, { recursive: true });
+    const wins = await page.evaluate(() => [S.scareAt, S.scare2].filter(v => typeof v === "number" && isFinite(v)));
+    const list = [];
+    for (let k = 0; k < wins.length; k++) {
+      const i0 = Math.ceil(wins[k] * FPS), i1 = Math.floor((wins[k] + 0.55) * FPS);
+      for (let i = i0 - 4; i < i0; i++) await page.evaluate(tt => frame(tt), Math.max(0, i / FPS));
+      for (let i = i0; i <= i1; i++) { const url = await page.evaluate(tt => frame(tt), i / FPS); const f = path.join(out, `s${k}_${String(i).padStart(5, "0")}.jpg`); fs.writeFileSync(f, Buffer.from(url.split(",")[1], "base64")); list.push({ k, i, f }); }
+    }
+    fs.writeFileSync(path.join(out, "list.json"), JSON.stringify({ wins, list }));
+    console.log("scares", wins, "frames", list.length, "errors:", errors); await browser.close(); process.exit(errors.length ? 1 : 0);
+  }
   if (si > 0) {
     const ts = process.argv[si + 1].split(",").map(Number); let i = 0;
     if (process.argv.includes("--fast")) {  // only render a few frames before each still (camera settles), not the whole timeline
