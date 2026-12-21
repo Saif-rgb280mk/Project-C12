@@ -39,7 +39,7 @@
    "beat": "kitchen",
    "text": "But that night, I saw my mom in the kitchen. Smiling at the wall. For hours.",
    "start": 25.548,
-   "end": 30.58,
+   "end": 30.579,
    "file": "line_05.wav"
   },
   {
@@ -63,7 +63,7 @@
    "after": "kitchen",
    "text": "Goodnight, sweetie.",
    "speaker": "her",
-   "start": 31.03,
+   "start": 31.029,
    "end": 33.115,
    "file": "ent_01.wav"
   }

@@ -24,29 +24,29 @@
   {
    "beat": "black",
    "text": "Morning never came. The windows stayed black.",
-   "start": 15.263,
-   "end": 17.862,
+   "start": 15.211,
+   "end": 17.81,
    "file": "line_03.wav"
   },
   {
    "beat": "call",
    "text": "Then my manager called. She said the night shift was cancelled years ago.",
-   "start": 18.312,
-   "end": 22.26,
+   "start": 18.26,
+   "end": 22.207,
    "file": "line_04.wav"
   },
   {
    "beat": "fire",
    "text": "The store burned down in two thousand three.",
-   "start": 22.71,
-   "end": 24.954,
+   "start": 22.657,
+   "end": 24.902,
    "file": "line_05.wav"
   },
   {
    "beat": "end",
    "text": "So I'm still here. And the customers keep coming. Want the full list of rules? Comment rules below.",
-   "start": 25.404,
-   "end": 32.042,
+   "start": 25.352,
+   "end": 31.99,
    "file": "line_06.wav"
   }
  ],
@@ -56,10 +56,10 @@
    "text": "Welcome to the night shift. Forever.",
    "speaker": "it",
    "start": 10.846,
-   "end": 14.813,
+   "end": 14.761,
    "file": "ent_00.wav"
   }
  ],
- "total": 34.092,
+ "total": 34.04,
  "voice": "hq"
 }
