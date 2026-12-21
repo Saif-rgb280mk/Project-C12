@@ -196,6 +196,34 @@ Schedule them all at once in YouTube (Upload → Visibility → Schedule). Pin a
 
 Round 4 sources: [Fluxnote – 50 horror Shorts ideas 2026](https://fluxnote.io/guides/horror-youtube-shorts-ideas) · [Shortsninja – horror story plots](https://shortsninja.com/blog/horror-story-plots/) · [GetViralPilot – horror story videos](https://getviralpilot.com/blog/horror-story-video-creation-guide) · [Flowshorts – mystery Shorts ideas](https://flowshorts.app/youtube-shorts-ideas/mystery) · [MakeViral – mystery video format](https://www.makeviral.ai/tools/mystery-video-generator) · [TryMyPost – Shorts end screen strategy](https://www.trymypost.com/blog/youtube-shorts-end-screen-strategy-2026) · [Socialync – open loops](https://www.socialync.io/blog/open-loops-in-content-2026.md) · [Clipchamp – open loops](https://clipchamp.com/en/blog/boost-video-watch-time-open-loops) · [Opus – hook formulas](https://www.opus.pro/blog/youtube-shorts-hook-formulas) · [CapCut – cliffhanger endings](https://www.capcut.com/create/cliffhanger-endings-short-form-video-series)
 
+## 12. Round 5: two long series (6 parts each), scarier faces, scarier voices
+**Faces (uncanny valley research):** a face scares most when it is *almost* human: eyes a little too far apart, pupils too small, a smile too wide, one side not matching the other. So the new 3D jump-scare head has a stretched skull, deep sockets that don't match, yellow bloodshot eyes with pinpoint pupils, a mouth opened too wide with uneven teeth, cracks and veins. It lunges at the camera out of black with a cold rim light, a red light from below and a color split on the hit frame.
+**Voices (sound design research):** monster voices in films are *layered*, never one pitch-shifted take:
+- a low layer (pitched down about an octave) for weight,
+- a whisper layer on top for breath and texture,
+- a **reversed-reverb swell** that rises *into* the first word (the "something is coming" pre-echo),
+- formant shifting, so the throat sounds the wrong size, plus a slow wobble and a little grit.
+Each character now has its own recipe: the entity (4 layers, deep and gritty), the woman (3 detuned whispers + tremolo), the kid (a high voice with a hidden demon layer underneath). The narrator stays natural, so the creature voices stand out.
+**Long series:** 6 parts. Every part opens by repeating the last cliffhanger in one line (for people who missed it), adds one new rule or clue, and ends on a new open question. A HUD counter (passengers left, battery %) goes down each part, so viewers want to see it reach zero.
+
+### Round 5 schedule (6 a day, every 4 hours, continuing after Hollow Creek)
+| Date and time | Video | Title |
+|---|---|---|
+| Thu Dec 31, 8:00 pm | The Last Bus 1 | Our School Bus Driver Vanished… While We Were Driving 🚌 (Part 1) #shorts |
+| Fri Jan 1, 12:00 am | The Last Bus 2 | The Driver Was Only Visible in the Mirror (Part 2) #shorts |
+| Fri Jan 1, 4:00 am | The Last Bus 3 | I Was Holding Her Hand… Then She Was Gone (Part 3) #shorts |
+| Fri Jan 1, 8:00 am | The Last Bus 4 | There Was a Second Driver's Seat at the Back (Part 4) #shorts |
+| Fri Jan 1, 12:00 pm | The Last Bus 5 | The Person Driving the Bus Was ME (Part 5) #shorts |
+| Fri Jan 1, 4:00 pm | The Last Bus 6 | The Road Ends in One Mile. The Brakes Don't Work. (Part 6 FINAL) #shorts |
+| Fri Jan 1, 8:00 pm | Closing Time 1 | Never Fall Asleep in a Mall Before It Closes 🛍️ (Part 1) #shorts |
+| Sat Jan 2, 12:00 am | Closing Time 2 | The Mannequins Only Move When You Blink (Part 2) #shorts |
+| Sat Jan 2, 4:00 am | Closing Time 3 | My Friend's Last Video Was From INSIDE the Mall (Part 3) #shorts |
+| Sat Jan 2, 8:00 am | Closing Time 4 | Every Mannequin Had a Missing Kid's Name (Part 4) #shorts |
+| Sat Jan 2, 12:00 pm | Closing Time 5 | Every Camera Flash, They Were Closer (Part 5) #shorts |
+| Sat Jan 2, 4:00 pm | Closing Time 6 | The Cameras Only Showed ONE Kid… Me (Part 6 FINAL) #shorts |
+
+Round 5 sources: [Splice – Monster sound design](https://splice.com/blog/monster-sounds/) · [B&H – Spooky voice effects](https://www.bhphotovideo.com/explora/audio/tips-and-solutions/how-to-make-a-spooky-voice) · [SYFY – How horror sounds are made](https://www.syfy.com/syfy-wire/horror-movie-sound-design) · [Krotos – Monster voice design](https://www.krotosaudio.com/how-to-design-monster-voices/) · [A Sound Effect – Horror SFX](https://www.asoundeffect.com/horror-sound-effects/) · [BPS – The uncanny valley](https://www.bps.org.uk/psychologist/uncanny-valley) · [No Film School – Uncanny valley in horror](https://nofilmschool.com/uncanny-valley-horror)
+
 ## Sources
 - [Virvid – Turning Shorts views into subscribers](https://virvid.ai/blog/turning-shorts-views-into-subscribers-2026) · [TryMyPost – Shorts end screen strategy](https://www.trymypost.com/blog/youtube-shorts-end-screen-strategy-2026) · [YTShark – Shorts viewers to subscribers](https://ytshark.com/youtube-shorts-viewers-to-subscribers/) · [CapCut – Subscribers on Shorts](https://www.capcut.com/resource/how-to-get-subscribers-on-youtube-shorts) · [Metricool – Grow on YouTube](https://metricool.com/how-to-grow-on-youtube/)
 - [vidIQ – Shorts algorithm](https://vidiq.com/blog/post/youtube-shorts-algorithm/) · [vidIQ – Hooks](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/) · [EasyViral – 500 viral faceless Shorts](https://easyviral.ai/blog/we-analyzed-500-viral-faceless-shorts) · [Fluxnote – Horror Shorts ideas](https://fluxnote.io/guides/horror-youtube-shorts-ideas)

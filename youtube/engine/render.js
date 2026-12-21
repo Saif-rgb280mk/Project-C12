@@ -32,7 +32,7 @@ const fs = require("fs"), path = require("path");
   const sc = process.argv.indexOf("--scares");
   if (sc > 0) {   // render only the jump-scare windows (0.55 s each) as JPEG frames: <outdir>/s<k>_<frameIndex>.jpg + list.json
     const out = process.argv[sc + 1]; fs.mkdirSync(out, { recursive: true });
-    const wins = await page.evaluate(() => [S.scareAt, S.scare2].filter(v => typeof v === "number" && isFinite(v)));
+    const wins = await page.evaluate(() => [S.scareAt, S.scare2, S.endScare, S.turnAt].filter(v => typeof v === "number" && isFinite(v)));
     const list = [];
     for (let k = 0; k < wins.length; k++) {
       const i0 = Math.ceil(wins[k] * FPS), i1 = Math.floor((wins[k] + 0.55) * FPS);
