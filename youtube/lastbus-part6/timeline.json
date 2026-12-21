@@ -4,56 +4,56 @@
    "beat": "hook",
    "text": "The road ended in one mile. And the brakes didn't work.",
    "start": 0.35,
-   "end": 3.36,
+   "end": 4.5,
    "file": "line_00.wav"
   },
   {
    "beat": "mirror",
    "text": "In the mirror, the driver leaned forward and whispered.",
-   "start": 3.81,
-   "end": 6.368,
+   "start": 4.95,
+   "end": 7.716,
    "file": "line_01.wav"
   },
   {
    "beat": "turn",
    "text": "So I didn't stop. I turned the wheel, hard, into the tunnel wall.",
-   "start": 10.393,
-   "end": 14.098,
+   "start": 11.794,
+   "end": 15.934,
    "file": "line_02.wav"
   },
   {
    "beat": "wake",
    "text": "I woke up in my seat. Sunlight. The bus was parked at the hotel.",
-   "start": 14.548,
-   "end": 18.285,
+   "start": 16.384,
+   "end": 20.687,
    "file": "line_03.wav"
   },
   {
    "beat": "maya",
    "text": "Maya was next to me, yawning.",
-   "start": 18.735,
-   "end": 20.449,
+   "start": 21.137,
+   "end": 22.941,
    "file": "line_04.wav"
   },
   {
    "beat": "count",
    "text": "The teacher counted us. Thirty two. Thirty three.",
-   "start": 23.771,
-   "end": 26.878,
+   "start": 26.466,
+   "end": 30.082,
    "file": "line_05.wav"
   },
   {
    "beat": "driver",
    "text": "Then the driver turned around and smiled at me.",
-   "start": 27.328,
-   "end": 29.801,
+   "start": 30.532,
+   "end": 32.772,
    "file": "line_06.wav"
   },
   {
    "beat": "end",
    "text": "Would you get back on that bus? Comment below.",
-   "start": 33.276,
-   "end": 35.923,
+   "start": 36.503,
+   "end": 38.777,
    "file": "line_07.wav"
   }
  ],
@@ -62,27 +62,27 @@
    "after": "mirror",
    "text": "If you stop, you stay.",
    "speaker": "it",
-   "start": 6.818,
-   "end": 9.943,
+   "start": 8.166,
+   "end": 11.344,
    "file": "ent_00.wav"
   },
   {
    "after": "maya",
    "text": "You were talking in your sleep the whole ride.",
    "speaker": "friend",
-   "start": 20.899,
-   "end": 23.321,
+   "start": 23.391,
+   "end": 26.016,
    "file": "ent_01.wav"
   },
   {
    "after": "driver",
    "text": "See you on the way home.",
    "speaker": "it",
-   "start": 30.251,
-   "end": 32.826,
+   "start": 33.222,
+   "end": 36.053,
    "file": "ent_02.wav"
   }
  ],
- "total": 37.973,
- "voice": "espeak-mbrola"
+ "total": 40.827,
+ "voice": "hq"
 }
