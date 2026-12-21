@@ -102,3 +102,36 @@ ST.rules = (t, shown, highlight, o = {}) => {
   });
   ctx.restore();
 };
+// ---- "Receipt From Tomorrow" helpers -------------------------------------------------------------
+// the old man in the gray coat (with the faded name tag), placed at the counter
+ST.oldMan = () => {
+  const p = HW.person({ shirt: "#6c6e72", pants: "#2a2a2e", skin: "#d0b49c" }); p.head.children[1].material = new THREE.MeshStandardMaterial({ color: "#d8d8d8" });
+  const tagT = HW.canvasTex(128, 48, (g) => { g.fillStyle = "#e8e0c0"; g.fillRect(0, 0, 128, 48); g.fillStyle = "#222"; g.font = "800 30px DejaVu Sans"; g.textAlign = "center"; g.fillText("SAM", 64, 36); });
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.045), new THREE.MeshBasicMaterial({ map: tagT })); tag.position.set(0.09, 0.5, -0.195); tag.rotation.y = Math.PI; p.torso.add(tag);
+  const scar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.006, 0.01), new THREE.MeshBasicMaterial({ color: "#7a3030" })); scar.position.set(0, -0.62, -0.06); p.armL.add(scar);
+  return p;
+};
+// the receipt, big on screen. lines: [{t: text, hi: highlight 0..1, done: strike}] ; date line on top
+ST.receipt = (k, lines, o = {}) => {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k, 0, 1);
+  ctx.translate(W / 2, 880); ctx.scale(1.22, 1.22); ctx.translate(-W / 2, -880);
+  const w = 620, x0 = (W - w) / 2, y0 = 360, h = 1060;
+  ctx.translate(W / 2, y0 + h / 2); ctx.rotate(0.02); ctx.translate(-W / 2, -(y0 + h / 2));
+  ctx.fillStyle = "#f7f4ea"; ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = 40; ctx.fillRect(x0, y0, w, h); ctx.shadowBlur = 0;
+  for (let i = 0; i < 31; i++) { ctx.fillStyle = "#f7f4ea"; ctx.beginPath(); ctx.moveTo(x0 + i * 20, y0 + h); ctx.lineTo(x0 + i * 20 + 10, y0 + h + 12); ctx.lineTo(x0 + i * 20 + 20, y0 + h); ctx.fill(); }
+  ctx.fillStyle = "#222"; ctx.textAlign = "center"; ctx.font = "800 40px DejaVu Sans Mono"; ctx.fillText("NIGHT & DAY MART", W / 2, y0 + 70);
+  ctx.font = "600 30px DejaVu Sans Mono"; ctx.fillText("OPEN 24H", W / 2, y0 + 110);
+  ctx.fillStyle = o.redDate ? "#b00010" : "#222"; ctx.font = "800 34px DejaVu Sans Mono"; ctx.fillText(o.date || "DATE: TOMORROW", W / 2, y0 + 170);
+  ctx.fillStyle = "#222"; ctx.fillText("- - - - - - - - - - - - -", W / 2, y0 + 210); ctx.textAlign = "left"; ctx.font = "600 32px DejaVu Sans Mono";
+  let y = y0 + 260;
+  (o.items || ["MILK 1L        1.99", "BREAD          2.49"]).forEach(it => { ctx.fillStyle = "#222"; ctx.fillText(it, x0 + 50, y); y += 46; });
+  ctx.fillText("- - - - - - - - - - - - -", x0 + 50, y); y += 56;
+  lines.forEach(l => {
+    if (l.hi) { ctx.fillStyle = `rgba(255,60,60,${0.25 * l.hi})`; ctx.fillRect(x0 + 30, y - 38, w - 60, 52); }
+    ctx.fillStyle = l.red ? "#b00010" : "#222"; ctx.font = (l.hand ? "italic 700 34px DejaVu Serif" : "700 32px DejaVu Sans Mono"); ctx.fillText(l.t, x0 + 50, y);
+    if (l.done) { ctx.strokeStyle = "#b00010"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0 + 45, y - 10); ctx.lineTo(x0 + 50 + ctx.measureText(l.t).width + 5, y - 10); ctx.stroke(); }
+    y += 58;
+  });
+  ctx.fillStyle = "#555"; ctx.font = "600 28px DejaVu Sans Mono"; ctx.textAlign = "center"; ctx.fillText(o.cashier || "CASHIER: SAM", W / 2, y0 + h - 40);
+  ctx.restore();
+};
