@@ -1,0 +1,40 @@
+{
+  "title": "Hollow Creek (Part 2)",
+  "world": "town",
+  "music": "horror2",
+  "out": "HollowCreek_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Dad answered the call from Hollow Creek."
+    },
+    {
+      "beat": "voice",
+      "text": "It was a recording. A town meeting, from nineteen fifty two."
+    },
+    {
+      "beat": "names",
+      "text": "They read a list of names. Our names. Me, mom, and dad."
+    },
+    {
+      "beat": "car",
+      "text": "Dad dropped the phone and started the car. The GPS said one thing."
+    },
+    {
+      "beat": "loop",
+      "text": "We drove for an hour. Every road led back to the welcome sign."
+    },
+    {
+      "beat": "end",
+      "text": "And now it said, population three. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "car",
+      "text": "You have arrived.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    }
+  ]
+}

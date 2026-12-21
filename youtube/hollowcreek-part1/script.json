@@ -1,0 +1,40 @@
+{
+  "title": "Hollow Creek (Part 1)",
+  "world": "town",
+  "music": "horror2",
+  "out": "HollowCreek_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Our GPS took us to a town that isn't on any map."
+    },
+    {
+      "beat": "road",
+      "text": "We were driving home at night. The GPS said, turn left. There was no road. Then there was."
+    },
+    {
+      "beat": "sign",
+      "text": "A sign said, welcome to Hollow Creek. Population, zero."
+    },
+    {
+      "beat": "town",
+      "text": "Houses with lights on. Cars in driveways. Nobody anywhere."
+    },
+    {
+      "beat": "clocks",
+      "text": "And every clock in every window said three seventeen."
+    },
+    {
+      "beat": "end",
+      "text": "Then dad's phone rang. Caller ID, Hollow Creek. Part two. Would you answer?"
+    }
+  ],
+  "voices": [
+    {
+      "after": "road",
+      "text": "Turn left. Then stay.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    }
+  ]
+}

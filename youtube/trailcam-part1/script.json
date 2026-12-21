@@ -1,0 +1,40 @@
+{
+  "title": "Trail Cam (Part 1)",
+  "world": "woods",
+  "music": "horror2",
+  "out": "TrailCam_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "My grandpa's trail camera takes one photo every night. Last night's photo scared him."
+    },
+    {
+      "beat": "cabin",
+      "text": "He lives alone in a cabin, deep in the woods. The camera points at the trees."
+    },
+    {
+      "beat": "photos",
+      "text": "Night one, a deer. Night two, nothing. Night three, something standing between the trees."
+    },
+    {
+      "beat": "closer",
+      "text": "Every night after that, it was standing a little closer to the cabin."
+    },
+    {
+      "beat": "call",
+      "text": "Then grandpa called me at midnight. He was whispering."
+    },
+    {
+      "beat": "end",
+      "text": "The line went quiet. Then a different voice said my name. Part two is coming."
+    }
+  ],
+  "voices": [
+    {
+      "after": "call",
+      "text": "Don't come up here. It learned my voice.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

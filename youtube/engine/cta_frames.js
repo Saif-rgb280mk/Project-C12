@@ -2,8 +2,8 @@
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
 const OUT = process.argv[2];
 const variants = {
-  mid_p2: ["mid", "Don't miss Part 2", 2.6], mid_p3: ["mid", "Don't miss Part 3", 2.6], mid_p4: ["mid", "Don't miss Part 4", 2.6], mid_final: ["mid", "More stories every day", 2.6],
-  end_p2: ["end", ["SUBSCRIBE FOR", "PART 2"], 3.2], end_p3: ["end", ["SUBSCRIBE FOR", "PART 3"], 3.2], end_p4: ["end", ["SUBSCRIBE FOR", "PART 4"], 3.2], end_final: ["end", ["SUBSCRIBE FOR", "MORE STORIES"], 3.2],
+  mid_p2: ["mid", "Don't miss Part 2", 2.1], mid_p3: ["mid", "Don't miss Part 3", 2.1], mid_p4: ["mid", "Don't miss Part 4", 2.1], mid_final: ["mid", "More stories every day", 2.1],
+  end_p2: ["end", ["SUBSCRIBE FOR", "PART 2"], 1.9], end_p3: ["end", ["SUBSCRIBE FOR", "PART 3"], 1.9], end_p4: ["end", ["SUBSCRIBE FOR", "PART 4"], 1.9], end_final: ["end", ["SUBSCRIBE FOR", "MORE STORIES"], 1.9],
 };
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 540, height: 960 } });

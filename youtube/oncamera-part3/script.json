@@ -1,0 +1,40 @@
+{
+  "title": "Only on Camera (Part 3)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "OnCamera_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I threw the phone in a drawer. The camera kept clicking."
+    },
+    {
+      "beat": "click",
+      "text": "Click. Click. Every few seconds, from inside the drawer."
+    },
+    {
+      "beat": "open",
+      "text": "I opened it. The screen said, recording."
+    },
+    {
+      "beat": "screen",
+      "text": "On the screen, my room. Me, holding the phone. And behind me, it."
+    },
+    {
+      "beat": "still",
+      "text": "I didn't move. I didn't breathe. It leaned closer to the screen."
+    },
+    {
+      "beat": "end",
+      "text": "I never turned around. Would you? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "screen",
+      "text": "Turn around.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

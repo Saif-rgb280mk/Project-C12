@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(sys.argv[1]).resolve(); FINAL = HERE / sys.argv[2]; PART, OF = int(sys.argv[3]), int(sys.argv[4]); CTA = Path(sys.argv[5])
-SR, FPS, TEASE, ENDC, MIDC = 48000, 30, 1.0, 3.2, 2.6
+SR, FPS, TEASE, ENDC, MIDC = 48000, 30, 1.0, 1.9, 2.1
 tl = json.loads((HERE / "timeline.json").read_text())
 events = json.loads((HERE / "events.json").read_text()) if (HERE / "events.json").exists() else []
 D = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(FINAL)], capture_output=True, text=True).stdout)
@@ -61,9 +61,9 @@ def pop():
     n = int(0.12 * SR); x = ts(n); return np.sin(2 * np.pi * (500 + 900 * x / 0.12) * x) * np.exp(-x * 30)
 def ding():
     n = int(1.4 * SR); x = ts(n); return (np.sin(2 * np.pi * 1568 * x) + 0.5 * np.sin(2 * np.pi * 2093 * x) + 0.25 * np.sin(2 * np.pi * 3136 * x)) * np.exp(-x * 3.2)
-put(pop(), tm, 0.25); put(tap(), tm + 1.05, 0.35); put(ding(), tm + 1.08, 0.08)
+put(pop(), tm, 0.25); put(tap(), tm + 0.84, 0.35); put(ding(), tm + 0.86, 0.08)
 n = int(0.5 * SR); put(np.convolve(rng.standard_normal(n), np.ones(30) / 30, mode="same") * np.sin(np.linspace(0, np.pi, n)) ** 2 * 3, D - 0.2, 0.25)
-put(pop(), D + 0.1, 0.3); put(tap(), D + 1.35, 0.45); put(ding(), D + 1.38, 0.22)
+put(pop(), D + 0.06, 0.3); put(tap(), D + 0.79, 0.45); put(ding(), D + 0.81, 0.22)
 x = ts(int(ENDC * SR)); put((np.sin(2 * np.pi * 55 * x) * 0.5 + np.sin(2 * np.pi * 82.4 * x) * 0.3) * env(len(x), 0.3, 1.0), D, 0.12)
 out = np.concatenate([tz, main]); out /= max(1e-9, np.abs(out).max()) / 0.9
 wav = HERE / "post_audio.wav"

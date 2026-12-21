@@ -1,0 +1,40 @@
+{
+  "title": "Only on Camera (Part 1)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "OnCamera_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "My new phone camera sees something my eyes can't."
+    },
+    {
+      "beat": "selfie",
+      "text": "I took a selfie in my room. Behind me, in the doorway, a tall shape."
+    },
+    {
+      "beat": "turn",
+      "text": "I turned around. The doorway was empty."
+    },
+    {
+      "beat": "again",
+      "text": "I took another photo. It was closer. Halfway across my room."
+    },
+    {
+      "beat": "flash",
+      "text": "So I turned on the flash, and took one more."
+    },
+    {
+      "beat": "end",
+      "text": "It was right next to me, staring into the lens. Part two is coming."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "I can see you too.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

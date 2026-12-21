@@ -32,6 +32,7 @@ function label(txt, cx, cy, size, color) {
   g.lineWidth = size * 0.22; g.strokeStyle = "#000"; g.strokeText(txt, cx, cy); g.fillStyle = color; g.fillText(txt, cx, cy);
 }
 function frame(kind, text, t) {
+  t *= kind === "end" ? 1.7 : 1.25;   // faster: end card 1.9 s, mid button 2.1 s
   g.clearRect(0, 0, W, H);
   if (kind === "mid") {
     const cy = H * 0.53, inn = back(t / 0.35), out = ease((t - 2.25) / 0.35), sc = inn * (1 - out);

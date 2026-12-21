@@ -1,0 +1,40 @@
+{
+  "title": "The New Kid (Part 3)",
+  "world": "school",
+  "music": "horror2",
+  "out": "NewKid_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The new kid was standing at the end of the dark hallway."
+    },
+    {
+      "beat": "ask",
+      "text": "I asked him what happened in nineteen ninety nine."
+    },
+    {
+      "beat": "map",
+      "text": "He pointed at the notebook. The last page was a map of the school."
+    },
+    {
+      "beat": "x",
+      "text": "An X, under the gym stage. And one word. Here."
+    },
+    {
+      "beat": "found",
+      "text": "The next day, they opened the stage. They found his backpack, and an old camera."
+    },
+    {
+      "beat": "end",
+      "text": "The last photo on it was of me. Taken in nineteen ninety nine. Comment your theory."
+    }
+  ],
+  "voices": [
+    {
+      "after": "ask",
+      "text": "Look at the last page.",
+      "file": "ent_00.wav",
+      "speaker": "kid"
+    }
+  ]
+}
