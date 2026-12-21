@@ -68,12 +68,20 @@ WD.build = (o = {}) => {
   S.clockTex3 = HW.canvasTex(256, 96, () => {}); m(new THREE.PlaneGeometry(0.16, 0.06), new THREE.MeshBasicMaterial({ map: S.clockTex3, toneMapped: false }), 0.32, 1.02, -0.5, 0, -0.5, S.car);
   WD.carClock("3:17");
   S.driver = HW.person({ shirt: "#7a2a34" }); S.driver.g.position.set(-0.4, -0.35, 0.1); S.car.add(S.driver.g); S.driver.legL.rotation.x = S.driver.legR.rotation.x = -Math.PI / 2; S.driver.armL.rotation.x = S.driver.armR.rotation.x = -1.0; S.driver.g.visible = false;
-  S.dad = HW.person({ shirt: "#3a4a5a" }); S.dad.g.position.set(-0.4, 0.15, 0); S.dad.g.rotation.y = 0; S.car.add(S.dad.g); S.dad.pose("standing"); S.dad.legL.rotation.x = S.dad.legR.rotation.x = -Math.PI / 2; S.dad.armL.rotation.x = S.dad.armR.rotation.x = -1.0;
+  S.dad = HW.person({ shirt: "#3a4a5a" }); S.dad.g.position.set(-0.4, -0.35, 0.1); S.dad.g.rotation.y = 0; S.car.add(S.dad.g); S.dad.pose("standing"); S.dad.legL.rotation.x = S.dad.legR.rotation.x = -Math.PI / 2; S.dad.armL.rotation.x = S.dad.armR.rotation.x = -1.0;
   S.dad.g.visible = false;
   S.head1 = new THREE.SpotLight("#fff2d0", 6, 60, 0.45, 0.5, 1.2); S.head2 = S.head1.clone(); S.car.add(S.head1, S.head2); S.head1.position.set(-0.6, 0.8, -1.6); S.head2.position.set(0.6, 0.8, -1.6);
   for (const h of [S.head1, S.head2]) { h.target.position.set(h.position.x, 0, -30); S.car.add(h.target); }
   S.dashLight = new THREE.PointLight("#5a90ff", 0.6, 2, 2); S.dashLight.position.set(0.1, 1.3, -0.4); S.car.add(S.dashLight);
+  // the body (seen from outside; its faces are culled from inside, so the POV still sees out)
+  const bodyM = new THREE.MeshStandardMaterial({ color: "#5a6a7a", metalness: 0.6, roughness: 0.35 }), glassM = new THREE.MeshStandardMaterial({ color: "#0c1218", metalness: 0.8, roughness: 0.1 });
+  m(new THREE.BoxGeometry(1.9, 0.75, 4.4), bodyM, 0, 0.55, 0.2, 0, 0, S.car); m(new THREE.BoxGeometry(1.75, 0.62, 2.3), glassM, 0, 1.25, 0.35, 0, 0, S.car);
+  for (const [x, z] of [[-0.95, -1.3], [0.95, -1.3], [-0.95, 1.6], [0.95, 1.6]]) m(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 16), new THREE.MeshStandardMaterial({ color: "#111" }), x, 0.32, z, 0, 0, S.car).rotation.z = Math.PI / 2;
+  for (const x of [-0.6, 0.6]) m(new THREE.CircleGeometry(0.13, 12), new THREE.MeshBasicMaterial({ color: "#fff6d8" }), x, 0.65, -2.01, Math.PI, 0, S.car);
   S.car.visible = !!o.car;
+  S.mom = HW.person({ shirt: "#7a3a4a" }); S.mom.g.position.set(0.4, -0.35, 0.1); S.car.add(S.mom.g); S.mom.legL.rotation.x = S.mom.legR.rotation.x = -Math.PI / 2; S.mom.g.visible = false;
+  // stars
+  { const n = 600, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = rnd(i, 7) * Math.PI * 2, e = 0.15 + rnd(i, 8) * 1.2; pos[i * 3] = 60 + Math.cos(a) * Math.cos(e) * 120; pos[i * 3 + 1] = Math.sin(e) * 120; pos[i * 3 + 2] = Math.sin(a) * Math.cos(e) * 120 - 40; } const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); S.stars = new THREE.Points(geo, new THREE.PointsMaterial({ color: "#ffffff", size: 0.6, fog: false })); scene.add(S.stars); }
   // the sign
   S.signTex = HW.canvasTex(512, 256, () => {}); S.sign = new THREE.Group(); S.sign.position.set(44.2, 0, -40); S.sign.rotation.y = -0.5; scene.add(S.sign);
   m(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshStandardMaterial({ map: S.signTex, roughness: 0.8 }), 0, 2.2, 0, 0, 0, S.sign);
@@ -130,3 +138,29 @@ WD.trailHud = (night, time, temp) => {
 WD.phoneFrame = (k, label) => {
   ctx.save(); ctx.globalAlpha = clamp(k, 0, 1); ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(0, 0, W, 250); ctx.fillStyle = "#fff"; ctx.font = "700 44px DejaVu Sans"; ctx.textAlign = "center"; ctx.fillText(label, W / 2, 330); ctx.restore();
 };
+
+// Hollow Creek 2D helpers: window clocks, the 1952 roster, the town history book, an old photo frame
+WD.clocks = (k) => {
+  ctx.fillStyle = "#0a0a10"; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 4; i++) { if (i >= Math.ceil(k * 4)) break; const x = 80 + (i % 2) * 480, y = 400 + Math.floor(i / 2) * 520;
+    ctx.fillStyle = "#ffd27a"; ctx.fillRect(x, y, 440, 460); ctx.fillStyle = "#3a2a1a"; ctx.fillRect(x + 214, y, 12, 460); ctx.fillRect(x, y + 224, 440, 12);
+    const cx = x + 220, cy = y + 230; ctx.fillStyle = "#f4f0e0"; ctx.beginPath(); ctx.arc(cx, cy, 120, 0, 7); ctx.fill(); ctx.strokeStyle = "#222"; ctx.lineWidth = 8; ctx.stroke();
+    const ha = (3 + 17 / 60) / 12 * Math.PI * 2, ma = 17 / 60 * Math.PI * 2; ctx.lineCap = "round"; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.sin(ha) * 60, cy - Math.cos(ha) * 60); ctx.stroke(); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.sin(ma) * 95, cy - Math.cos(ma) * 95); ctx.stroke();
+    ctx.fillStyle = "#c01010"; ctx.font = "900 50px DejaVu Sans"; ctx.textAlign = "center"; ctx.fillText("3:17", cx, y + 520); }
+};
+WD.roster = (k, hi) => {
+  ctx.fillStyle = "#14110e"; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, 920); ctx.rotate(-0.02);
+  ctx.fillStyle = "#e9dfc4"; ctx.fillRect(-430, -560, 860, 1120); ctx.fillStyle = "#2a2418"; ctx.textAlign = "center"; ctx.font = "800 46px DejaVu Sans Mono"; ctx.fillText("HOLLOW CREEK", 0, -460); ctx.font = "600 34px DejaVu Sans Mono"; ctx.fillText("TOWN MEETING - MARCH 1952", 0, -410);
+  ctx.textAlign = "left"; ctx.font = "600 36px DejaVu Sans Mono"; const rows = ["Residents present: 212", "Agenda: the new family", "", "ARRIVING TONIGHT:", "  1. The father", "  2. The mother", "  3. The kid"];
+  rows.forEach((r, i) => { if (i >= Math.ceil(k * rows.length)) return; ctx.fillStyle = i >= 4 && hi ? "#a01010" : "#2a2418"; ctx.fillText(r, -380, -300 + i * 80); });
+  if (hi) { ctx.strokeStyle = "#a01010"; ctx.lineWidth = 7; ctx.strokeRect(-400, 0, 520, 250); }
+  ctx.restore();
+};
+WD.book = (k, lines, title) => {
+  ctx.fillStyle = "#14110e"; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, 920);
+  ctx.fillStyle = "#e6d9b8"; ctx.fillRect(-470, -560, 940, 1120); ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(-12, -560, 24, 1120);
+  ctx.fillStyle = "#3a2a1a"; ctx.font = "800 44px DejaVu Serif"; ctx.textAlign = "center"; ctx.fillText(title || "A HISTORY OF HOLLOW CREEK", 0, -470);
+  ctx.textAlign = "left"; ctx.font = "italic 600 40px DejaVu Serif"; lines.forEach((l, i) => { if (i >= Math.ceil(clamp(k, 0, 1) * lines.length)) return; ctx.fillStyle = l.red ? "#8a0f0f" : "#3a2a1a"; ctx.fillText(l.t || l, -420, -360 + i * 78); });
+  ctx.restore();
+};
+WD.oldFrame = (label) => { ctx.save(); ctx.fillStyle = "#efe6cf"; ctx.fillRect(0, 0, W, 330); ctx.fillRect(0, H - 560, W, 560); ctx.fillRect(0, 0, 80, H); ctx.fillRect(W - 80, 0, 80, H); ctx.fillStyle = "#3a2a1a"; ctx.font = "italic 700 70px DejaVu Serif"; ctx.textAlign = "center"; ctx.fillText(label, W / 2, H - 440); ctx.restore(); };
