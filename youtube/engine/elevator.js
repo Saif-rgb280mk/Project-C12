@@ -87,3 +87,24 @@ EL.doors = (open) => { S.doorL.position.x = -0.225 - 0.44 * open; S.doorR.positi
 EL.floor = (name) => { for (const k of ["hall13", "hall20", "lobby"]) S[k].visible = k === name; };
 // place "me" (only in the mirror) where the camera stands, facing the way the camera looks
 EL.placeMe = (pos, look) => { S.me.g.visible = true; S.me.g.position.set(pos.x, 0, pos.z); S.me.pose("standing"); S.me.g.rotation.y = Math.atan2(-(look.x - pos.x), -(look.z - pos.z)); };
+// ---- "The Elevator Game" helpers ---------------------------------------------------------------
+// the woman from floor 5: red dress, long black hair, no face (layer 0, or layer 1 = only in the mirror)
+EL.woman = () => {
+  const p = HW.person({ shirt: "#5a1418", pants: "#3a0c10", skin: "#d8c8bc" });
+  const hairM = new THREE.MeshStandardMaterial({ color: "#050505", roughness: 1 });
+  for (let i = 0; i < 11; i++) { const a = -1.5 + i * 0.3; const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.7, 0.03), hairM); h2.position.set(Math.sin(a) * 0.125, -0.25, Math.cos(a) * 0.11 + 0.03); h2.rotation.y = a; p.head.add(h2); }
+  const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.75, 16, 1, true), new THREE.MeshStandardMaterial({ color: "#5a1418", side: THREE.DoubleSide })); skirt.position.y = -0.3; p.torso.add(skirt);
+  p.drawFace(0, false); p.g.visible = false; return p;
+};
+// the game's rules, big on screen
+EL.rules = (t, shown, hi, lines, title) => {
+  const x0 = 80, y0 = 440, w = W - 160, h = 980;
+  ctx.save(); ctx.fillStyle = "rgba(8,8,10,0.94)"; ctx.shadowColor = "#000"; ctx.shadowBlur = 40; ctx.fillRect(x0, y0, w, h); ctx.shadowBlur = 0;
+  ctx.strokeStyle = "#ff3322"; ctx.lineWidth = 6; ctx.strokeRect(x0 + 14, y0 + 14, w - 28, h - 28);
+  ctx.fillStyle = "#ff3322"; ctx.font = "900 62px DejaVu Sans"; ctx.textAlign = "center"; ctx.fillText(title || "THE ELEVATOR GAME", W / 2, y0 + 110); ctx.textAlign = "left";
+  ctx.font = "700 60px DejaVu Sans"; let y = y0 + 240;
+  lines.forEach((r, i) => { if (i >= shown) return; const words = r.split(" "); let line = "", out = []; for (const wd of words) { const tst = line ? line + " " + wd : wd; if (ctx.measureText(tst).width > w - 140) { out.push(line); line = wd; } else line = tst; } out.push(line);
+    if (i === hi) { ctx.fillStyle = "rgba(255,40,40,0.22)"; ctx.fillRect(x0 + 40, y - 62, w - 80, out.length * 74 + 30); }
+    ctx.fillStyle = i === hi ? "#ff5040" : "#f2f2f2"; out.forEach((l, k) => ctx.fillText(l, x0 + 70, y + k * 74)); y += out.length * 74 + 56; });
+  ctx.restore();
+};
