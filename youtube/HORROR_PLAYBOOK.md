@@ -160,6 +160,42 @@ Post every part of a series on the same day, a few hours apart, so viewers who f
 
 Schedule them all at once in YouTube (Upload → Visibility → Schedule). Pin a comment on each part pointing to the next one, and put each series in its own playlist.
 
+## 11. Round 4: 4 horror + 4 mystery series (6 posts a day)
+**What changed this round (from the research):**
+- **Faster ending:** the subscribe card is now 1.9 seconds (was 3.2). The research says to keep the ask short and visual and put it in the middle of the screen.
+- **Open loops in every part:** lines like "But that wasn't the worst part…" keep viewers watching to the end.
+- **Mystery format:** each mystery hides a clue (the name tag "SAM", the yearbook photo, the clocks at 3:17) and asks viewers to comment their theory. Unsolved or open endings get the most comments.
+- **Something new on screen every few seconds:** banners, receipts, notes, maps, yearbooks, phone screens, trail-cam photos.
+
+| Date and time | Video | Title |
+|---|---|---|
+| Sun Dec 27, 8:00 pm | Trail Cam 1 | My Grandpa's Trail Cam Caught Something Getting Closer… 📸 (Part 1) #shorts |
+| Mon Dec 28, 12:00 am | Trail Cam 2 | The Last Photo Was Taken on His Porch (Part 2) #shorts |
+| Mon Dec 28, 4:00 am | Trail Cam 3 | Grandpa Never Smiled… (Part 3 FINAL) #shorts |
+| Mon Dec 28, 8:00 am | Receipt 1 | A Customer Left a Receipt Dated TOMORROW 🧾 (Part 1) #shorts |
+| Mon Dec 28, 12:00 pm | Receipt 2 | The Receipt Said: Don't Take the 7:42 Bus (Part 2) #shorts |
+| Mon Dec 28, 4:00 pm | Receipt 3 | The Old Man Had MY Name (Part 3 FINAL) #shorts |
+| Mon Dec 28, 8:00 pm | Elevator Game 1 | Never Play the Elevator Game Alone 🛗 (Part 1) #shorts |
+| Tue Dec 29, 12:00 am | Elevator Game 2 | I Looked at the Woman From Floor 5… (Part 2) #shorts |
+| Tue Dec 29, 4:00 am | Elevator Game 3 | You Forgot Floor Five… (Part 3 FINAL) #shorts |
+| Tue Dec 29, 8:00 am | New Kid 1 | Nobody Else Can See the New Kid 👀 (Part 1) #shorts |
+| Tue Dec 29, 12:00 pm | New Kid 2 | His Yearbook Photo Said MISSING (Part 2) #shorts |
+| Tue Dec 29, 4:00 pm | New Kid 3 | The Last Photo on His Camera Was ME (Part 3 FINAL) #shorts |
+| Tue Dec 29, 8:00 pm | Only on Camera 1 | My Phone Camera Sees Something I Can't 📱 (Part 1) #shorts |
+| Wed Dec 30, 12:00 am | Only on Camera 2 | 200 Photos of Me Sleeping… (Part 2) #shorts |
+| Wed Dec 30, 4:00 am | Only on Camera 3 | Don't Turn Around (Part 3 FINAL) #shorts |
+| Wed Dec 30, 8:00 am | Hidden Room 1 | There's a Room Behind My Closet 🚪 (Part 1) #shorts |
+| Wed Dec 30, 12:00 pm | Hidden Room 2 | The Calendar Was Crossed Out Up to TODAY (Part 2) #shorts |
+| Wed Dec 30, 4:00 pm | Hidden Room 3 | The Diary Knew What I'd Do Next (Part 3 FINAL) #shorts |
+| Wed Dec 30, 8:00 pm | After Hours 1 | I Woke Up Locked in School at 3 AM 🏫 (Part 1) #shorts |
+| Thu Dec 31, 12:00 am | After Hours 2 | Its Face Was Drawn On With Marker (Part 2) #shorts |
+| Thu Dec 31, 4:00 am | After Hours 3 | My Friend Said I Got Out First… (Part 3 FINAL) #shorts |
+| Thu Dec 31, 8:00 am | Hollow Creek 1 | Our GPS Took Us to a Town That Isn't on Any Map 🗺️ (Part 1) #shorts |
+| Thu Dec 31, 12:00 pm | Hollow Creek 2 | The Sign Now Said: Population 3 (Part 2) #shorts |
+| Thu Dec 31, 4:00 pm | Hollow Creek 3 | The Clock Is Still Stuck at 3:17 (Part 3 FINAL) #shorts |
+
+Round 4 sources: [Fluxnote – 50 horror Shorts ideas 2026](https://fluxnote.io/guides/horror-youtube-shorts-ideas) · [Shortsninja – horror story plots](https://shortsninja.com/blog/horror-story-plots/) · [GetViralPilot – horror story videos](https://getviralpilot.com/blog/horror-story-video-creation-guide) · [Flowshorts – mystery Shorts ideas](https://flowshorts.app/youtube-shorts-ideas/mystery) · [MakeViral – mystery video format](https://www.makeviral.ai/tools/mystery-video-generator) · [TryMyPost – Shorts end screen strategy](https://www.trymypost.com/blog/youtube-shorts-end-screen-strategy-2026) · [Socialync – open loops](https://www.socialync.io/blog/open-loops-in-content-2026.md) · [Clipchamp – open loops](https://clipchamp.com/en/blog/boost-video-watch-time-open-loops) · [Opus – hook formulas](https://www.opus.pro/blog/youtube-shorts-hook-formulas) · [CapCut – cliffhanger endings](https://www.capcut.com/create/cliffhanger-endings-short-form-video-series)
+
 ## Sources
 - [Virvid – Turning Shorts views into subscribers](https://virvid.ai/blog/turning-shorts-views-into-subscribers-2026) · [TryMyPost – Shorts end screen strategy](https://www.trymypost.com/blog/youtube-shorts-end-screen-strategy-2026) · [YTShark – Shorts viewers to subscribers](https://ytshark.com/youtube-shorts-viewers-to-subscribers/) · [CapCut – Subscribers on Shorts](https://www.capcut.com/resource/how-to-get-subscribers-on-youtube-shorts) · [Metricool – Grow on YouTube](https://metricool.com/how-to-grow-on-youtube/)
 - [vidIQ – Shorts algorithm](https://vidiq.com/blog/post/youtube-shorts-algorithm/) · [vidIQ – Hooks](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/) · [EasyViral – 500 viral faceless Shorts](https://easyviral.ai/blog/we-analyzed-500-viral-faceless-shorts) · [Fluxnote – Horror Shorts ideas](https://fluxnote.io/guides/horror-youtube-shorts-ideas)
