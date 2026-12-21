@@ -40,21 +40,29 @@ def synth(text, path, creepy=False):
         elif who in ("friend", "friend2"):   # a normal friend talking: clean, close, natural (friend2 = a second, younger-sounding voice)
             fc = (f"[0]{trim},aresample=48000," + ("rubberband=pitch=1.12:formant=preserved," if who == "friend2" else "") + "highpass=f=90,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.5,"
                   "apad=pad_dur=0.25,loudnorm=I=-15:TP=-1.5[out]")
-        elif who == "kid":
-            fc = (f"[0]{trim},aresample=48000,rubberband=pitch=1.32:formant=shifted,highpass=f=120,equalizer=f=3000:t=q:w=1:g=3,"
-                  "aecho=0.8:0.4:40|80:0.2|0.1,apad=pad_dur=0.4,loudnorm=I=-16:TP=-1.5[out]")
-        elif who == "her":
-            fc = (f"[0]{trim},aresample=48000,asplit=2[a][b];"
-                  "[a]rubberband=pitch=0.9:tempo=0.85,lowpass=f=5000[v];"
-                  "[b]rubberband=pitch=1.0:tempo=0.85,highpass=f=2500,volume=0.8[w];"
-                  "[v][w]amix=inputs=2:normalize=0,aecho=0.8:0.55:120|260|500:0.35|0.25|0.15,"
-                  "apad=pad_dur=0.7,acompressor=threshold=-22dB:ratio=4,loudnorm=I=-16:TP=-1.5[out]")
-        else:
+        elif who == "kid":   # a child... with something much deeper speaking underneath, a reversed swell, a music-box wobble
             fc = (f"[0]{trim},aresample=48000,asplit=3[a][b][c];"
-              "[a]rubberband=pitch=0.72:tempo=0.9,lowpass=f=3200,volume=1.0[low];"
-              "[b]rubberband=pitch=1.0:tempo=0.9,highpass=f=1800,volume=0.55[hi];"
-              "[c]rubberband=pitch=0.5:tempo=0.9,lowpass=f=700,volume=0.5[sub];"
-              "[low][hi][sub]amix=inputs=3:normalize=0,aecho=0.8:0.5:90|210|420:0.35|0.22|0.12,"
+                  "[a]rubberband=pitch=1.32:formant=shifted:tempo=0.92,highpass=f=140,vibrato=f=5.5:d=0.12[k];"
+                  "[b]rubberband=pitch=0.55:tempo=0.92,lowpass=f=900,volume=0.35[u];"
+                  "[c]rubberband=pitch=1.32:tempo=0.92,areverse,aecho=0.8:0.85:70|150|240:0.5|0.35|0.2,areverse,volume=0.45[pre];"
+                  "[k][u][pre]amix=inputs=3:normalize=0,aecho=0.8:0.45:60|140:0.25|0.12,"
+                  "apad=pad_dur=0.5,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-15:TP=-1.5[out]")
+        elif who == "her":   # three detuned whispers at once, a reversed swell into every word, a trembling echo
+            fc = (f"[0]{trim},aresample=48000,asplit=4[a][b][c][d];"
+                  "[a]rubberband=pitch=0.9:tempo=0.85,lowpass=f=5000[v];"
+                  "[b]rubberband=pitch=1.05:tempo=0.85,highpass=f=2500,volume=0.75[w];"
+                  "[c]rubberband=pitch=0.82:tempo=0.85,highpass=f=1200,volume=0.45[x];"
+                  "[d]rubberband=pitch=0.9:tempo=0.85,areverse,aecho=0.8:0.88:90|180|300:0.55|0.4|0.25,areverse,volume=0.55[pre];"
+                  "[v][w][x][pre]amix=inputs=4:normalize=0,tremolo=f=6:d=0.25,aecho=0.8:0.55:120|260|500:0.35|0.25|0.15,"
+                  "apad=pad_dur=0.7,acompressor=threshold=-22dB:ratio=4,loudnorm=I=-15:TP=-1.5[out]")
+        else:   # "it": one voice in four layers (deep, whisper, sub, reversed pre-swell), frequency-shifted so it beats, a slight wobble
+            fc = (f"[0]{trim},aresample=48000,asplit=4[a][b][c][d];"
+              "[a]rubberband=pitch=0.68:formant=shifted:tempo=0.9,lowpass=f=3200,volume=1.0[low];"
+              "[b]rubberband=pitch=1.0:tempo=0.9,highpass=f=1800,volume=0.5[hi];"
+              "[c]rubberband=pitch=0.48:tempo=0.9,lowpass=f=650,volume=0.55[sub];"
+              "[d]rubberband=pitch=0.68:tempo=0.9,areverse,aecho=0.8:0.88:70|160|280:0.55|0.4|0.25,areverse,volume=0.5[pre];"
+              "[low][hi][sub][pre]amix=inputs=4:normalize=0,afreqshift=shift=-18,vibrato=f=4.5:d=0.06,acrusher=bits=12:mix=0.12,"
+              "aecho=0.8:0.5:90|210|420:0.35|0.22|0.12,"
               "apad=pad_dur=0.6,acompressor=threshold=-20dB:ratio=4,loudnorm=I=-15:TP=-1.5[out]")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "1", str(path)], check=True)
         raw.unlink()
