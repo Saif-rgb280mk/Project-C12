@@ -1,0 +1,60 @@
+{
+  "title": "The Last Bus (Part 6)",
+  "world": "bus",
+  "music": "horror2",
+  "out": "LastBus_Part6.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The road ended in one mile. And the brakes didn't work."
+    },
+    {
+      "beat": "mirror",
+      "text": "In the mirror, the driver leaned forward and whispered."
+    },
+    {
+      "beat": "turn",
+      "text": "So I didn't stop. I turned the wheel, hard, into the tunnel wall."
+    },
+    {
+      "beat": "wake",
+      "text": "I woke up in my seat. Sunlight. The bus was parked at the hotel."
+    },
+    {
+      "beat": "maya",
+      "text": "Maya was next to me, yawning."
+    },
+    {
+      "beat": "count",
+      "text": "The teacher counted us. Thirty two. Thirty three."
+    },
+    {
+      "beat": "driver",
+      "text": "Then the driver turned around and smiled at me."
+    },
+    {
+      "beat": "end",
+      "text": "Would you get back on that bus? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "mirror",
+      "text": "If you stop, you stay.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    },
+    {
+      "after": "maya",
+      "text": "You were talking in your sleep the whole ride.",
+      "file": "ent_01.wav",
+      "speaker": "friend"
+    },
+    {
+      "after": "driver",
+      "text": "See you on the way home.",
+      "file": "ent_02.wav",
+      "speaker": "it"
+    }
+  ]
+}

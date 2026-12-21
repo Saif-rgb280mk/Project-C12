@@ -1,0 +1,40 @@
+{
+  "title": "Closing Time (Part 5)",
+  "world": "mall",
+  "music": "horror2",
+  "out": "ClosingTime_Part5.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Total darkness. Nine percent battery. Hundreds of mannequins."
+    },
+    {
+      "beat": "flash",
+      "text": "I used the camera flash. Every flash, they were closer."
+    },
+    {
+      "beat": "pull",
+      "text": "I pulled Leo out. His legs barely worked."
+    },
+    {
+      "beat": "doors",
+      "text": "The main doors were chained shut."
+    },
+    {
+      "beat": "roof",
+      "text": "Leo pointed up. The escalator to the roof was still running."
+    },
+    {
+      "beat": "end",
+      "text": "Then my phone died. Part six is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "roof",
+      "text": "Go up. And don't stop.",
+      "file": "ent_00.wav",
+      "speaker": "friend2"
+    }
+  ]
+}

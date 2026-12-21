@@ -37,6 +37,9 @@ def synth(text, path, creepy=False):
         if who == "tv":   # emergency broadcast: robotic, narrow TV speaker, a little crushed, a short room slap
             fc = (f"[0]{trim},aresample=48000,highpass=f=280,lowpass=f=3300,acrusher=bits=10:mix=0.25,"
                   "equalizer=f=1800:t=q:w=1:g=5,aecho=0.6:0.3:22|40:0.25|0.15,apad=pad_dur=0.3,loudnorm=I=-15:TP=-1.5[out]")
+        elif who in ("friend", "friend2"):   # a normal friend talking: clean, close, natural (friend2 = a second, younger-sounding voice)
+            fc = (f"[0]{trim},aresample=48000," + ("rubberband=pitch=1.12:formant=preserved," if who == "friend2" else "") + "highpass=f=90,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.5,"
+                  "apad=pad_dur=0.25,loudnorm=I=-15:TP=-1.5[out]")
         elif who == "kid":
             fc = (f"[0]{trim},aresample=48000,rubberband=pitch=1.32:formant=shifted,highpass=f=120,equalizer=f=3000:t=q:w=1:g=3,"
                   "aecho=0.8:0.4:40|80:0.2|0.1,apad=pad_dur=0.4,loudnorm=I=-16:TP=-1.5[out]")

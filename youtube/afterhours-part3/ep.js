@@ -24,9 +24,9 @@ window.EP = {
     SC.clock(name === "wait" ? 3 + Math.floor(f * 4) : name === "hook" || name === "speaker" ? 3 : 7, name === "wait" ? Math.floor((f * 4 % 1) * 60) : 30);
     for (const n in S.lockers) S.lockers[n].rotation.y = day ? 0 : -1.3;
     S.cDoor.rotation.y = name === "hook" || name === "wait" ? (Math.sin(t * 60) * 0.008) : 0;
-    S.crowd.forEach((p, i) => { p.g.visible = day; p.pose("standing"); p.g.position.set(i % 2 ? 1.1 : -0.9, 0, -6 - i * 2.2); p.g.rotation.y = i % 2 ? 0 : Math.PI; p.legL.rotation.x = Math.sin(t * 5 + i) * 0.35; p.legR.rotation.x = -Math.sin(t * 5 + i) * 0.35; p.drawFace(0.2, true); });
+    S.crowd.forEach((p, i) => { p.g.visible = day && !(name === "end" && f > 0.35); p.pose("standing"); p.g.position.set(i % 2 ? 1.1 : -0.9, 0, -6 - i * 2.2); p.g.rotation.y = i % 2 ? 0 : Math.PI; p.legL.rotation.x = Math.sin(t * 5 + i) * 0.35; p.legR.rotation.x = -Math.sin(t * 5 + i) * 0.35; p.drawFace(0.2, true); });
     const fr = S.friend; fr.g.visible = name === "friend" || name === "end"; if (fr.g.visible) { fr.pose("standing"); fr.g.position.set(0.2, 0, -4.6); fr.g.rotation.y = Math.PI; fr.drawFace(0, true); fr.head.rotation.z = 0.15; }
-    const w = S.walker; w.g.visible = name === "end" && f > 0.35; if (w.g.visible) { w.pose("standing"); w.g.position.set(-0.6, 0, -16); w.g.rotation.y = Math.PI; w.grin = "marker"; w.armR.rotation.z = -2.4 + Math.sin(t * 8) * 0.3; }
+    const w = S.walker; w.g.visible = name === "end" && f > 0.35; if (w.g.visible) { w.pose("standing"); w.g.position.set(1.15, 0, -13); w.g.rotation.y = Math.PI; w.grin = "marker"; w.armR.rotation.z = -2.4 + Math.sin(t * 8) * 0.3; }
     return V(0, 1, -5);
   },
   shot(name, f, t) {
@@ -34,7 +34,7 @@ window.EP = {
     if (name === "speaker") return { pos: V(3.2, 1.6, -0.9), look: V(1.86, 2.55, -0.6), fov: lerp(52, 30, ease(f)) };
     if (name === "seven") return { pos: V(0.3, 1.6, -2.5), look: V(0, 1.4, -20), fov: 60 };
     if (name === "friend") return { pos: V(0.25, 1.6, -3.0), look: V(0.2, 1.55, -4.6), fov: lerp(50, 38, ease(f)) };
-    return { pos: V(0.25, 1.6, -3.0), look: V(lerp(0.2, -0.4, ease((f - 0.3) * 2)), 1.5, lerp(-4.6, -16, ease((f - 0.3) * 2))), fov: lerp(38, 30, ease(f)) };
+    return { pos: V(0.25, 1.6, -3.0), look: V(lerp(0.2, 1.1, ease((f - 0.3) * 3)), lerp(1.55, 1.6, ease((f - 0.3) * 3)), lerp(-4.6, -13, ease((f - 0.3) * 3))), fov: lerp(38, 26, ease(f)) };
   },
   shake(name) { return 0.0015; },
   overlay(t, name, f) {
