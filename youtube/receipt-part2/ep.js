@@ -17,6 +17,7 @@ window.EP = {
     S.lemons = []; for (let i = 0; i < 3; i++) { const l = m(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshStandardMaterial({ color: "#f2d020", roughness: 0.6 }), 3.3 + i * 0.13, 1.06, 3.05); l.scale.set(1, 0.85, 0.85); S.lemons.push(l); }
   },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     ev(at("hook", 0.05), "paper"); ev(at("hook", 0.4), "sting_small");
     ev(at("list", 0.05), "ding"); ev(at("list", 0.45), "click"); ev(at("last", 0.1), "paper"); ev(at("last", 0.45), "sting");
     ev(at("bus", 0.2), "dread"); ev(at("walk", 0.1), "steps"); ev(at("walk", 0.6), "riser"); ev(at("end", 0.05), "boom"); ev(at("end", 0.1), "static"); ev(at("end", 0.7), "sting");
@@ -50,6 +51,7 @@ window.EP = {
       ctx.textAlign = "left";
       if (f > 0.8) { darkness((f - 0.8) * 4); stamp("PART 3", t, at("end", 0.82), H * 0.3, "#ffd23f", 130, 0); }
     }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 182);
     HW.post(t, { glitch: name === "end" && f < 0.1 ? 1 : 0, grade: "#2a2a20" });
   }
 };

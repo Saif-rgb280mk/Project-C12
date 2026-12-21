@@ -6,6 +6,7 @@ window.EP = {
   build() { ST.build(); S.old = ST.oldMan(); S.woman.g.visible = false; },
   filter(t, name, f) { return ["footage", "hand", "tag"].includes(name) ? "grayscale(1) contrast(1.25) brightness(1.1)" : "none"; },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.05), "dread"); ev(at("footage", 0.05), "static"); ev(at("footage", 0.1), "click");
     ev(at("hand", 0.35), "sting_small"); ev(at("tag", 0.3), "sting"); ev(at("tag", 0.35), "heartbeat");
@@ -47,6 +48,7 @@ window.EP = {
     if (name === "back") { ST.receipt(1, [{ t: "You'll understand", hand: true, red: true }, { t: "when you're old.", hand: true, red: true }, { t: "        - S.", hand: true, red: true }], { date: "(BACK OF RECEIPT)", items: [] }); }
     if (speaking) edgeGlow("rgba(255,200,60,0.8)", 0.4);
     if (name === "end") { darkness(Math.min(0.6, f * 2)); stamp("THE CLUE WAS IN PART 1", t, at("end", 0.1), H * 0.24, "#ffd23f", 66, 0); if (f > 0.45) stamp("DID YOU CATCH IT?", t, at("end", 0.47), H * 0.32, "#ffffff", 78, 0); }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 185);
     HW.post(t, { glitch: 0, grade: "#2a2a20" });
   }
 };

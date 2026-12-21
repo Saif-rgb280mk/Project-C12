@@ -5,6 +5,7 @@ window.EP = {
   captionY(name) { return ["photo", "missing", "friday"].includes(name) ? 0.86 : 0.64; },
   build() { SC.build(); S.kid = SC.student({ shirt: "#f2f2f2", skin: "#d8c4b4" }); S.kid.drawFace(0, true); S.kid.g.visible = false; },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.05), "unlock"); ev(at("hook", 0.15), "creak"); ev(at("bag", 0.3), "paper"); ev(at("photo", 0.1), "paper"); ev(at("photo", 0.5), "sting_small");
     ev(at("missing", 0.2), "sting"); ev(at("friday", 0.5), "sting"); ev(at("friday", 0.55), "heartbeat");
@@ -35,6 +36,7 @@ window.EP = {
     }
     if (speaking) edgeGlow("rgba(60,140,255,0.8)", 0.5);
     if (S.lastAt && t > S.lastAt + 0.3) { darkness(Math.min(0.85, (t - S.lastAt) * 2)); stamp("PART 3", t, S.lastAt + 0.4, H * 0.3, "#4aa8ff", 130, 0); }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 191);
     HW.post(t, { glitch: speaking ? 0.6 : 0, grade: "#2a3040" });
   }
 };

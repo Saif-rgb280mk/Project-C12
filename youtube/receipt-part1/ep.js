@@ -6,6 +6,7 @@ window.EP = {
   build() { ST.build(); S.old = ST.oldMan(); S.old.g.visible = false; S.woman.g.visible = false; S.glass.visible = true;
     S.lemonsW = HW.person({ shirt: "#a03a5a", pants: "#2a2a30", skin: "#c9a68a" }); S.lemonsW.g.visible = false; },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.03), "paper"); ev(at("hook", 0.5), "sting_small"); ev(at("old", 0.05), "ding"); ev(at("old", 0.12), "steps");
     if (x[0]) ev(x[0].end + 0.1, "dread");
@@ -35,6 +36,7 @@ window.EP = {
     if (name === "flicker" && f > 0.2) stamp("7:40", t, at("flicker", 0.2), H * 0.24, "#ff2a2a", 130, 0);
     if (name === "end" && f > 0.12) stamp("8:02", t, at("end", 0.13), H * 0.22, "#ff2a2a", 130, 0);
     if (name === "end" && f > 0.55) { darkness(Math.min(0.85, (f - 0.55) * 3)); stamp("PART 2", t, at("end", 0.6), H * 0.3, "#ffd23f", 130, 0); stamp("NOTICE HIS COAT?", t, at("end", 0.66), H * 0.38, "#ffffff", 64, 0); }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 179);
     HW.post(t, { glitch: 0, grade: "#2a2a20" });
   }
 };

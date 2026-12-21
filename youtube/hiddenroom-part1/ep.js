@@ -5,6 +5,7 @@ window.EP = {
   captionY(name) { return name === "measure" ? 0.86 : 0.64; },
   build() { HR.build(); },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.05), "dread"); ev(at("hook", 0.5), "sting_small"); ev(at("measure", 0.1), "paper"); ev(at("measure", 0.55), "sting");
     ev(at("knock", 0.3), "knock"); ev(at("knock", 0.7), "knock"); ev(at("door", 0.1), "paper"); ev(at("door", 0.5), "sting"); ev(at("light", 0.3), "tremolo");
@@ -34,6 +35,7 @@ window.EP = {
     if (name === "light") stamp("SOMEONE'S IN THERE", t, at("light", 0.2), H * 0.24, "#ff3030", 72, 0);
     if (speaking) edgeGlow("rgba(255,200,80,0.7)", 0.5);
     if (name === "end" && f > 0.55) { darkness(Math.min(0.85, (f - 0.55) * 3)); stamp("PART 2", t, at("end", 0.58), H * 0.3, "#ffcf5a", 130, 0); stamp("WOULD YOU OPEN IT?", t, at("end", 0.64), H * 0.38, "#ffffff", 64, 0); }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 173);
     HW.post(t, { glitch: speaking ? 0.4 : 0, grade: "#2a2418" });
   }
 };

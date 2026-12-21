@@ -17,29 +17,29 @@
   {
    "beat": "read",
    "text": "Under the items, there was a list. Seven forty. The lights flicker.",
-   "start": 13.065,
-   "end": 17.01,
+   "start": 13.016,
+   "end": 16.961,
    "file": "line_02.wav"
   },
   {
    "beat": "flicker",
    "text": "At seven forty, the lights flickered. Exactly on time.",
-   "start": 17.46,
-   "end": 20.816,
+   "start": 17.411,
+   "end": 20.767,
    "file": "line_03.wav"
   },
   {
    "beat": "next",
    "text": "Next line. Eight oh two. A woman buys three lemons.",
-   "start": 21.266,
-   "end": 25.954,
+   "start": 21.217,
+   "end": 25.905,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "At eight oh two, the door chimed. Part two. Did you notice his coat?",
-   "start": 26.404,
-   "end": 31.752,
+   "start": 26.355,
+   "end": 31.703,
    "file": "line_05.wav"
   }
  ],
@@ -49,10 +49,10 @@
    "text": "Keep the receipt, Sam. You'll need it.",
    "speaker": "it",
    "start": 9.52,
-   "end": 12.615,
+   "end": 12.566,
    "file": "ent_00.wav"
   }
  ],
- "total": 33.802,
+ "total": 33.753,
  "voice": "hq"
 }

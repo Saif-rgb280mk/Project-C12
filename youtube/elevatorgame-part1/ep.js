@@ -4,6 +4,7 @@ window.EP = {
   captionY(name) { return name === "rules" ? 0.86 : 0.64; },
   build() { EL.build(); S.wom = EL.woman(); EL.floor("lobby"); },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.05), "dread"); ev(at("hook", 0.5), "sting_small"); ev(at("rules", 0.1), "paper");
     S.seq = [4, 2, 6, 2, 10]; S.seq.forEach((n, i) => ev(at("floors", 0.1 + i * 0.17), "ding"));
@@ -40,6 +41,7 @@ window.EP = {
     if (name === "rule2") stamp("DON'T LOOK", t, at("rule2", 0.1), H * 0.24, "#ff2a2a", 120, 0);
     if (speaking) edgeGlow("rgba(200,0,10,0.9)", 0.6);
     if (S.off && t > S.off) { darkness(0.9); stamp("PART 2", t, S.off + 0.2, H * 0.3, "#ff4433", 130, 0); }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 170);
     HW.post(t, { glitch: speaking ? 0.6 : 0, grade: "#2a1a1a" });
   }
 };

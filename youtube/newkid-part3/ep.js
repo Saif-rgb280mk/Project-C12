@@ -7,6 +7,7 @@ window.EP = {
     S.me = SC.student({ shirt: "#f2f2f2", skin: "#c9a68a" }); S.me.g.visible = false; },
   filter(t, name, f) { return name === "end" ? "sepia(0.85) contrast(1.15) brightness(1.1)" : "none"; },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.05), "dread"); ev(at("hook", 0.3), "steps"); if (x[0]) ev(x[0].start, "whisper");
     ev(at("map", 0.1), "paper"); ev(at("x", 0.2), "sting"); ev(at("found", 0.2), "dread"); ev(at("found", 0.6), "click");
@@ -40,6 +41,7 @@ window.EP = {
     }
     if (name === "end") { SC.polaroid("me.  '99"); if (f > 0.55) { stamp("TAKEN IN 1999", t, at("end", 0.57), H * 0.22, "#ff2a2a", 86, 0); } }
     if (speaking) edgeGlow("rgba(60,140,255,0.8)", 0.5);
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 194);
     HW.post(t, { glitch: speaking ? 0.4 : 0, grade: "#2a3040" });
   }
 };

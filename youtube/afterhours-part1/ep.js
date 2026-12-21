@@ -4,6 +4,7 @@ window.EP = {
   title: "AFTER HOURS  •  PART 1", renderScale: 0.62, vignette: 0.6, highlight: "#ff4a4a",
   build() { SC.build({ night: true }); SC.flashlight(); S.walker = SC.student({ shirt: "#e8e8ea" }); S.walker.g.visible = false; S.walker.g.scale.setScalar(1.0); },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.0), "dark"); ev(at("hook", 0.35), "sting_small"); ev(at("dark", 0.2), "unlock"); ev(at("dark", 0.5), "beep");
     ev(at("intercom", 0.2), "click"); ev(at("intercom", 0.25), "static"); if (x[0]) ev(x[0].end + 0.1, "dread");
@@ -35,6 +36,7 @@ window.EP = {
     if (name === "end" && f > 0.2) stamp("MY UNIFORM", t, at("end", 0.22), H * 0.24, "#ff2a2a", 110, 0);
     if (speaking) edgeGlow("rgba(255,60,60,0.7)", 0.5);
     if (name === "end" && f > 0.55) { darkness(Math.min(0.88, (f - 0.55) * 4)); stamp("PART 2", t, at("end", 0.58), H * 0.3, "#ff4a4a", 130, 0); }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 176);
     HW.post(t, { glitch: speaking ? 0.6 : 0, grade: "#1a2030" });
   }
 };

@@ -10,6 +10,7 @@ window.EP = {
     S.teacher = HW.person({ shirt: "#3a5a3a", pants: "#2a2a2a" }); S.teacher.g.position.set(8.7, 0, -0.8); S.teacher.g.rotation.y = Math.PI / 2; S.teacher.drawFace(0, true);
   },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     const x = TL.extras || [];
     ev(at("hook", 0.05), "dread"); ev(at("hook", 0.5), "sting_small"); ev(at("seat", 0.4), "sting_small"); ev(at("note", 0.05), "paper");
     if (x[0]) ev(x[0].start, "breath");
@@ -38,6 +39,7 @@ window.EP = {
     if (name === "gap" && f > 0.3) stamp("217", t, at("gap", 0.32), H * 0.24, "#4aa8ff", 150, 0);
     if (name === "end") { stamp("CODE: MY BIRTHDAY", t, at("end", 0.1), H * 0.24, "#ffffff", 76, 0); if (f > 0.72) { darkness(Math.min(0.85, (f - 0.72) * 4)); stamp("PART 2", t, at("end", 0.75), H * 0.3, "#4aa8ff", 130, 0); stamp("WHAT'S INSIDE?", t, at("end", 0.8), H * 0.38, "#ffffff", 70, 0); } }
     if (speaking) edgeGlow("rgba(60,140,255,0.8)", 0.5);
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 188);
     HW.post(t, { glitch: speaking ? 0.4 : 0, grade: "#2a3040" });
   }
 };
