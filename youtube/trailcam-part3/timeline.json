@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The voice in the cabin sounded exactly like grandpa.",
+   "start": 0.35,
+   "end": 3.317,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "smile",
+   "text": "But grandpa never smiled. Not once in his whole life.",
+   "start": 3.767,
+   "end": 7.382,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "run",
+   "text": "So I ran to my car. Behind me, the trail camera flashed.",
+   "start": 7.832,
+   "end": 12.415,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "drive",
+   "text": "I drove until the sun came up. I never looked back.",
+   "start": 15.315,
+   "end": 18.706,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "photo",
+   "text": "A week later, grandpa's camera sent one more photo to my phone.",
+   "start": 19.156,
+   "end": 23.126,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "It was taken from my back seat. Would you check yours? Comment below.",
+   "start": 23.576,
+   "end": 27.705,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "run",
+   "text": "Leaving so soon?",
+   "speaker": "it",
+   "start": 12.865,
+   "end": 14.865,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 29.755,
+ "voice": "hq"
+}

@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Dad answered the call from Hollow Creek.",
+   "start": 0.35,
+   "end": 2.183,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "voice",
+   "text": "It was a recording. A town meeting, from nineteen fifty two.",
+   "start": 2.633,
+   "end": 6.26,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "names",
+   "text": "They read a list of names. Our names. Me, mom, and dad.",
+   "start": 6.71,
+   "end": 11.627,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "car",
+   "text": "Dad dropped the phone and started the car. The GPS said one thing.",
+   "start": 12.077,
+   "end": 15.964,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "loop",
+   "text": "We drove for an hour. Every road led back to the welcome sign.",
+   "start": 17.986,
+   "end": 21.701,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And now it said, population three. Part three is the last one.",
+   "start": 22.151,
+   "end": 26.936,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "car",
+   "text": "You have arrived.",
+   "speaker": "tv",
+   "start": 16.414,
+   "end": 17.536,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 28.986,
+ "voice": "hq"
+}

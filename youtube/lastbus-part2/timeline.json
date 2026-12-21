@@ -1,0 +1,80 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The bus had no driver. And someone in the back was standing.",
+   "start": 0.35,
+   "end": 3.662,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "maya",
+   "text": "I shook my best friend Maya awake.",
+   "start": 4.112,
+   "end": 5.871,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "point",
+   "text": "I pointed at the back row. Nobody was standing there anymore.",
+   "start": 8.791,
+   "end": 12.043,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "count",
+   "text": "So we counted. Thirty two kids got on this bus.",
+   "start": 12.493,
+   "end": 15.308,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "thirty",
+   "text": "Now there were thirty one.",
+   "start": 15.758,
+   "end": 16.75,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "sign",
+   "text": "Then a road sign flew past. Next exit, none.",
+   "start": 17.2,
+   "end": 20.205,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "mirror",
+   "text": "Maya looked up at the mirror above the windshield.",
+   "start": 20.655,
+   "end": 22.775,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "I looked at the seat. Empty. I looked at the mirror. He was smiling. Part three.",
+   "start": 25.735,
+   "end": 31.006,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "maya",
+   "text": "What? Why is it so dark?",
+   "speaker": "friend",
+   "start": 6.321,
+   "end": 8.341,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "mirror",
+   "text": "There's someone in the driver's seat.",
+   "speaker": "friend",
+   "start": 23.225,
+   "end": 25.285,
+   "file": "ent_01.wav"
+  }
+ ],
+ "total": 33.056,
+ "voice": "espeak-mbrola"
+}

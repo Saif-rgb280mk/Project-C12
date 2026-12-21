@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "It was knocking with my knock. The one only my friends know.",
+   "start": 0.35,
+   "end": 3.983,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "speaker",
+   "text": "Then the speaker on the wall crackled again.",
+   "start": 4.433,
+   "end": 6.477,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "wait",
+   "text": "So I waited. Four hours. The knocking never stopped.",
+   "start": 12.125,
+   "end": 16.004,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "seven",
+   "text": "At seven, the doors opened. Teachers. Students. Everyone normal.",
+   "start": 16.454,
+   "end": 21.69,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "friend",
+   "text": "My best friend walked up to me, and looked really confused.",
+   "start": 22.14,
+   "end": 25.286,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "How did you get out first? You were right behind me. Comment your theory.",
+   "start": 25.736,
+   "end": 29.556,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "speaker",
+   "text": "Attention. One student is still inside. Doors open at seven.",
+   "speaker": "tv",
+   "start": 6.927,
+   "end": 11.675,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.606,
+ "voice": "hq"
+}

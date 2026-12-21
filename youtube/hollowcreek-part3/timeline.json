@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The sign at Hollow Creek now said, population three.",
+   "start": 0.35,
+   "end": 3.5,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "library",
+   "text": "We found the town library. One book was open on the table.",
+   "start": 3.95,
+   "end": 8.22,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "page",
+   "text": "Nineteen fifty two. The whole town drove away one night, and never came back.",
+   "start": 8.67,
+   "end": 13.838,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "photo",
+   "text": "On the last page, a photo. Our car. Parked by the sign. Dated nineteen fifty two.",
+   "start": 14.288,
+   "end": 20.432,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "stars",
+   "text": "Dad turned the GPS off. We drove by the stars. At sunrise, the town was gone.",
+   "start": 20.882,
+   "end": 27.162,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "But the clock in our car still says three seventeen. What is Hollow Creek? Comment your theory.",
+   "start": 29.48,
+   "end": 35.568,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "stars",
+   "text": "Recalculating.",
+   "speaker": "tv",
+   "start": 27.612,
+   "end": 29.03,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 37.618,
+ "voice": "hq"
+}

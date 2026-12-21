@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Floor ten in the elevator game is not our world.",
+   "start": 0.35,
+   "end": 3.707,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "rule3",
+   "text": "The last rule. Get back in, and press the same buttons again.",
+   "start": 4.157,
+   "end": 7.856,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "order",
+   "text": "Four. Two. Six. Two. Ten. My hands were shaking.",
+   "start": 8.306,
+   "end": 12.888,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "lobby",
+   "text": "The doors opened on the lobby. Real people. Real music.",
+   "start": 13.338,
+   "end": 17.062,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "mirror",
+   "text": "I almost cried. Then I looked in the elevator mirror.",
+   "start": 17.512,
+   "end": 20.206,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "The woman from floor five was standing behind me. Would you play it? Comment below.",
+   "start": 23.821,
+   "end": 28.846,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "mirror",
+   "text": "You forgot floor five.",
+   "speaker": "her",
+   "start": 20.656,
+   "end": 23.371,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.896,
+ "voice": "hq"
+}

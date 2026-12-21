@@ -31,15 +31,15 @@
   {
    "beat": "knock",
    "text": "Then someone knocked on the front door. Three times.",
-   "start": 24.587,
-   "end": 28.088,
+   "start": 24.887,
+   "end": 28.388,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "And the TV said one more thing. Stay tuned for part two.",
-   "start": 28.538,
-   "end": 32.078,
+   "start": 28.838,
+   "end": 32.378,
    "file": "line_05.wav"
   }
  ],
@@ -57,18 +57,18 @@
    "text": "We're home early, sweetie. Open the door.",
    "speaker": "her",
    "start": 20.528,
-   "end": 24.137,
+   "end": 24.437,
    "file": "ent_01.wav"
   },
   {
    "after": "end",
    "text": "If they knock, they are not your family.",
    "speaker": "tv",
-   "start": 32.528,
-   "end": 34.805,
+   "start": 32.828,
+   "end": 35.105,
    "file": "ent_02.wav"
   }
  ],
- "total": 36.855,
+ "total": 37.155,
  "voice": "hq"
 }

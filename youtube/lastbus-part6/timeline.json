@@ -1,0 +1,88 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The road ended in one mile. And the brakes didn't work.",
+   "start": 0.35,
+   "end": 3.36,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "mirror",
+   "text": "In the mirror, the driver leaned forward and whispered.",
+   "start": 3.81,
+   "end": 6.368,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "So I didn't stop. I turned the wheel, hard, into the tunnel wall.",
+   "start": 10.393,
+   "end": 14.098,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "wake",
+   "text": "I woke up in my seat. Sunlight. The bus was parked at the hotel.",
+   "start": 14.548,
+   "end": 18.285,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "maya",
+   "text": "Maya was next to me, yawning.",
+   "start": 18.735,
+   "end": 20.449,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "count",
+   "text": "The teacher counted us. Thirty two. Thirty three.",
+   "start": 23.771,
+   "end": 26.878,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "driver",
+   "text": "Then the driver turned around and smiled at me.",
+   "start": 27.328,
+   "end": 29.801,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Would you get back on that bus? Comment below.",
+   "start": 33.276,
+   "end": 35.923,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "mirror",
+   "text": "If you stop, you stay.",
+   "speaker": "it",
+   "start": 6.818,
+   "end": 9.943,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "maya",
+   "text": "You were talking in your sleep the whole ride.",
+   "speaker": "friend",
+   "start": 20.899,
+   "end": 23.321,
+   "file": "ent_01.wav"
+  },
+  {
+   "after": "driver",
+   "text": "See you on the way home.",
+   "speaker": "it",
+   "start": 30.251,
+   "end": 32.826,
+   "file": "ent_02.wav"
+  }
+ ],
+ "total": 37.973,
+ "voice": "espeak-mbrola"
+}

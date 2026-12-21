@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "My house is bigger on the outside than on the inside.",
+   "start": 0.35,
+   "end": 3.357,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "measure",
+   "text": "I measured every room. Behind my closet, there's a gap. Two meters.",
+   "start": 3.807,
+   "end": 9.641,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "knock",
+   "text": "I knocked on the back of the closet. It sounded hollow.",
+   "start": 10.091,
+   "end": 12.899,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "door",
+   "text": "Under the wallpaper, a tiny door. Painted shut.",
+   "start": 13.35,
+   "end": 16.921,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "light",
+   "text": "And under the door, a thin line of light. Someone left it on.",
+   "start": 17.371,
+   "end": 21.525,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then the light turned off. Part two. Would you open it?",
+   "start": 24.269,
+   "end": 27.584,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "light",
+   "text": "Not yet.",
+   "speaker": "her",
+   "start": 21.975,
+   "end": 23.819,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 29.634,
+ "voice": "hq"
+}

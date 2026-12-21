@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The person in the second driver's seat was me.",
+   "start": 0.35,
+   "end": 2.526,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "eyes",
+   "text": "Same jacket. Same face. Eyes closed. Hands on the wheel.",
+   "start": 2.976,
+   "end": 6.941,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "note",
+   "text": "Under the seat, there was a note. In my handwriting.",
+   "start": 7.391,
+   "end": 10.13,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "read",
+   "text": "It only stops if someone drives it. Don't fall asleep.",
+   "start": 10.58,
+   "end": 14.143,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "take",
+   "text": "So I ran back to the front, and grabbed the wheel.",
+   "start": 14.593,
+   "end": 17.116,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "brakes",
+   "text": "The brakes didn't work. A sign said, last stop, one mile.",
+   "start": 19.981,
+   "end": 23.773,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "cliff",
+   "text": "And the headlights showed the road just ended.",
+   "start": 24.223,
+   "end": 26.37,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Behind me, every seat was full again. And every face was smiling. Part six is the last one.",
+   "start": 26.82,
+   "end": 32.583,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "take",
+   "text": "Your turn.",
+   "speaker": "it",
+   "start": 17.566,
+   "end": 19.531,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 34.633,
+ "voice": "espeak-mbrola"
+}

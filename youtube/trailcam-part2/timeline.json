@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I drove up to grandpa's cabin. His truck was there. He wasn't.",
+   "start": 0.35,
+   "end": 3.959,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "card",
+   "text": "The memory card from his trail camera was sitting on the porch. Like someone left it for me.",
+   "start": 4.409,
+   "end": 9.841,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "photos",
+   "text": "Forty photos. In each one, the thing was closer. In the last one, it was on the porch.",
+   "start": 10.291,
+   "end": 17.186,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "look",
+   "text": "But that wasn't the worst part. In the last photo, it was looking right at the camera.",
+   "start": 17.636,
+   "end": 22.287,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "window",
+   "text": "And behind it, in the cabin window, was grandpa. Smiling.",
+   "start": 22.737,
+   "end": 27.062,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then the porch light turned on behind me. Part three is the last one.",
+   "start": 27.512,
+   "end": 31.506,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "Come inside. It's warm in here.",
+   "speaker": "it",
+   "start": 31.956,
+   "end": 35.773,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 37.823,
+ "voice": "hq"
+}
