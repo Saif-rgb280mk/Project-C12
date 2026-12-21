@@ -31,14 +31,14 @@
   {
    "beat": "unplug",
    "text": "So I unplugged her. The light went dark.",
-   "start": 17.207,
-   "end": 19.757,
+   "start": 17.206,
+   "end": 19.756,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "Then, from the dark, Nova said good night. Stay tuned for part three.",
-   "start": 20.207,
+   "start": 20.206,
    "end": 25.43,
    "file": "line_05.wav"
   }
@@ -57,7 +57,7 @@
    "text": "She asked me not to tell you.",
    "speaker": "tv",
    "start": 14.738,
-   "end": 16.757,
+   "end": 16.756,
    "file": "ent_01.wav"
   },
   {

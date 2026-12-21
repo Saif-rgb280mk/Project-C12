@@ -31,15 +31,15 @@
   {
    "beat": "blank",
    "text": "In the morning, every page in the notebook was blank.",
-   "start": 24.115,
-   "end": 27.451,
+   "start": 24.093,
+   "end": 27.429,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "And behind my closet, I could hear someone writing. Fast. What's in there? Comment your theory.",
-   "start": 27.901,
-   "end": 34.042,
+   "start": 27.879,
+   "end": 34.021,
    "file": "line_05.wav"
   }
  ],
@@ -49,10 +49,10 @@
    "text": "That's what you always do.",
    "speaker": "her",
    "start": 20.786,
-   "end": 23.665,
+   "end": 23.643,
    "file": "ent_00.wav"
   }
  ],
- "total": 36.092,
+ "total": 36.071,
  "voice": "hq"
 }

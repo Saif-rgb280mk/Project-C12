@@ -38,8 +38,8 @@
   {
    "beat": "end",
    "text": "The line went quiet. Then a different voice said my name. Part two is coming.",
-   "start": 30.352,
-   "end": 35.541,
+   "start": 30.297,
+   "end": 35.486,
    "file": "line_05.wav"
   }
  ],
@@ -49,10 +49,10 @@
    "text": "Don't come up here. It learned my voice.",
    "speaker": "it",
    "start": 26.037,
-   "end": 29.902,
+   "end": 29.847,
    "file": "ent_00.wav"
   }
  ],
- "total": 37.591,
+ "total": 37.536,
  "voice": "hq"
 }

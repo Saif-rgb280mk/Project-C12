@@ -38,8 +38,8 @@
   {
    "beat": "end",
    "text": "The woman from floor five was standing behind me. Would you play it? Comment below.",
-   "start": 23.821,
-   "end": 28.846,
+   "start": 23.737,
+   "end": 28.761,
    "file": "line_05.wav"
   }
  ],
@@ -49,10 +49,10 @@
    "text": "You forgot floor five.",
    "speaker": "her",
    "start": 20.656,
-   "end": 23.371,
+   "end": 23.287,
    "file": "ent_00.wav"
   }
  ],
- "total": 30.896,
+ "total": 30.811,
  "voice": "hq"
 }

@@ -24,22 +24,22 @@
   {
    "beat": "locker",
    "text": "Our school doesn't have a locker two one seven. They stop at two one six.",
-   "start": 15.404,
-   "end": 20.314,
+   "start": 15.357,
+   "end": 20.266,
    "file": "line_03.wav"
   },
   {
    "beat": "gap",
    "text": "But next to two one six, there was a tiny locker. Painted over. With a lock.",
-   "start": 20.764,
-   "end": 26.876,
+   "start": 20.716,
+   "end": 26.828,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "And the code was my birthday. Part two. What do you think was inside?",
-   "start": 27.326,
-   "end": 32.741,
+   "start": 27.278,
+   "end": 32.694,
    "file": "line_05.wav"
   }
  ],
@@ -49,10 +49,10 @@
    "text": "Please. Find it before Friday.",
    "speaker": "kid",
    "start": 12.108,
-   "end": 14.954,
+   "end": 14.907,
    "file": "ent_00.wav"
   }
  ],
- "total": 34.791,
+ "total": 34.744,
  "voice": "hq"
 }

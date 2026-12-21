@@ -24,22 +24,22 @@
   {
    "beat": "hall",
    "text": "I walked into the hallway. Every locker was open.",
-   "start": 16.061,
-   "end": 18.754,
+   "start": 16.03,
+   "end": 18.723,
    "file": "line_03.wav"
   },
   {
    "beat": "walker",
    "text": "And at the end of the hall, someone was walking toward me. Slowly.",
-   "start": 19.204,
-   "end": 23.08,
+   "start": 19.173,
+   "end": 23.048,
    "file": "line_04.wav"
   },
   {
    "beat": "end",
    "text": "Wearing my school uniform. Part two.",
-   "start": 23.53,
-   "end": 26.209,
+   "start": 23.498,
+   "end": 26.178,
    "file": "line_05.wav"
   }
  ],
@@ -49,10 +49,10 @@
    "text": "Will the student in room thirteen please stay in your seat.",
    "speaker": "tv",
    "start": 12.443,
-   "end": 15.611,
+   "end": 15.58,
    "file": "ent_00.wav"
   }
  ],
- "total": 28.259,
+ "total": 28.228,
  "voice": "hq"
 }

@@ -31,7 +31,7 @@
   {
    "beat": "alone",
    "text": "I live alone. I checked the closet. The hallway. Nothing.",
-   "start": 17.357,
+   "start": 17.356,
    "end": 21.591,
    "file": "line_04.wav"
   },
@@ -39,7 +39,7 @@
    "beat": "end",
    "text": "Then Nova said one more thing. Stay tuned for part two.",
    "start": 22.041,
-   "end": 25.678,
+   "end": 25.677,
    "file": "line_05.wav"
   }
  ],
@@ -49,14 +49,14 @@
    "text": "Someone else is breathing in your room.",
    "speaker": "tv",
    "start": 14.642,
-   "end": 16.907,
+   "end": 16.906,
    "file": "ent_00.wav"
   },
   {
    "after": "end",
    "text": "Not there. Look down.",
    "speaker": "tv",
-   "start": 26.128,
+   "start": 26.127,
    "end": 28.175,
    "file": "ent_01.wav"
   }

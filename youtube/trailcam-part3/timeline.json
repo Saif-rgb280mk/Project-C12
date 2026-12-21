@@ -25,13 +25,13 @@
    "beat": "drive",
    "text": "I drove until the sun came up. I never looked back.",
    "start": 15.315,
-   "end": 18.706,
+   "end": 18.707,
    "file": "line_03.wav"
   },
   {
    "beat": "photo",
    "text": "A week later, grandpa's camera sent one more photo to my phone.",
-   "start": 19.156,
+   "start": 19.157,
    "end": 23.126,
    "file": "line_04.wav"
   },
@@ -39,7 +39,7 @@
    "beat": "end",
    "text": "It was taken from my back seat. Would you check yours? Comment below.",
    "start": 23.576,
-   "end": 27.705,
+   "end": 27.706,
    "file": "line_05.wav"
   }
  ],
@@ -53,6 +53,6 @@
    "file": "ent_00.wav"
   }
  ],
- "total": 29.755,
+ "total": 29.756,
  "voice": "hq"
 }
