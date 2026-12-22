@@ -2,7 +2,13 @@
 // comes up on the roof; a guard plays back the cameras: only one kid, me; Leo smiles ("What's wrong? It's me."), a seam on his neck.
 window.EP = {
   title: "CLOSING TIME  •  PART 6", renderScale: 0.62, vignette: 0.55, highlight: "#ff6aa0",
-  build() { MA.build(); MA.cast(); S.me = HW.person({ shirt: "#7a2a2a", pants: "#22222a", skin: "#c9a68a" }); S.me.g.visible = false; },
+  build() { MA.build(); MA.cast(); S.me = HW.person({ shirt: "#7a2a2a", pants: "#22222a", skin: "#c9a68a" }); S.me.g.visible = false;
+    // a visible stitched seam where the jaw meets the neck (replaces the hidden one inside the torso)
+    S.seam2 = new THREE.Group(); S.seam2.position.y = -0.065; S.leo.head.add(S.seam2); S.seam2.visible = false;
+    const sm = new THREE.MeshBasicMaterial({ color: "#3a0c0c" });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.094, 0.0065, 6, 40), sm); ring.rotation.x = Math.PI / 2; ring.scale.set(0.92, 1, 1); S.seam2.add(ring);
+    for (let i = 0; i < 14; i++) { const a = -0.9 + i * 0.14 - Math.PI / 2; const st = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.03, 0.004), new THREE.MeshBasicMaterial({ color: "#1a0606" })); st.position.set(Math.cos(a) * 0.088 * 0.92, 0, -Math.sin(a) * 0.088 * -1); st.position.z = Math.sin(a) * 0.088; st.rotation.z = 0.35; S.seam2.add(st); }
+  },
   route() {
     const x = TL.extras || [];
     ev(at("hook", 0.05), "dark"); ev(at("dark", 0.1), "steps"); ev(at("dark", 0.5), "steps"); ev(at("dark", 0.6), "heartbeat");
@@ -18,7 +24,7 @@ window.EP = {
     S.stepT.offset.y = -t * 0.6; S.flash.intensity = 0;
     const q = S.hallQ; q.forEach(m => m.g.visible = false);
     if (name === "dark") for (let i = 0; i < 6; i++) MA.place(q[i], [-2, 2, -1, 1.5, -2.5, 0.5][i], -28 + i * 2.2, Math.PI, "reach");
-    const L = S.leo; L.g.visible = name === "leo" || name === "end" || name === "sun"; S.seam.visible = name === "leo" || name === "end";
+    const L = S.leo; L.g.visible = name === "leo" || name === "end" || name === "sun"; S.seam.visible = false; S.seam2.visible = name === "leo" ? f > 0.45 : name === "end";
     if (L.g.visible) { L.pose("standing"); L.g.position.set(name === "sun" ? 2 : 0.2, 30, name === "sun" ? -4 : -2); L.g.rotation.y = name === "sun" ? Math.PI * 0.8 : Math.PI; L.head.rotation.x = name === "leo" ? lerp(0, 0.4, ease(f)) : 0; L.drawFace(name === "leo" ? 1 : 0.3, true); }
     S.guard.g.visible = name === "guard"; if (S.guard.g.visible) { S.guard.pose("standing"); S.guard.g.position.set(60.6, 0, -1.4); S.guard.g.rotation.y = -0.4; }
     S.me.g.visible = name === "camera"; if (S.me.g.visible) { S.me.pose("standing"); S.me.g.position.set(0.8, 0, -36); S.me.g.rotation.y = Math.PI; S.me.drawFace(0.2, true); }

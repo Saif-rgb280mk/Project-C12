@@ -4,6 +4,7 @@ window.EP = {
   captionY(name) { return name === "hook" || name === "rule4" ? 0.84 : name === "call" ? 0.27 : 0.64; },
   build() { ST.build(); S.news = null; },
   route() {
+    { const _l = TL.lines[TL.lines.length - 1]; S.endScare = Math.min(_l.end + 0.05, TL.total - 0.6); }
     ev(at("hook", 0.05), "dread"); ev(at("hook", 0.3), "paper"); ev(at("rule4", 0.4), "sting");
     const x = TL.extras || []; if (x[0]) { ev(x[0].start - 0.05, "sting"); ev(x[0].start, "whisper"); }
     ev(at("clock", 0.2), "tremolo"); ev(at("black", 0.2), "dread"); ev(at("call", 0.05), "doorbell"); ev(at("call", 0.5), "doorbell");
@@ -37,6 +38,7 @@ window.EP = {
     }
     if (speaking) edgeGlow("rgba(200,0,10,0.9)", 0.5);
     if (name === "end") { edgeGlow("rgba(0,0,0,1)", 0.5); stamp("COMMENT \"RULES\"", t, at("end", 0.65), H * 0.26, "#ffffff", 96, -0.03); }
+    if (S.endScare) HW.jumpScare((t - S.endScare) / 0.55, 201);
     HW.post(t, { glitch: speaking || (name === "rule4" && Math.abs(f - 0.4) < 0.04) ? 1 : 0, grade: name === "fire" ? "#5a2a10" : "#203038" });
   }
 };
