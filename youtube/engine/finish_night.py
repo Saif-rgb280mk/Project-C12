@@ -1,0 +1,18 @@
+"""Frames + words + mix -> finished Short: 1080x1920, film grade, grain, one bold caption word at a time.  Usage: python3 finish_night.py FRAMES EPISODE [fps] [frame step]"""
+import sys, json, subprocess, tempfile, os
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+fr, ep = Path(sys.argv[1]), Path(sys.argv[2]); fps = int(sys.argv[3]) if len(sys.argv) > 3 else 24; sc = json.loads((ep/'script.json').read_text()); W = json.loads((ep/'words.json').read_text()); q = json.loads((ep/'score.json').read_text()); n = int(q['end']*fps)
+F = ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', 104); d = Path(tempfile.mkdtemp()); cache = {}
+def img(w, who, pop):
+    k = (w, who, pop)
+    if k not in cache:
+        im = Image.new('RGBA', (1080, 240)); dr = ImageDraw.Draw(im); f = F.font_variant(size=int(104*(1, 1.10, 1.05)[pop])); f = f if dr.textlength(w.upper(), f) < 900 else f.font_variant(size=int(f.size*900/dr.textlength(w.upper(), f)))
+        dr.text((542, 128), w.upper(), font=f, anchor='mm', fill=(0, 0, 0, 150), stroke_width=16, stroke_fill=(0, 0, 0, 90)); dr.text((540, 120), w.upper(), font=f, anchor='mm', fill=(255, 255, 255, 255) if who == 'n' else (255, 206, 120, 255), stroke_width=10, stroke_fill=(0, 0, 0, 255)); p = d/f'c{len(cache)}.png'; im.save(p); cache[k] = p
+    return cache[k]
+Image.new('RGBA', (1080, 240)).save(d/'none.png'); L = []
+for i in range(n):
+    t = i/fps; c = [w for w in W if w[1] <= t < w[2]]; L.append(img(c[-1][0], c[-1][3], min(2, int((t-c[-1][1])*fps)) if (t-c[-1][1])*fps < 3 and int((t-c[-1][1])*fps) in (1, 2) else 0) if c else d/'none.png')
+(d/'l.txt').write_text('\n'.join(f"file '{p}'\nduration {1/fps:.6f}" for p in L)+f"\nfile '{L[-1]}'\n")
+out = ep/sc['out']; fc = ("[0]scale=1080:1920:flags=lanczos,unsharp=5:5:.55,curves=all='0/0 .12/.10 .5/.53 1/1',vignette=PI/5.2,noise=alls=7:allf=t+u[v];[1]format=rgba[c];[v][c]overlay=0:1130:shortest=1,format=yuv420p[o]")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', str(fr/'%05d.jpg'), '-f', 'concat', '-safe', '0', '-i', str(d/'l.txt'), '-i', str(ep/'mix.wav'), '-filter_complex', fc, '-map', '[o]', '-map', '2:a', '-r', str(fps), '-t', str(q['end']), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(out)], check=True); print(out, os.path.getsize(out)//10**6, 'MB')

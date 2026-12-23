@@ -1,0 +1,50 @@
+{
+ "title": "If the HAND Waves, You MUST Wave Back",
+ "out": "WaveBack_Night_Part1.mp4",
+ "lines": [
+  [
+   "hook",
+   "n",
+   "Every night at nine, my whole street goes outside, and waves at an empty house."
+  ],
+  [
+   "why",
+   "n",
+   "I just moved here, so I asked the lady next door why."
+  ],
+  [
+   "rule",
+   "h",
+   "Just wave, honey. And don't stop, until it stops."
+  ],
+  [
+   "hand",
+   "n",
+   "And then I saw it. One hand. In the top window."
+  ],
+  [
+   "hollow",
+   "n",
+   "But that house burned out years ago. There's no stairs. There's no second floor."
+  ],
+  [
+   "feet",
+   "n",
+   "So whatever was waving at us... was standing on the ground."
+  ],
+  [
+   "forgot",
+   "n",
+   "And I was so scared... I forgot to wave."
+  ]
+ ],
+ "starts": [
+  0.12,
+  4.8,
+  8.8,
+  12.8,
+  16.75,
+  21.5,
+  25.3
+ ]
+}

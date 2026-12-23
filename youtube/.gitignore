@@ -4,3 +4,5 @@ still_*.jpg
 events.json
 seg_*
 __pycache__/
+mix.wav
+mix_raw.wav
