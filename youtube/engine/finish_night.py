@@ -14,5 +14,5 @@ Image.new('RGBA', (1080, 240)).save(d/'none.png'); L = []
 for i in range(n):
     t = i/fps; c = [w for w in W if w[1] <= t < w[2]]; L.append(img(c[-1][0], c[-1][3], min(2, int((t-c[-1][1])*fps)) if (t-c[-1][1])*fps < 3 and int((t-c[-1][1])*fps) in (1, 2) else 0) if c else d/'none.png')
 (d/'l.txt').write_text('\n'.join(f"file '{p}'\nduration {1/fps:.6f}" for p in L)+f"\nfile '{L[-1]}'\n")
-out = ep/sc['out']; fc = ("[0]scale=1080:1920:flags=lanczos,unsharp=5:5:.55,curves=all='0/0 .12/.10 .5/.53 1/1',vignette=PI/5.2,noise=alls=7:allf=t+u[v];[1]format=rgba[c];[v][c]overlay=0:1130:shortest=1,format=yuv420p[o]")
+out = ep/sc['out']; fc = ("[0]scale=1080:1920:flags=lanczos,unsharp=5:5:.55,curves=all='0/0 .06/.075 .14/.185 .5/.575 1/1',vignette=PI/6.5,noise=alls=7:allf=t+u[v];[1]format=rgba[c];[v][c]overlay=0:1130:shortest=1,format=yuv420p[o]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', str(fr/'%05d.jpg'), '-f', 'concat', '-safe', '0', '-i', str(d/'l.txt'), '-i', str(ep/'mix.wav'), '-filter_complex', fc, '-map', '[o]', '-map', '2:a', '-r', str(fps), '-t', str(q['end']), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(out)], check=True); print(out, os.path.getsize(out)//10**6, 'MB')

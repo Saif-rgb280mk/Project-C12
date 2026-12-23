@@ -20,7 +20,7 @@ def update(t):
         wave(p, t, n*.12); p['root'].location = ROW[n] if i in (2, 3, 7) else HOME[n]; 
         if not st: p['eR'].rotation_euler = (0, .28, 0)
         p['head'].rotation_euler = (0, 0, 0) if t < 29.0 else (0, 0, (math.pi*.93 if p['root'].location.x < -.2 else -math.pi*.93)*E(29.0+.05*n, 29.35+.05*n, t))
-    L = h['lady']; H = h['hero']; L['root'].location = (1.05, -.55, 0); L['root'].rotation_euler.z = math.pi-.1; wave(L, t, .4); L['head'].rotation_euler = (0, 0, 0); L['L'].rotation_euler = (-1.0, 0, 0); H['root'].location = (-.25, .1, 0); H['root'].rotation_euler.z = math.pi
+    L = h['lady']; H = h['hero']; [setattr(e, 'scale', (1, .35, 1.55)) for e in L['eyes']]; L['root'].location = (1.05, -.55, 0); L['root'].rotation_euler.z = math.pi-.1; wave(L, t, .4); L['head'].rotation_euler = (0, 0, 0); L['L'].rotation_euler = (-1.0, 0, 0); H['root'].location = (-.25, .1, 0); H['root'].rotation_euler.z = math.pi
     for q in 'RL': H[q].rotation_euler = (.0, (.10 if q == 'L' else -.10), 0); H['e'+q].rotation_euler = (0, 0, 0)
     H['head'].rotation_euler = (0, 0, 0); h['lpt'].data.energy = 26*(1+.10*math.sin(t*11)+.07*math.sin(t*17.3))
     # the hand in the window: slow, slightly wrong rhythm
@@ -34,6 +34,7 @@ def update(t):
     elif i == 3:
         L['root'].rotation_euler.z = math.pi+.12; L['L'].rotation_euler = (-.75, -.35, 0); L['eL'].rotation_euler = (-.9, 0, 0); L['head'].rotation_euler = (.06+.03*math.sin(t*9), 0, .10+.03*math.sin(t*2)-.25*E(11.2, 11.5, t)); facel.data.energy = 25; h['lpt'].data.energy *= .75
         shot((.62, 1.75, 1.22), (.78, 1.10, 1.34), (1.05, -.5, 1.36), (1.05, -.5, 1.48), lin, 38, t, .008, 2.2, (1.0, -.7, 1.5))
+        for e in L['eyes']: g = 1+.45*E(10.9, 11.6, t); e.scale = (g, .35, 1.55*g)
     elif i == 4: shot((-.8, 19.5, 2.6), (-.3, 21.8, 3.9), (0, 26.6, 4.7), (0.05, 26.6, 4.95), k, 42, t, .02)
     elif i == 5:
         h['torch'].location = (99.95, -3.1, 1.0); tx = mix((97.2, 3.6, 2.6), (102.6, 3.9, 6.4), E(17.1, 20.8, t)); aim(h['torch'], tx); s.view_settings.exposure = 2.1
@@ -52,7 +53,7 @@ def update(t):
         up = E(30.1, 32.0, t); lean = E(31.6, 32.7, t); h['arm'].location.z = h['armz']-4*E(30.0, 30.5, t); giant(t); shot((-.4, 13.0, 1.0), (-.25, 14.2, 1.1), (0, 28, 7.0), (0, 28, 11.2), E(30, 31.9, t), 26, t, .03)
     elif i == 10:
         giant(t); hd = h['body'].matrix_basis @ V((0, -.05, .50)); j = .10*math.sin(t*47)*E(32.1, 32.3, t)
-        shot((-1.2, 20.5, 7.4), (-.6, 23.2, 8.8), hd+V((j, 0, -.3)), hd+V((-j, 0, .1)), lin**1.6, 34, t, .05)
+        shot((-1.0, 21.5, 8.6), (-.35, 25.6, 13.0), hd+V((j, 0, -.2)), hd+V((-j, 0, .0)), lin**1.3, 34, t, .05)
 from street import wave
 def giant(t):
     up = E(30.0, 31.9, t); lean = E(31.4, 32.8, t); b = h['body']; b.scale = (9.4,)*3; h['arm'].location.z = h['armz']-4*E(30.0, 30.4, t); b.location = (0, 32.4-2.4*lean, 4.6+8.2*up-.6*lean); b.rotation_euler = (.42*lean, .05*math.sin(t*1.3), .10*math.sin(t*.9)); bpy.context.view_layer.update()
