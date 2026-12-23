@@ -140,6 +140,10 @@ for e in events:
             n = int(0.09 * SR); place(sfx, smooth_noise(n, 8) * 4 * np.exp(-ts(n) * 30), t + j * 0.11 + rng.random() * 0.05, 0.25)
     elif kind == "paper":
         n = int(0.6 * SR); place(sfx, np.diff(smooth_noise(n, 3), prepend=0) * 6 * env(n, 0.05, 0.3), t, 0.35)
+    elif kind == "teacup":  # Mrs. Hale: a china cup rattling on its saucer
+        for j in range(5):
+            n = int(0.35 * SR); x = ts(n); f = 2900 + 260 * (j % 3)
+            place(sfx, (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 1.52 * x) + 0.3 * np.sin(2 * np.pi * f * 2.31 * x)) * np.exp(-x * 34), t + j * (0.085 - 0.006 * j), 0.05 * (1 - j * 0.13))
     elif kind == "thud":
         n = int(0.4 * SR); x = ts(n); place(sfx, np.sin(2 * np.pi * (60 + 80 * np.exp(-x * 30)) * x) * np.exp(-x * 12), t, 0.6)
     elif kind == "lamp_off":

@@ -16,7 +16,7 @@ const fs = require("fs"), path = require("path");
     await page.addScriptTag({ path: path.join(__dirname, "reflector.js") });
     await page.addScriptTag({ path: path.join(__dirname, "horror.js") });
   }
-  if (["lost", "street"].includes(world)) { await page.addScriptTag({ path: path.join(__dirname, "kit2.js") }); await page.addScriptTag({ path: path.join(__dirname, world + ".js") }); }
+  if (["lost", "street"].includes(world)) { await page.addScriptTag({ path: path.join(__dirname, "kit2.js") }); await page.addScriptTag({ path: path.join(__dirname, world + ".js") }); if (world === "lost") await page.addScriptTag({ path: path.join(__dirname, "lost2.js") }); }
   if (world === "elevator") await page.addScriptTag({ path: path.join(__dirname, "elevator.js") });
   if (world === "backrooms") await page.addScriptTag({ path: path.join(__dirname, "backrooms.js") });
   if (world === "store") await page.addScriptTag({ path: path.join(__dirname, "store.js") });

@@ -1,4 +1,4 @@
-"""The 48-post plan for Thu 24 - Thu 31 Dec 2026. Edit the lines below, run `python3 packs/build.py`, and PACKS.md is rebuilt.
+"""The 58-post plan for Thu 24 Dec 2026 - Sat 2 Jan 2027. Edit the lines below, run `python3 packs/build.py`, and PACKS.md is rebuilt.
 Each post: title | what it is (description) | pinned comment."""
 import json
 from pathlib import Path
@@ -70,11 +70,25 @@ add("lastbus", "The Last Bus", "#horror #scarystory #mystery", [
  "There Was a Second Driver's Seat (Part 4 of 6) | Row 40. Row 80. Row 120. | Guess who's in the seat before you watch Part 5.",
  "The Person Driving the Bus Was Me (Part 5 of 6) | Last stop: one mile. The brakes don't work. | One mile, no brakes. How do you save everyone?",
  "The Teacher Counted 33 (Part 6, Ending) | 32 kids got on this bus. | Who is number 33? Explain it like a detective."])
+add("lostfound", "Lost and Found", "#horror #scarystory #schoolhorror", [
+ "My Shoe Was in the Lost and Found. I Was Wearing It. (Part 1) | The school box has my stuff before I lose it. | There's a red letter sewn inside the shoe. Keep track of the letters, you'll need them 👀",
+ "Something Tried Every Lock in My House (Part 2) | I took my key back early. That was the one rule. | Shoe: S. Key: I. What is it spelling?",
+ "The Coat Rack Has Feet Now (Part 3) | And one of them is wearing my shoe. | Mia said yes. Yes to WHAT?",
+ "Nobody Remembers My Sister. Not Even Mom. (Part 4) | She set three plates. There are four of us. | S, I, M, O... one letter left. Say his name before Part 5.",
+ "Say Its Name to Get Her Back (Part 5, Ending) | It was never stealing. It was spelling. | Did you get the name before he did? And who left that phone in the box?"])
+add("waveback", "Wave Back", "#horror #scarystory #mystery", [
+ "Everyone on My Street Waves at an Empty House (Part 1) | Just wave back. And never go inside. | Watch how the hand waves. Short, long, short. It matters.",
+ "I Didn't Wave. So It Waved From MY Window. (Part 2) | Seven houses. One person outside each one. Now count again. | Which of the eight doesn't belong? Name them.",
+ "8 People on My Street. Only 7 Shadows. (Part 3) | We checked every neighbor. We missed one. | Pause at the start. Who has no shadow?",
+ "The Hand in the Window Was Never Waving Hello (Part 4) | Three short. Three long. Three short. | Who worked it out back in Part 1? Be honest 😂",
+ "Her Smile Wasn't Moving (Part 5, Ending) | I got the real Mrs. Hale out. Then I went home. | Look at how Mom waves. Do you go inside?"])
 DAYS = [("Thu 24 Dec", ["camera4", "receipt"]), ("Fri 25 Dec", ["elevatorgame", "newkid"]), ("Sat 26 Dec", ["level0", "trailcam"]), ("Sun 27 Dec", ["nightshift", "hiddenroom"]),
-        ("Mon 28 Dec", ["station", "nova"]), ("Tue 29 Dec", ["hollowcreek", "alert"]), ("Wed 30 Dec", ["oncamera", "afterhours"]), ("Thu 31 Dec", ["lastbus"])]
+        ("Mon 28 Dec", ["station", "nova"]), ("Tue 29 Dec", ["hollowcreek", "alert"]), ("Wed 30 Dec", ["oncamera", "afterhours"]), ("Thu 31 Dec", ["lastbus"]),
+        ("Fri 1 Jan", ["lostfound", "waveback"], 0), ("Sat 2 Jan", ["lostfound", "waveback"], 3)]   # the two new series, alternating: parts 1-3, then 4-5
 posts = []
-for d, (day, keys) in enumerate(DAYS):
-    order = [(k, p) for p in range(3) for k in keys] if len(keys) == 2 else [(keys[0], p) for p in range(6)]
+for day, keys, *first in DAYS:
+    first = first[0] if first else 0
+    order = [(k, p) for p in range(first, first + 3) for k in keys if p < len(S[k][2])] if len(keys) == 2 else [(keys[0], p) for p in range(6)]
     for slot, (k, p) in enumerate(order):
         name, tags, rows = S[k]; title, about, pin = rows[p]; folder = f"{k}-part{p+1}"; of = len(rows)
         script = json.loads((ROOT / folder / "script.json").read_text()); file = f"{folder}/{script['out']}"
@@ -82,10 +96,10 @@ for d, (day, keys) in enumerate(DAYS):
         fixed = ROOT / "packs" / "fixed_audio" / script["out"]
         posts.append(dict(day=day, time=TIMES[slot], series=name, part=p + 1, of=of, title=title, desc=f"{about} {nxt}\n\n{tags}", pin=pin, file=f"packs/fixed_audio/{script['out']}" if fixed.exists() else file))
         assert (ROOT / file).exists(), file; assert len(title) <= 70, (len(title), title)
-assert len(posts) == 48 and len({p["file"] for p in posts}) == 48 and len({p["title"] for p in posts}) == 48
+assert len(posts) == 58 and len({p["file"] for p in posts}) == 58 and len({p["title"] for p in posts}) == 58
 (HERE / "posts.json").write_text(json.dumps(posts, indent=1, ensure_ascii=False))
-o = ["# 8 daily packs: 48 posts, Thu 24 to Thu 31 December", "", "Times are your local time. File paths start in the `youtube/` folder. Built by `packs/build.py`.", ""]
-for day, _ in DAYS:
+o = ["# 10 daily packs: 58 posts, Thu 24 December to Sat 2 January", "", "Times are your local time. File paths start in the `youtube/` folder. Built by `packs/build.py`.", ""]
+for day, *_ in DAYS:
     o += [f"## {day}", ""]
     for p in (x for x in posts if x["day"] == day):
         o += [f"### {p['time']}: {p['series']} {p['part']}/{p['of']}", "", f"- **File:** `{p['file']}`", f"- **Title:** {p['title']}", f"- **Description:** {p['desc'].split(chr(10))[0]}", f"- **Hashtags:** {p['desc'].split(chr(10))[-1]}", f"- **Pinned comment:** {p['pin']}", ""]

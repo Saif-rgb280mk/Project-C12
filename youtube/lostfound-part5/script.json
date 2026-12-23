@@ -1,7 +1,7 @@
 {
  "title": "Lost and Found (Part 5 FINAL)",
  "world": "lost",
- "music": "horror2",
+ "music": "drive",
  "out": "LostFound_Part5.mp4",
  "lines": [
   {
@@ -44,5 +44,16 @@
    "file": "ent_00.wav",
    "speaker": "mia"
   }
- ]
+ ],
+ "drops": [
+  [
+   16.4,
+   18.5
+  ],
+  [
+   29.9,
+   33
+  ]
+ ],
+ "bpm": 104
 }

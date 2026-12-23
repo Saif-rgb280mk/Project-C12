@@ -1,7 +1,7 @@
 {
  "title": "Wave Back (Part 1)",
  "world": "street",
- "music": "horror2",
+ "music": "drive",
  "out": "WaveBack_Part1.mp4",
  "lines": [
   {
@@ -44,5 +44,12 @@
    "file": "ent_00.wav",
    "speaker": "hale"
   }
- ]
+ ],
+ "drops": [
+  [
+   27.35,
+   33.1
+  ]
+ ],
+ "bpm": 110
 }

@@ -1,7 +1,7 @@
 {
  "title": "Lost and Found (Part 3)",
  "world": "lost",
- "music": "horror2",
+ "music": "drive",
  "out": "LostFound_Part3.mp4",
  "lines": [
   {
@@ -44,5 +44,19 @@
    "file": "ent_00.wav",
    "speaker": "mia"
   }
+ ],
+ "drops": [
+  [
+   9.85,
+   10.35
+  ],
+  [
+   15.75,
+   16.4
+  ],
+  [
+   26.1,
+   31
+  ]
  ]
 }

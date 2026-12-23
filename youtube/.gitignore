@@ -2,3 +2,5 @@ video_silent.mp4
 soundtrack.wav
 still_*.jpg
 events.json
+seg_*
+__pycache__/
