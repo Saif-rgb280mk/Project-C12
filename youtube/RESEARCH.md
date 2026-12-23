@@ -106,3 +106,62 @@ Don't chase them; beat your own last 10.
 13. Each part has its own situation and outcome, never "it was me all along" again. (1)
 14. Captions: 1-2 words, one style, never over a face; no stacked titles, counters or buttons. (stills 26-31, AUDIT.md)
 15. Judge by engaged views and where the dip is, against your own last 10, then change one thing. (4, 5, 6)
+
+---
+# Round 2 research (23 Dec 2026): why the reference videos win
+Everything marked FACT was read off the page that day. GUESS is my interpretation. I still can't play the videos or hear their sound.
+
+## A. Volze (made "We Can't Turn Around"), the last 48 Shorts
+- FACT: "We Can't Turn Around" has **19,307,244 views and 388,408 likes** (28 Nov). The middle video of the 48 has **129K**. The best has 5.5M, the worst (up for hours) 1.5K. Same style, same channel: the idea decides.
+- FACT: they post about 2 to 4 Shorts a day (13 between 17 and 23 Dec).
+
+| Title type (47 videos, newest one left out) | Videos | Middle video |
+|---|---|---|
+| Something happens to **us** / somebody / nobody / everyone | 14 | **426K** |
+| Other | 18 | 147K |
+| "I did..." | 13 | 78K |
+
+Small sample from one channel, and newer videos have had less time, so this is a strong hint and not proof.
+- Winners: A Giant Put Its Ear On Us (5.5M), Somebody Is Cutting Our Blindfolds (3.5M), Don't Be Last (1.9M), The Woman Who Was Smiling (1.5M), It Learned To Speak In My Voice (1.4M).
+- Slow ones: "Nobody In My Town Has A Shadow" (65K), "If You Stop Climbing, It Finds You" (64K), "Every Street Moves at Sunset" (37K).
+- GUESS: winners put one physical danger touching the group right now in the title. Slow ones describe a strange world, or need explaining.
+- FACT: in 8 videos checked frame by frame, 7 open on the creature, giant or a huge body part filling the screen. Blocky people, very detailed creature. One small yellow word at a time.
+- FACT: many are in bright daylight. OddlyBlox's giant uses both day and night. Darkness is not required; contrast between cute people and a realistic creature is.
+
+## B. Dr. Philmen (The Bunny Man)
+- FACT: Bunny Man has 2.97M views; the middle video of 48 has about 39K. One hit, many quiet videos, with near-identical packaging. GUESS: well-known legend + axe + "you are in the car" shot made the difference.
+
+## C. stor.yjunk ("Can you trust them??? part 2")
+- FACT: 28,561 likes with about 2K followers and 23 posts. A small account can break out. The title is a question the viewer has to answer, and it is a part 2.
+
+## D. Hooks and retention
+- YouTube Studio shows "Stayed to watch" against "Swiped away". YouTube gives no official "good" number; blogs disagree (60% to 80%). Compare your own videos with each other. [1of10](https://1of10.com/blog/youtube-shorts-analytics/) · [vidpal](https://www.vidpal.ai/blog/good-retention-rate-for-youtube-shorts-benchmarks-2026) · [growcreator](https://growcreator.pro/blog/youtube-shorts-retention-rate-benchmark)
+- "In this town" format: impossible rule said as if normal → life under the rule → "except me" → twist that echoes line one. [Fliki](https://fliki.ai/blog/how-to-make-roblox-story-videos)
+
+## E. Sound
+- Screams and alarms flutter 30 to 150 times a second ("roughness"), and that lights up the amygdala; 40 to 80 is the most unpleasant. [Arnal et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4562283) · [BPS](https://www.bps.org.uk/research-digest/harsh-sounds-screams-hijack-brain-areas-involved-pain-and-aversion). **Now used in our scare.**
+- Silence before the scare works best with a very faint room sound left in. [Pixflow](https://pixflow.net/blog/horror-sound-design/). **Used.**
+- Infrasound is mostly myth, and phones can't play it. Skipped.
+
+## F. YouTube's money rules (official help page, important)
+[Channel monetization policies](https://support.google.com/youtube/answer/1311392?hl=en) list as **not** allowed to earn: "Videos where characters are put in the same situation over and over again with the same outcome", templated storylines, and AI content from generic templates that looks mass-produced.
+- AI voices are not banned by that page. Clearly unreal animation does not need the AI label; realistic scenes do. [AI disclosure](https://support.google.com/youtube/answer/14328491?hl=en)
+- YouTube's Shorts lead in 2023: effort on many lower-quality videos is "probably better spent in just making a better video and fewer of them". [Benzinga](https://www.benzinga.com/news/23/08/34020532/youtube-shorts-chief-debunks-popular-myths-no-posting-10-videos-a-day-doesnt-affect-your-performance)
+
+## G. New rules for every episode
+1. Frame one: the creature, or part of it, filling the screen.
+2. Title: something is doing something **to us**, now, in 3 to 7 words.
+3. One rule, one person who breaks it, a new kind of ending each time.
+4. Cute blocky people against one very detailed, realistic creature.
+5. New shot about every 2 seconds; the last line leads back into the first.
+6. One loud scare, after near-silence, with a rough scream.
+7. 1 or 2 strong videos a day beat 6 weak ones.
+
+## H. Next ideas in this shape
+| Title | Rule | What breaks it |
+|---|---|---|
+| It Waves At Us Every Night 👋 | Wave back or it comes outside | He freezes |
+| Something Is Wearing Our Coats 🧥 | Never pick up a coat that isn't yours | One coat turns around (Lost and Found, remade) |
+| It Counts Us Every Morning | Stand still while it counts | Today it counts one too many |
+| Somebody Has To Sit With It | One person sits beside it each night | It has started saving a second chair |
+| It Only Breathes When We Do | Everyone holds their breath together | The baby cries |
