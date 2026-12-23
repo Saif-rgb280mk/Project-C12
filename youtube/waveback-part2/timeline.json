@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I didn't wave at the empty house. So it waved at me from mine.",
+   "start": 0.35,
+   "end": 4.192,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "room",
+   "text": "That's my window. That's my room. And Mom was at work.",
+   "start": 4.642,
+   "end": 7.797,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "hale",
+   "text": "Mrs. Hale was already on my lawn.",
+   "start": 8.247,
+   "end": 10.115,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "wave",
+   "text": "I waved. The hand went away. But then I noticed how she waves.",
+   "start": 13.064,
+   "end": 16.832,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "order",
+   "text": "Fingers first. Then the wrist. Then the elbow. Like she learned it in the wrong order.",
+   "start": 17.282,
+   "end": 21.791,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "count",
+   "text": "So I counted. Seven houses. One person outside each one.",
+   "start": 22.242,
+   "end": 25.588,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Eight people waving.",
+   "start": 26.038,
+   "end": 26.983,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "hale",
+   "text": "Quick, sweetie. Wave.",
+   "speaker": "hale",
+   "start": 10.565,
+   "end": 12.614,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 29.033,
+ "voice": "hq"
+}

@@ -217,11 +217,20 @@ function buildCaptions() {
     const words = l.text.split(" "), weights = words.map(w => w.replace(/[^\w']/g, "").length + 2), sum = weights.reduce((a, b) => a + b, 0);
     let t = l.start; const ws = words.map((w, i) => { const d = (l.end - l.start) * weights[i] / sum; const o = { w, t0: t, t1: t + d }; t += d; return o; });
     let chunk = [];
-    ws.forEach((o, i) => { chunk.push(o); if (chunk.length === 3 || /[.,?!]$/.test(o.w) || i === ws.length - 1) { CAP.push({ words: chunk, t0: chunk[0].t0, t1: chunk[chunk.length - 1].t1, line: l, extra: !!l.extra }); chunk = []; } });
+    ws.forEach((o, i) => { chunk.push(o); if (chunk.length === (EP.capWords || 3) || /[.,?!]$/.test(o.w) || i === ws.length - 1) { CAP.push({ words: chunk, t0: chunk[0].t0, t1: chunk[chunk.length - 1].t1, line: l, extra: !!l.extra }); chunk = []; } });
   }
+}
+// clean style: one or two rounded words, one colour, characters get their own colour, no shaking
+function cleanCaption(c, t, hi) {
+  const pop = 1 + 0.12 * Math.max(0, 1 - (t - c.t0) / 0.1), txt = c.words.map(o => o.w).join(" ");
+  ctx.save(); ctx.translate(W / 2, H * (EP.captionY ? EP.captionY(beats[beatAt(t)].beat, t) : 0.7)); ctx.scale(pop, pop);
+  ctx.font = `900 84px "DejaVu Sans", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  const k = Math.min(1, (W - 200) / ctx.measureText(txt).width); ctx.scale(k, k);
+  ctx.lineWidth = 20; ctx.strokeStyle = "rgba(10,10,18,0.92)"; ctx.strokeText(txt, 0, 0); ctx.fillStyle = c.extra ? (EP.voiceColor || "#9fe8ff") : hi; ctx.fillText(txt, 0, 0); ctx.restore();
 }
 function drawCaption(t, hi) {
   const c = CAP.find(c => t >= c.t0 && t < c.t1 + 0.12 && !(c.extra && EP.hideExtraCaptions)); if (!c) return;
+  if (EP.clean) return cleanCaption(c, t, hi);
   const age = t - c.t0, pop = 1 + 0.18 * Math.max(0, 1 - age / 0.12);
   ctx.save(); ctx.translate(W / 2 + (c.extra ? Math.sin(t * 70) * 5 : 0), H * (EP.captionY ? EP.captionY(beats[beatAt(t)].beat, t) : 0.64) + (c.extra ? Math.cos(t * 53) * 4 : 0)); ctx.scale(pop, pop);
   ctx.font = c.extra ? `italic 700 96px "DejaVu Serif", serif` : `900 92px "DejaVu Sans", sans-serif`; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -282,13 +291,13 @@ function frame(t) {
   const shake = EP.shake ? EP.shake(name, f, t) : 0, sh = V(Math.sin(t * 53) * shake, Math.sin(t * 61 + 1) * shake, 0);
   camera.position.copy(cam.pos).add(sh); camera.fov = cam.fov; camera.updateProjectionMatrix(); camera.lookAt(cam.look.clone().add(sh.multiplyScalar(0.5)));
   S.fill.position.copy(camera.position);
-  S.sun.position.set(focus.x + 8, focus.y + 16, focus.z + 6); S.sun.target.position.copy(focus);
+  { const so = EP.sunOffset || [8, 16, 6]; S.sun.position.set(focus.x + so[0], focus.y + so[1], focus.z + so[2]); } S.sun.target.position.copy(focus);
   renderer.render(scene, camera);
   ctx.filter = EP.filter ? EP.filter(t, name, f) : "none"; ctx.drawImage(renderer.domElement, 0, 0, W, H); ctx.filter = "none";
   const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(0,0,0,${EP.vignette || 0.35})`);
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   if (EP.overlay) EP.overlay(t, name, f);
-  pill(EP.title, 190);
+  if (!EP.clean) pill(EP.title, 190);
   drawCaption(t, EP.highlight || "#ffe14a");
   return out.toDataURL("image/jpeg", 0.93);
 }

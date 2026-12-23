@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Mrs. Hale was talking to me. But her smile wasn't moving.",
+   "start": 0.35,
+   "end": 3.475,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "run",
+   "text": "I ran into the empty house. No stairs. So Cal dragged in a ladder.",
+   "start": 7.771,
+   "end": 11.715,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "up",
+   "text": "Upstairs was an old lady. Real ring. Real tears. Still waving.",
+   "start": 12.165,
+   "end": 15.729,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "out",
+   "text": "I took her hand, and walked her out the front door.",
+   "start": 16.179,
+   "end": 19.016,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "fold",
+   "text": "And the other Mrs. Hale just folded up. Like a paper bag.",
+   "start": 19.466,
+   "end": 22.884,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "thanks",
+   "text": "The street went back to normal. I went home. Mom was in the kitchen window.",
+   "start": 23.334,
+   "end": 27.761,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "She waved. Fingers first. Then the wrist. Then the elbow.",
+   "start": 28.211,
+   "end": 31.018,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "hook",
+   "text": "If everyone waves, nobody helps.",
+   "speaker": "hale",
+   "start": 3.925,
+   "end": 7.321,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 33.068,
+ "voice": "hq"
+}

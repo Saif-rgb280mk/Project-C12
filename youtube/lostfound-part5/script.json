@@ -1,0 +1,48 @@
+{
+ "title": "Lost and Found (Part 5 FINAL)",
+ "world": "lost",
+ "music": "horror2",
+ "out": "LostFound_Part5.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I'm inside the lost and found. And it's so much bigger in here."
+  },
+  {
+   "beat": "mia",
+   "text": "Mia was sitting next to it. Holding its glove."
+  },
+  {
+   "beat": "lean",
+   "text": "It leaned down. On its collar was the last letter. N."
+  },
+  {
+   "beat": "claim",
+   "text": "To claim something, you have to say its name."
+  },
+  {
+   "beat": "name",
+   "text": "I'm here to pick up Simon."
+  },
+  {
+   "beat": "fall",
+   "text": "The coats just dropped. Empty."
+  },
+  {
+   "beat": "desk",
+   "text": "We were back at the front desk. Ms. Bell was crying. Simon was her brother."
+  },
+  {
+   "beat": "end",
+   "text": "But today there's one new thing in the box. A phone. And it's playing this video."
+  }
+ ],
+ "voices": [
+  {
+   "after": "mia",
+   "text": "He's not scary. He's just been waiting.",
+   "file": "ent_00.wav",
+   "speaker": "mia"
+  }
+ ]
+}

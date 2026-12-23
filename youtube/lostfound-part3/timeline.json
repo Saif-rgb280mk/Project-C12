@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "There's a coat rack in my school hallway. Yesterday, it didn't have feet.",
+   "start": 0.35,
+   "end": 4.087,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "feet",
+   "text": "Today it has two. And one of them is wearing my shoe.",
+   "start": 4.537,
+   "end": 7.561,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "walk",
+   "text": "I walked past it. Super normal.",
+   "start": 8.011,
+   "end": 9.635,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "closer",
+   "text": "When I looked back, it was one classroom closer.",
+   "start": 10.085,
+   "end": 12.584,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "yell",
+   "text": "Mia's class was next. So I yelled, hey! Over here!",
+   "start": 13.034,
+   "end": 15.792,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "Every coat turned around. It had buttons for eyes. Way too many.",
+   "start": 16.242,
+   "end": 19.658,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "rabbit",
+   "text": "It held out Mia's toy rabbit, like a trade. Red M on the ear.",
+   "start": 20.108,
+   "end": 24.105,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then Mia grabbed my sleeve.",
+   "start": 24.555,
+   "end": 25.922,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "It's okay. I already said yes.",
+   "speaker": "mia",
+   "start": 26.372,
+   "end": 28.628,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.678,
+ "voice": "hq"
+}

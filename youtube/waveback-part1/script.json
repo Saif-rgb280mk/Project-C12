@@ -1,0 +1,48 @@
+{
+ "title": "Wave Back (Part 1)",
+ "world": "street",
+ "music": "horror2",
+ "out": "WaveBack_Part1.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Everyone on my street waves at an empty house. Every single day."
+  },
+  {
+   "beat": "ask",
+   "text": "I just moved here. So I asked Mrs. Hale next door."
+  },
+  {
+   "beat": "who",
+   "text": "Wave back at who?"
+  },
+  {
+   "beat": "hand",
+   "text": "Then a hand came up in the top window. Short waves. Long waves. Short waves."
+  },
+  {
+   "beat": "stairs",
+   "text": "I looked through the mail slot. That house doesn't have any stairs."
+  },
+  {
+   "beat": "refuse",
+   "text": "So the next day, I kept my hands in my pockets."
+  },
+  {
+   "beat": "stop",
+   "text": "The hand stopped. Then the whole street stopped."
+  },
+  {
+   "beat": "end",
+   "text": "And everyone turned to look at me."
+  }
+ ],
+ "voices": [
+  {
+   "after": "ask",
+   "text": "Just wave back, sweetie. And never go inside.",
+   "file": "ent_00.wav",
+   "speaker": "hale"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "title": "Wave Back (Part 3)",
+ "world": "street",
+ "music": "horror2",
+ "out": "WaveBack_Part3.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Eight people on my street. Only seven shadows."
+  },
+  {
+   "beat": "cal",
+   "text": "My friend Cal said, easy. Find the one with no shadow."
+  },
+  {
+   "beat": "check",
+   "text": "Mr. Reed, shadow. The twins, shadow, shadow. The mailman, shadow."
+  },
+  {
+   "beat": "cloud",
+   "text": "Then a cloud went over. And every shadow disappeared."
+  },
+  {
+   "beat": "back",
+   "text": "Ten seconds. The sun came back."
+  },
+  {
+   "beat": "moved",
+   "text": "Nobody was where they'd been standing. They were all closer to us."
+  },
+  {
+   "beat": "wave",
+   "text": "And Cal was waving. I said, dude, stop."
+  },
+  {
+   "beat": "end",
+   "text": "He was crying."
+  }
+ ],
+ "voices": [
+  {
+   "after": "end",
+   "text": "I'm not doing it.",
+   "file": "ent_00.wav",
+   "speaker": "cal"
+  }
+ ]
+}

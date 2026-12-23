@@ -1,0 +1,48 @@
+{
+ "title": "Lost and Found (Part 2)",
+ "world": "lost",
+ "music": "horror2",
+ "out": "LostFound_Part2.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I stole my own key back. That night, something tried every lock in my house."
+  },
+  {
+   "beat": "locks",
+   "text": "Front door. Back door. Bathroom window. Click. Click. Click."
+  },
+  {
+   "beat": "mia",
+   "text": "My little sister Mia said, just give it back."
+  },
+  {
+   "beat": "slot",
+   "text": "So I pushed the key through the mail slot. And a glove took it."
+  },
+  {
+   "beat": "empty",
+   "text": "There was no hand in the glove."
+  },
+  {
+   "beat": "quiet",
+   "text": "Then nothing. It left. We actually laughed."
+  },
+  {
+   "beat": "pillow",
+   "text": "In the morning, the key was on my pillow. With a red letter I on it."
+  },
+  {
+   "beat": "end",
+   "text": "And Mia said,"
+  }
+ ],
+ "voices": [
+  {
+   "after": "end",
+   "text": "Who's the man wearing all the coats?",
+   "file": "ent_00.wav",
+   "speaker": "mia"
+  }
+ ]
+}

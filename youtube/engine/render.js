@@ -16,6 +16,7 @@ const fs = require("fs"), path = require("path");
     await page.addScriptTag({ path: path.join(__dirname, "reflector.js") });
     await page.addScriptTag({ path: path.join(__dirname, "horror.js") });
   }
+  if (["lost", "street"].includes(world)) { await page.addScriptTag({ path: path.join(__dirname, "kit2.js") }); await page.addScriptTag({ path: path.join(__dirname, world + ".js") }); }
   if (world === "elevator") await page.addScriptTag({ path: path.join(__dirname, "elevator.js") });
   if (world === "backrooms") await page.addScriptTag({ path: path.join(__dirname, "backrooms.js") });
   if (world === "store") await page.addScriptTag({ path: path.join(__dirname, "store.js") });
@@ -59,10 +60,13 @@ const fs = require("fs"), path = require("path");
     }
     console.log("stills done; errors:", errors); await browser.close(); process.exit(errors.length ? 1 : 0);
   }
+  // --part k,n renders one of n equal segments to seg_<k>.mp4 (render_fast.sh runs them side by side and joins them)
+  const pi = process.argv.indexOf("--part"), [pk, pn] = pi > 0 ? process.argv[pi + 1].split(",").map(Number) : [0, 1], fa = Math.floor(n * pk / pn), fb = Math.floor(n * (pk + 1) / pn);
+  for (let f = Math.max(0, fa - 12); f < fa; f++) await page.evaluate(t => { frame(t); }, f / FPS);   // let the camera settle
   const ff = spawn("ffmpeg", ["-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", path.join(dir, "video_silent.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
+    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", path.join(dir, pi > 0 ? `seg_${pk}.mp4` : "video_silent.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
   const t0 = Date.now();
-  for (let f = 0; f < n; f++) {
+  for (let f = fa; f < fb; f++) {
     const url = await page.evaluate(t => frame(t), f / FPS);
     if (!ff.stdin.write(Buffer.from(url.split(",")[1], "base64"))) await new Promise(r => ff.stdin.once("drain", r));
     if (f % 150 === 0) console.log(`frame ${f}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);

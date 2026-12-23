@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Eight people on my street. Only seven shadows.",
+   "start": 0.35,
+   "end": 2.856,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "cal",
+   "text": "My friend Cal said, easy. Find the one with no shadow.",
+   "start": 3.306,
+   "end": 6.411,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "check",
+   "text": "Mr. Reed, shadow. The twins, shadow, shadow. The mailman, shadow.",
+   "start": 6.861,
+   "end": 10.128,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "cloud",
+   "text": "Then a cloud went over. And every shadow disappeared.",
+   "start": 10.578,
+   "end": 13.17,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "back",
+   "text": "Ten seconds. The sun came back.",
+   "start": 13.62,
+   "end": 15.305,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "moved",
+   "text": "Nobody was where they'd been standing. They were all closer to us.",
+   "start": 15.755,
+   "end": 19.216,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "wave",
+   "text": "And Cal was waving. I said, dude, stop.",
+   "start": 19.666,
+   "end": 21.966,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "He was crying.",
+   "start": 22.416,
+   "end": 23.139,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "I'm not doing it.",
+   "speaker": "cal",
+   "start": 23.589,
+   "end": 25.185,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 27.235,
+ "voice": "hq"
+}

@@ -12,7 +12,7 @@ lines = SCRIPT["lines"]
 VS = SCRIPT.get("voice", {})
 out = HERE / "voice"; out.mkdir(exist_ok=True)
 PIPER = Path(__file__).parent / "voices" / "en_US-ryan-high.onnx"
-GAP = 0.45 if SCRIPT.get("music") == "horror2" else 0.32      # silence between lines
+GAP = 0.45 if SCRIPT.get("music") in ("horror2", "drive") else 0.32      # silence between lines
 LEAD = 0.35     # silence before the first line
 
 def synth(text, path, creepy=False):
@@ -40,8 +40,8 @@ def synth(text, path, creepy=False):
         if who == "tv":   # emergency broadcast: robotic, narrow TV speaker, a little crushed, a short room slap
             fc = (f"[0]{trim},aresample=48000,highpass=f=280,lowpass=f=3300,acrusher=bits=10:mix=0.25,"
                   "equalizer=f=1800:t=q:w=1:g=5,aecho=0.6:0.3:22|40:0.25|0.15,apad=pad_dur=0.3,loudnorm=I=-15:TP=-1.5[out]")
-        elif who in ("friend", "friend2"):   # a normal friend talking: clean, close, natural (friend2 = a second, younger-sounding voice)
-            fc = (f"[0]{trim},aresample=48000," + ("rubberband=pitch=1.12:formant=preserved," if who == "friend2" else "") + "highpass=f=90,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.5,"
+        elif who in ("friend", "friend2", "bell", "hale", "cal", "mia"):   # a normal friend talking: clean, close, natural (friend2 = a second, younger-sounding voice)
+            fc = (f"[0]{trim},aresample=48000," + ("rubberband=pitch=1.12:formant=preserved," if who in ("friend2", "mia") else "") + "highpass=f=90,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.5,"
                   "apad=pad_dur=0.25,loudnorm=I=-15:TP=-1.5[out]")
         elif who == "kid":   # a child... with something much deeper speaking underneath, a reversed swell, a music-box wobble
             fc = (f"[0]{trim},aresample=48000,asplit=3[a][b][c];"
@@ -75,7 +75,7 @@ def synth(text, path, creepy=False):
     # clean up: 48 kHz mono, trim silence, a touch of warmth, even loudness
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
     tempo = ""
-    if hq.exists() and SCRIPT.get("music") == "horror2":  # horror: slow down rushed lines (pitch unchanged), never below 0.8x
+    if hq.exists() and SCRIPT.get("music") in ("horror2", "drive"):  # horror: slow down rushed lines (pitch unchanged), never below 0.8x
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(raw)], capture_output=True, text=True).stdout)
         rate = dur / max(1, len(text.split()))
         if rate < 0.32:
