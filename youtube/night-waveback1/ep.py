@@ -15,6 +15,24 @@ def shot(p0, p1, q0, q1, k, lens, t, shake=.012, f=None, foc=None):
     C.location = mix(p0, p1, k); C.location += V((n(1)*shake, 0, n(4)*shake)); aim(C, mix(q0, q1, k)); c.lens = lens; c.dof.use_dof = f is not None
     if f: c.dof.aperture_fstop = f; c.dof.focus_distance = (V(foc)-C.location).length
 def update(t):
+    return extra(t) if t >= 40 else base(t)
+def extra(t):
+    '''Close-ups for the faster edit, at source times 40+: hand / hand reaches out / smiling row / lady's eyes / hero's eyes'''
+    j = int((t-40)//3); u = (t-40) % 3; k = E(0, 1, u/2.2)
+    if j < 2:
+        base(3.0+u); L_ = h['arm']; s.view_settings.exposure = 1.15; w = h['ruin']['win']
+        if j == 0: L_.rotation_euler = (-.05, .16*math.sin(u*7.5)*(1 if u < 1.5 else 0), .06*math.sin(u*5)); L_.location.z = h['armz']+.35; shot((.55, 22.9, 4.2), (.30, 24.3, 4.75), (.12, 27, 5.15), (.12, 27, 5.25), u/2.2, 46, t, .03)
+        else:
+            g = E(0, .55, u)*.62+E(.75, 1.15, u)*.38; L_.location = (w.x+.05, w.y+4.7-3.9*g, w.z-1.22+.25*g); L_.rotation_euler = (1.30, .10*math.sin(u*8)*g, .07*math.sin(u*10)*g); winl.location = (-1.6, 19.5, 3.0); aim(winl, (0, 24.5, 4.7)); winl.data.spot_size = math.radians(50); winl.data.energy = 1500
+            shot((.75, 19.3, 3.3), (.55, 20.7, 3.5), (.05, 26.5, 4.85), (-.05, 24.5, 4.75), k, 36, t, .03+.05*g)
+    elif j == 2:
+        base(9.0+u); h['lady']['root'].location = (-.42, -1.2, 0); h['lady']['root'].rotation_euler.z = math.pi; h['hero']['root'].location = (9, -9, 0); facel.data.energy = 130; face2.data.energy = 70
+        for n, x in enumerate((.72, .15, 1.3, -1.0, 1.9, -1.6, 2.5)): h['crowd'][n]['root'].location = (x, -1.2-.5*(n % 3), 0)
+        shot((-.75, .75, 1.35), (.95, .75, 1.35), (-.35, -1.2, 1.42), (1.25, -1.2, 1.42), u/2.0, 36, t, .008)
+    elif j == 3: base(11.1+u*.5); shot((.86, .52, 1.42), (.93, .30, 1.47), (1.05, -.5, 1.52), (1.06, -.5, 1.53), u/1.5, 44, t, .006)
+    else: base(26.9+u*.4); shot((-.27, .95, 1.10), (-.26, .72, 1.12), (-.25, 0, 1.17), (-.25, 0, 1.19), u/1.5, 44, t, .012)
+def base(t):
+    winl.location = (-.7, 19.0, 3.4); aim(winl, h['ruin']['win']+V((0, .6, -.1))); winl.data.spot_size = math.radians(19); h['arm'].location = (h['ruin']['win'].x+.1, h['ruin']['win'].y+.85, h['armz'])
     i = max(j for j in range(len(CUT)-1) if t >= CUT[j]); a, b = CUT[i], CUT[i+1]; k = E(a, b, t); lin = (t-a)/(b-a); st = t < 28.35
     for n, p in enumerate(h['crowd']):
         wave(p, t, n*.12); p['root'].location = ROW[n] if i in (2, 3, 7) else HOME[n]; 
@@ -59,11 +77,17 @@ def giant(t):
     up = E(30.0, 31.9, t); lean = E(31.4, 32.8, t); b = h['body']; b.scale = (9.4,)*3; h['arm'].location.z = h['armz']-4*E(30.0, 30.4, t); b.location = (0, 32.4-2.4*lean, 4.6+8.2*up-.6*lean); b.rotation_euler = (.42*lean, .05*math.sin(t*1.3), .10*math.sin(t*.9)); bpy.context.view_layer.update()
     hd = b.matrix_basis @ V((0, -.1, .42)); front.location = (-5.0, 22.0, 10.2); aim(front, hd); front.data.spot_size = math.radians(58); front.data.spot_blend = 1; front.data.color = (.92, .90, .74); front.data.energy = 3600*E(30.5, 31.7, t); back.data.energy = 26000; winl.data.energy = 200
 def go(t, path):
-    update(t); bpy.context.view_layer.update(); h['lantern'].location = h['lady']['eL'].matrix_world @ V((0, -.02, -.44)); i = max(j for j in range(len(CUT)-1) if t >= CUT[j])
+    update(t); bpy.context.view_layer.update(); h['lantern'].location = h['lady']['eL'].matrix_world @ V((0, -.02, -.44)); i = max(j for j in range(len(CUT)-1) if t >= CUT[j]) if t < 40 else -1
     for o in h['thing']: o.hide_render = i == 5
     h['lid'].hide_render = i != 6
     s.render.filepath = path; t0 = time.time(); bpy.ops.render.render(write_still=True); return time.time()-t0
-if MODE == 'still':
+if MODE == 'edit':     # render only the frames that the edit list in edit.json uses
+    import json; e = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'edit.json'))); need = []
+    for k, (o, src) in enumerate(e['shots']): need += [round(src*FPS)+q for q in range(round(o*FPS), 0)] or list(range(round(src*FPS), round(src*FPS)+round((e['shots']+[[e['end'], 0]])[k+1][0]*FPS)-round(o*FPS)))
+    need = sorted(set(f for f in need if not os.path.exists(f'{OUT}/{f:05d}.jpg'))); print('to render', len(need), flush=True)
+    if len(sys.argv) < 5:
+        for f in need: s.cycles.seed = f; print(f, round(go(f/FPS, f'{OUT}/{f:05d}.jpg'), 1), flush=True)
+elif MODE == 'still':
     for x in sys.argv[4].split(','): print('S', x, round(go(float(x), f'{OUT}/s_{x}.jpg'), 1), flush=True)
 else:
     a, b, step = map(int, sys.argv[4].split(','))

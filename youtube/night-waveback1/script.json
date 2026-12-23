@@ -3,9 +3,14 @@
  "out": "WaveBack_Night_Part1.mp4",
  "lines": [
   [
-   "hook",
+   "rule0",
    "n",
-   "Every night at nine, my whole street goes outside, and waves at an empty house."
+   "If this hand waves at you, wave back. Or it comes outside."
+  ],
+  [
+   "street",
+   "n",
+   "Every night at nine, my whole street waves at an empty house."
   ],
   [
    "why",
@@ -16,11 +21,6 @@
    "rule",
    "h",
    "Just wave, honey. And don't stop, until it stops."
-  ],
-  [
-   "hand",
-   "n",
-   "And then I saw it. One hand. In the top window."
   ],
   [
    "hollow",
@@ -39,12 +39,12 @@
   ]
  ],
  "starts": [
-  0.12,
-  4.8,
-  8.8,
-  12.8,
-  16.75,
-  21.5,
-  25.3
+  0.05,
+  3.95,
+  7.4,
+  10.75,
+  13.85,
+  18.45,
+  21.85
  ]
 }

@@ -10,6 +10,10 @@ def img(w, who, pop):
         im = Image.new('RGBA', (1080, 240)); dr = ImageDraw.Draw(im); f = F.font_variant(size=int(104*(1, 1.10, 1.05)[pop])); f = f if dr.textlength(w.upper(), f) < 900 else f.font_variant(size=int(f.size*900/dr.textlength(w.upper(), f)))
         dr.text((542, 128), w.upper(), font=f, anchor='mm', fill=(0, 0, 0, 150), stroke_width=16, stroke_fill=(0, 0, 0, 90)); dr.text((540, 120), w.upper(), font=f, anchor='mm', fill=(255, 255, 255, 255) if who == 'n' else (255, 206, 120, 255), stroke_width=10, stroke_fill=(0, 0, 0, 255)); p = d/f'c{len(cache)}.png'; im.save(p); cache[k] = p
     return cache[k]
+if (ep/'edit.json').exists():     # lay the rendered frames out in the order of the edit
+    e = json.loads((ep/'edit.json').read_text()); sh = e['shots']; (d/'f').mkdir()
+    for i in range(n): o, src = [x for x in sh if round(x[0]*fps) <= i][-1]; os.symlink((fr/f'{round(src*24)+(i-round(o*fps))*24//fps:05d}.jpg').resolve(), d/'f'/f'{i:05d}.jpg')
+    fr = d/'f'
 Image.new('RGBA', (1080, 240)).save(d/'none.png'); L = []
 for i in range(n):
     t = i/fps; c = [w for w in W if w[1] <= t < w[2]]; L.append(img(c[-1][0], c[-1][3], min(2, int((t-c[-1][1])*fps)) if (t-c[-1][1])*fps < 3 and int((t-c[-1][1])*fps) in (1, 2) else 0) if c else d/'none.png')
