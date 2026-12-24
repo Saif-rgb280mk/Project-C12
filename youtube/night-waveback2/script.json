@@ -42,5 +42,21 @@
    "n",
    "Subscribe for part three. And don't look behind you."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  2.45,
+  5.1,
+  8.25,
+  12.75,
+  15.45,
+  18.0,
+  22.75
+ ],
+ "card": {
+  "from": 22.5,
+  "big": "FOR PART 3",
+  "like": "LIKE if you'd wave",
+  "press": 1.15
+ }
 }
