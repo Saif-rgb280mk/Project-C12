@@ -50,8 +50,8 @@ PARTS = {
  ('grab', 'n', 'And ripped it right out of our town.', .40, [(40, 0)], {'crack': [.3, .7], 'door': [1.1]}),
  ('dark', 'n', 'It held us all night, and nobody made a sound.', .30, [(34, 0)], {'breath': [.8]}),
  ('morn', 'n', 'In the morning, it finally opened.', .30, [(35, 0)]),
- ('field', 'n', 'And I saw where we really live. Every hand was holding a town. Maybe yours too.', .30, [(36, 0)]),
+ ('field', 'n', 'And I saw where we really live. Every hand was holding a town. Maybe yours too.', .30, [(36, 0), (48, .74)]),
  ('one', 'n', 'But one of them is still closed.', .30, [(37, 0)], {'tap': [.9, 1.5]}),
- ('let', 'm', 'Buddy? Let me out.', .50, [], {'tap': [.2]}),
+ ('let', 'm', 'Buddy? Let me out.', .50, [(49, 0)], {'tap': [.2]}),
  ('sub', 'n', 'Subscribe for the next series. And never let him out.', 0)]),
 }
