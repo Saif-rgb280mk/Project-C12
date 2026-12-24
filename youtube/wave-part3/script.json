@@ -46,5 +46,21 @@
    "n",
    "Subscribe for the ending. It's taking me home."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  3.64,
+  6.02,
+  7.44,
+  11.53,
+  15.45,
+  18.52,
+  22.22
+ ],
+ "card": {
+  "from": 21.97,
+  "press": 1.15,
+  "big": "FOR THE ENDING",
+  "like": "LIKE if you feel bad for it"
+ }
 }
