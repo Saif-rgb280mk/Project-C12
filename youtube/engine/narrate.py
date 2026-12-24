@@ -2,7 +2,7 @@
 import sys, json, re, os, difflib, numpy as np, soundfile as sf, parselmouth
 from pathlib import Path; from scipy.signal import resample_poly; from parselmouth.praat import call
 ep = Path(sys.argv[2]).resolve(); os.chdir(sys.argv[1]); import sherpa_onnx as s; from kokoro_onnx import Kokoro
-k = Kokoro('../tts/k.onnx', '../tts/v.bin'); D = 'sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/'; R, PIT, RNG = 1.22, 142., 1.12; PACE = float(os.environ.get('PACE', 1.14))
+k = Kokoro('../tts/k.onnx', '../tts/v.bin'); D = 'sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/'; R, PIT, RNG = 1.22, 150., 1.42; PACE = float(os.environ.get('PACE', 1.14))
 asr = s.OfflineRecognizer.from_transducer(encoder=D+'encoder.int8.onnx', decoder=D+'decoder.int8.onnx', joiner=D+'joiner.int8.onnx', tokens=D+'tokens.txt', model_type='nemo_transducer', num_threads=3); N = lambda x: re.sub('[^a-z ]', '', x.lower()).split()
 for i, (b, w, t) in enumerate(json.loads((ep/'script.json').read_text())['lines']):
     f = ep/'voice'/f'{i:02d}.wav'

@@ -22,7 +22,7 @@ PARTS = {
  ('knock', 'n', 'Then it knocked.', .35, [(14, 0)], {'tap': [.35, .68, 1.0]}),
  ('voice', 'm', "Buddy? It's grandpa. Let me in.", .30, [(42, 0)], {'breath': [.1]}),
  ('next', 'n', 'But grandpa was standing right next to me.', .35, [(19, 0)], {'riser': [.4]}),
- ('dont', 'g', "Don't answer it.", .30, [(43, 0)]),
+ ('dont', 'g', "No, no, no. Do not answer that.", .30, [(43, 0)]),
  ('hide', 'n', "The hand wasn't trapping us. It was hiding us.", .30, [(15, 0)], {'breath': [1.4]}),
  ('hear', 'm', 'I can hear you, buddy.', .40, [(44, 0)], {'crack': [.3]}),
  ('sub', 'n', "Subscribe for part three. And don't open your door.", 0)]),
