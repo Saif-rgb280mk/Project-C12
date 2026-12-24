@@ -73,5 +73,26 @@
    "n",
    "Subscribe for part three. And don't open your door."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  2.97,
+  5.12,
+  10.28,
+  11.89,
+  13.22,
+  14.47,
+  15.53,
+  18.29,
+  20.42,
+  21.32,
+  23.62,
+  26.83
+ ],
+ "card": {
+  "from": 26.58,
+  "press": 1.15,
+  "big": "FOR PART 3",
+  "like": "LIKE if you'd stay quiet"
+ }
 }
