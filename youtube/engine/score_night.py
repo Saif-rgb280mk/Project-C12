@@ -66,6 +66,7 @@ for t, d, g in q['breath']: breath(t, d, g)
 for t, g in q['cry']:      # the thing's voice: a crow slowed until it sounds like a throat, plus a low growl
     for r, a in ((.24, 1), (.31, .7), (.155, .9)): x = smp('misc_crow', r); put(fx, np.tanh(x*3)*.6, t, g*a)
     put(fx, np.tanh(filt(smp('misc_crow', .5), 400, 'high')*4)*.4, t+.03, g*.6)
+rms = lambda x, a, b: np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
 # ---------- voices: dry and close, tiny room, a cold tail behind the lady
 vo = bus(); vr = bus()
 for i, (b, who, _) in enumerate(sc['lines']):
@@ -74,9 +75,25 @@ for i, (b, who, _) in enumerate(sc['lines']):
     put(vo, x, sc['starts'][i]); put(vr, x, sc['starts'][i], .45 if who == 'h' else .28)
     if who == 'h': y = x[::-1]; r = wet(np.stack([y, y], 1), 1.4, 3000)[::-1]; put(vr, r, sc['starts'][i], .16)       # reversed whisper swelling into her words
 sp = np.sqrt(fftconvolve(vo[:, 0]**2, np.ones(9600)/9600, 'same').clip(0)); duck = 1-.60*np.clip(sp/.07, 0, 1)
+dread = q.get('dread', 1.0); dr_ = bus()
+def slide(a, b, f0, f1, g, pan, k=5, to=None):      # a cluster of strings sliding slowly out of tune
+    m = int((b-a)*SR); tq = np.linspace(0, 1, m); y = np.zeros(m)
+    for j in range(k): f = f0*2**(.055*j)*(f1/f0)**(tq**1.5)*(1+.004*np.sin(2*np.pi*(4.6+.5*j)*tq*(b-a)+j)); ph = 2*np.pi*np.cumsum(f)/SR; y += sum(np.sin(h*ph+j*h)/h**1.25 for h in range(1, 9))
+    e_ = np.sin(np.pi*tq**1.3)**.8*(.75+.25*np.sign(np.sin(2*np.pi*11*tq*(b-a)))); put(dr_ if to is None else to, filt(y*e_, [180, 5200], 'band')/k, a, g, pan)
+def metal(t0, d, g, f=170, pan=0):         # a bowed sheet of metal: partials that do not belong together
+    m = int(d*SR); tq = np.arange(m)/SR; y = sum(np.sin(2*np.pi*f*r_*tq*(1+.003*np.sin(2*np.pi*.7*tq*(1+.2*k)))+k)*np.sin(np.pi*np.clip(tq/d, 0, 1)**(.6+.12*k))**2/(1+.35*k) for k, r_ in enumerate((1, 1.483, 2.137, 2.91, 4.07, 5.43, 7.19))); put(dr_, y/3, t0, g, pan)
+def groan(t0, d, g, f=48):                  # something huge, far below
+    m = int(d*SR); tq = np.arange(m)/SR; ph = 2*np.pi*np.cumsum(f*(1-.14*tq/d+.02*np.sin(2*np.pi*3.1*tq)))/SR; y = np.tanh(2.6*(np.sin(ph)+.6*np.sin(2.01*ph)+.35*np.sin(3.02*ph)))*np.sin(np.pi*tq/d)**1.2; put(dr_, filt(y, 420, 'low'), t0, g)
+k_ = 0; t_ = 0.0
+while t_ < stop-1.2:
+    d_ = min(4.2, stop-t_); groan(t_, d_, .30, (49, 46, 52, 44)[k_ % 4]); metal(t_+.8, min(3.4, stop-t_-.8), .16, (170, 151, 190, 143)[k_ % 4], (-.4, .4)[k_ % 2])
+    if k_ % 2: slide(t_+.4, t_+d_, 520+60*k_, 760+70*k_, .15, (.5, -.5)[k_//2 % 2])
+    t_ += d_-.25; k_ += 1
+if q['scare']-stop > .8: slide(stop, q['scare']-.12, 900, 2100, .06, 0, to=fx)       # one thin thread of sound in the silence before the scare
+music = music+(dr_+wet(dr_, 3.0, 3400, 8)*.6)*dread*rms(music, 1, stop)/max(1e-6, rms(dr_, 1, stop))*.75
 cutm = np.ones(n); cutm[int(stop*SR):] = 0; cutm = np.convolve(cutm, np.ones(1200)/1200, 'same')
 am = np.interp(tt, [p[0] for p in q['amb']], [p[1] for p in q['amb']])
-rms = lambda x, a, b: np.sqrt((x[int(a*SR):int(b*SR)]**2).mean()); music *= .165/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
+music *= .165/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
 mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftconvolve((mu**2).mean(1), np.ones(24000)/24000, 'same').clip(1e-9)); mu *= np.minimum(1, (e/.115)**-.7)[:, None]; F = fx+wet(fx, 2.2, 4200, 3)*.45; A = amb*(am*(.6+.4*duck))[:, None]
 # roughness: screams and alarms flutter 30-150 times a second, which the brain's fear centre picks up (Arnal et al. 2015), so the scare does too
 r0 = int((q['scare']-.03)*SR); r1 = min(n, r0+int(1.3*SR)); am_ = (1+.85*np.sign(np.sin(2*np.pi*np.cumsum(62+14*np.sin(np.arange(r1-r0)/SR*9))/SR)))[:, None]/1.4; am_ = filt(am_, 900, 'low', 1); F[r0:r1] *= am_; hit[r0:r1] *= (.45+.55*am_)

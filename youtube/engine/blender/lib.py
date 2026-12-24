@@ -48,8 +48,8 @@ def tube(pts, r, m, parent=None, r2=None, n=10):
     c = D.curves.new('t', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = max(1, n//4); s = c.splines.new('POLY'); s.points.add(len(pts)-1); c.use_fill_caps = True
     for i, p in enumerate(pts): s.points[i].co = (*p, 1); s.points[i].radius = 1 if r2 is None else 1+(r2/r-1)*i/(len(pts)-1)
     c.materials.append(m); return link(D.objects.new('t', c), parent)
-def ball(r, loc, m, parent=None, sc=(1, 1, 1)):
-    n, k = 20, 12; v = [(r*math.sin(math.pi*j/k)*math.cos(2*math.pi*i/n), r*math.sin(math.pi*j/k)*math.sin(2*math.pi*i/n), r*math.cos(math.pi*j/k)) for j in range(k+1) for i in range(n)]
+def ball(r, loc, m, parent=None, sc=(1, 1, 1), n=20, k=12):
+    v = [(r*math.sin(math.pi*j/k)*math.cos(2*math.pi*i/n), r*math.sin(math.pi*j/k)*math.sin(2*math.pi*i/n), r*math.cos(math.pi*j/k)) for j in range(k+1) for i in range(n)]
     o = raw('ball', v, [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(k) for i in range(n)], m, parent, loc=loc); o.scale = sc; return o
 def spot(loc, target, power, col, angle=40, blend=.6, size=.2):
     l = D.lights.new('s', 'SPOT'); l.energy = power; l.color = col; l.spot_size = math.radians(angle); l.spot_blend = blend; l.shadow_soft_size = size; o = link(D.objects.new('s', l)); o.location = loc; aim(o, target); return o

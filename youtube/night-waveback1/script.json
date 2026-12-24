@@ -45,7 +45,7 @@
  ],
  "starts": [
   0.05,
-  3.95,
+  3.7,
   7.4,
   10.75,
   13.85,
@@ -58,5 +58,9 @@
   "big": "FOR PART 2",
   "like": "LIKE if you'd wave",
   "press": 1.05
+ },
+ "cast": {
+  "n": "boy",
+  "h": "lady"
  }
 }

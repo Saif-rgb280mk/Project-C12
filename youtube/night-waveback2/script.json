@@ -58,5 +58,9 @@
   "big": "FOR PART 3",
   "like": "LIKE if you'd wave",
   "press": 1.15
+ },
+ "cast": {
+  "n": "boy",
+  "h": "lady"
  }
 }

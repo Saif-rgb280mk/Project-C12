@@ -1,0 +1,73 @@
+{
+ "title": "Last Night We Had Two Moons 🌕🌕",
+ "out": "TwoMoons_Part1.mp4",
+ "cast": {
+  "n": "teen",
+  "d": "dad",
+  "s": "girl"
+ },
+ "lines": [
+  [
+   "two",
+   "n",
+   "Last night, our town had two moons."
+  ],
+  [
+   "film",
+   "n",
+   "Everybody ran outside to film them."
+  ],
+  [
+   "blink",
+   "n",
+   "Then both of the moons blinked."
+  ],
+  [
+   "phone",
+   "n",
+   "Every phone got the same warning. Do not let it see your eyes."
+  ],
+  [
+   "down",
+   "n",
+   "So everybody looked down. Except my dad."
+  ],
+  [
+   "take",
+   "n",
+   "And something came down from the sky, and very gently, picked him up."
+  ],
+  [
+   "home",
+   "n",
+   "The next morning, he was back home, making pancakes."
+  ],
+  [
+   "eyes",
+   "n",
+   "But his eyes were two little moons."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for part two. And do not look up."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.5,
+  4.64,
+  6.92,
+  10.47,
+  13.48,
+  17.16,
+  20.09,
+  23.93
+ ],
+ "card": {
+  "from": 23.68,
+  "press": 1.15,
+  "big": "FOR PART 2",
+  "like": "LIKE if you'd look up"
+ }
+}
