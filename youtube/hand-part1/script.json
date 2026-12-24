@@ -57,5 +57,23 @@
    "n",
    "Subscribe for part two. Our whole town is in its hand."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  3.6,
+  5.61,
+  8.34,
+  10.21,
+  11.35,
+  13.21,
+  14.81,
+  16.82,
+  19.6
+ ],
+ "card": {
+  "from": 19.35,
+  "press": 1.15,
+  "big": "FOR PART 2",
+  "like": "LIKE if you'd run"
+ }
 }
