@@ -2,8 +2,10 @@
  "title": "It Took Me Home 😭",
  "out": "WaveBack_Night_Part4.mp4",
  "cast": {
-  "n": "boy",
-  "h": "lady"
+  "n": "recorded",
+  "h": "lady",
+  "d": "dad",
+  "g": "girl"
  },
  "lines": [
   [
@@ -56,23 +58,5 @@
    "n",
    "Subscribe for the next series. And go watch part one again."
   ]
- ],
- "starts": [
-  0.05,
-  2.19,
-  5.66,
-  9.32,
-  10.89,
-  14.1,
-  17.55,
-  21.66,
-  23.71,
-  27.24
- ],
- "card": {
-  "from": 26.99,
-  "press": 1.15,
-  "big": "FOR A NEW SERIES",
-  "like": "LIKE if you got the twist"
- }
+ ]
 }

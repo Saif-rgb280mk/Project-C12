@@ -17,7 +17,7 @@ PARTS = {
  ('took', 'n', 'It took me. And everybody just waved.', .10, [(10, 0)], {'tap': [.2, 1.1]}),
  ('bed', 'n', 'It carried me into the burned house, and put me to bed.', .25, [(11, 0)], {'crack': [.4, 1.7]}),
  ('beds', 'n', 'There were two beds. One said, son. And the other one said, brother.', .30, [(12, 0)], {'tap': [1.5, 2.8]}),
- ('lady', 'n', 'The old lady smiled. Now he has a brother.', .30, [(13, 0)]),
+ ('lady', 'h', 'Now he has a brother.', .30, [(13, 0)]),
  ('sleep', 'n', 'So I fell asleep. And I slept for a really long time.', .35, [(14, 0)], {'breath': [.3, 2.0]}),
  ('woke', 'n', 'When I woke up, the whole street was outside, waving at my window.', .25, [(15, 0)]),
  ('up', 'n', "So I waved back, from upstairs. But that house doesn't have an upstairs.", .30, [(16, 0)], {'riser': [2.2]}),
