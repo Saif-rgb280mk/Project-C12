@@ -12,7 +12,7 @@ H = cast(person(FAR, 0, (.05, .30, .42), (.10, .08, .06), (.36, .20, .07), (.80,
 grass = [o for o in D.objects if o.name.startswith('box') and o.dimensions.x > 150][0]; bpy.context.view_layer.update()
 grass = [o for o in D.objects if o.name.startswith('box') and o.data.materials and o.data.materials[0].name == 'grass'][0]
 # ---- the hand: five fingers, three joints each
-fs = mat('fskin', (.42, .33, .27), .62, bump=1.2, bscale=5, var=.55, vscale=1.6, col2=(.17, .13, .115), spec=.35); M3 = {n: np.load(f'{MD}/f_{n}.npz') for n in ('base', 'mid', 'tip')}; ME = {}
+fs = mat('fskin', (.125, .135, .140), .80, bump=1.5, bscale=9, var=.75, vscale=2.2, col2=(.030, .034, .038), spec=.35); M3 = {n: np.load(f'{MD}/f_{n}.npz') for n in ('base', 'mid', 'tip')}; ME = {}
 def part(n, par): 
     if n not in ME: o = raw('fg_'+n, M3[n]['v'], M3[n]['f'][:, ::-1], fs, par); ME[n] = o.data; return o
     return link(D.objects.new('fg_'+n, ME[n]), par)
@@ -38,7 +38,7 @@ for p in CR[:5]: e = empty((0, -.05, -.28), p['eR']); a = tube([(0, 0, 0), (0, -
 def torches(on): [setattr(o, 'hide_render', not on) for o in TO]
 red = mat('siren', (1, .04, .03), emit=12, fog=False); SI = ball(.16, FAR, red); S['hide'].append(SI)
 # ---- the palm, for the shots from outside; and a plain full of hands
-palm = ball(1, FAR, mat('palm', (.42, .33, .27), .62, bump=1.2, bscale=5, var=.55, vscale=1.6, col2=(.17, .13, .115), coord='Normal'), None, (1, 1, 1), 96, 48); disc = raw('disc', [(math.cos(a), math.sin(a), 0) for a in np.linspace(0, 2*PI, 64, endpoint=False)], [tuple(range(64))], D.materials['grass'], None, False); S['hide'] += [palm, disc]; haze = box((900, 900, .1), FAR, mat('mist', (.20, .10, .06), 1, var=.4, vscale=.03)); S['hide'].append(haze)
+palm = ball(1, FAR, mat('palm', (.125, .135, .140), .80, bump=1.5, bscale=9, var=.75, vscale=2.2, col2=(.030, .034, .038), coord='Normal'), None, (1, 1, 1), 96, 48); disc = raw('disc', [(math.cos(a), math.sin(a), 0) for a in np.linspace(0, 2*PI, 64, endpoint=False)], [tuple(range(64))], D.materials['grass'], None, False); S['hide'] += [palm, disc]; haze = box((900, 900, .1), FAR, mat('mist', (.20, .10, .06), 1, var=.4, vscale=.03)); S['hide'].append(haze)
 def outside(): grass.hide_render = True; palm.location = (0, 13, -21.5); palm.scale = (39, 47, 21.3); disc.location = (0, 13, -.14); disc.scale = (31, 40, 1); haze.location = (0, 100, -24)
 col = D.collections.new('minihand'); mini = empty(FAR); lt = mat('minilit', (1, .55, .18), emit=6); hs = mat('minihouse', (.05, .035, .03), .9)
 def mk():

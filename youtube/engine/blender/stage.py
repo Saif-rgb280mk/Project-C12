@@ -20,6 +20,24 @@ def light(l, p, q, e, col=None, ang=None):
     if ang: l.data.spot_size = math.radians(ang)
 def cast(p): S['people'].append(p); p['home'] = tuple(p['root'].location); return p
 def put(p, x, y, face=0, z=0): p['root'].location = (x, y, z); p['root'].rotation_euler = (0, 0, face)      # face 0 looks along -Y, pi along +Y
+_G = {}
+def gape(p, k=1, w=1):      # a real open mouth: a dark hole in the face, with the drawn line put away
+    n = p['root'].name
+    if n not in _G: _G[n] = ball(.066, FAR, mat('gape', (.012, .004, .006), .9), p['head'], (1, .16, 1), 24, 16)
+    k = max(0, k); p['mouth'].scale = (.001,)*3 if k > .08 else (.6, 1, -1); p['mouth'].location = (0, -.05, .1) if k > .08 else (0, 0, .27); o = _G[n]; o.location = (0, -.212, .118-.012*k) if k > .08 else FAR; o.scale = (.80*w, .16, .25+1.0*k)
+_T = {}
+def grin(p, k=1):      # far too wide, and full of teeth
+    n = p['root'].name
+    if n not in _T:
+        g = empty((0, 0, 0), p['head']); X = np.linspace(-1, 1, 25); y = lambda x: -.213+.010*x*x; up = lambda x: .088+.075*x*x; lo = lambda x: up(x)-.080*(1-x*x)**.6
+        raw('grin', [(x*.165, y(x), up(x)) for x in X]+[(x*.165, y(x), lo(x)) for x in X], [(i, i+25, i+26, i+1) for i in range(24)], mat('grinbk', (.010, .002, .004), .8), g, False); tm = mat('grintooth', (.62, .58, .44), .4)
+        for x in np.linspace(-.86, .86, 12): h = (up(x)-lo(x)); box((.0215, .012, h*.50), (x*.165, y(x)-.004, up(x)-h*.24), tm, g, .004); box((.0200, .012, h*.36), (x*.165+.004, y(x)-.003, lo(x)+h*.17), tm, g, .004)
+        _T[n] = g
+    p['mouth'].scale = (.001,)*3; p['mouth'].location = (0, -.05, .1); _T[n].location = (0, 0, 0); _T[n].scale = (k, 1, k)
+def nogape():
+    for o in _T.values(): o.location = FAR
+    _nog()
+def _nog(): [setattr(o, 'location', FAR) for o in _G.values()]
 def smile(p, s): p['mouth'].scale = (1, 1, s); p['mouth'].location = (0, 0, .135*(1-s))                     # negative turns the smile upside down
 def run(p, t, ph=0): a = math.sin(t*13+ph); p['R'].rotation_euler = (1.1*a, -.1, 0); p['L'].rotation_euler = (-1.1*a, .1, 0); p['eR'].rotation_euler = p['eL'].rotation_euler = (-.9, 0, 0); p['root'].location.z = .10*abs(a); p['root'].rotation_euler.x = -.14
 def walk(p, t, ph=0): a = math.sin(t*7+ph); p['R'].rotation_euler = (.5*a, -.08, 0); p['L'].rotation_euler = (-.5*a, .08, 0); p['root'].location.z = .035*abs(a); p['root'].rotation_euler.y = .03*a
@@ -37,6 +55,7 @@ def moon_on(p, k=1):
 def load(name, m, parent=None): z = np.load(f'{MD}/{name}.npz'); return raw(name, z['v'], z['f'][:, ::-1], m, parent)
 def group(x=0, y=0): g = empty((x, y, 0)); S['groups'].append(g); return g
 def reset_pose():
+    nogape()
     for l in S['lights']: l.data.energy = 0
     S['s'].view_settings.exposure = S['ex']
     for p in S['people']:
@@ -50,6 +69,26 @@ def prune():      # leave out of the render whatever is nowhere near this shot: 
         if g.get('off') != far:
             g['off'] = far
             for o in g.children_recursive: o.hide_render = far
+def bake(dynamic=(), drop=()):
+    """Merge everything that never moves on its own into a few objects: far less to load per frame.  dynamic: objects moved, hidden or recoloured by the shots; drop: roots to delete."""
+    dead = [c for r in drop for c in r.children_recursive]; keep = {o.name for o in dynamic}; [keep.add(p['root'].name) for p in S['people']]; [keep.add(o.name) for o in S['hide']]
+    [D.objects.remove(o) for o in dead]; bpy.context.view_layer.update(); bins = {}
+    for o in bpy.context.scene.objects:
+        if o.type not in ('MESH', 'CURVE') or o.hide_render: continue
+        q = o; ok = True; top = None
+        while q: ok = ok and q.name not in keep; top = q if q in S['groups'] else top; q = q.parent
+        if ok: bins.setdefault((top, o.type), []).append(o)
+    dg = bpy.context.evaluated_depsgraph_get(); n = 0
+    for (top, _), L_ in bins.items():
+        vs, fs, mi, sm, mats, off = [], [], [], [], [], 0; inv = top.matrix_world.inverted() if top else None
+        for o in L_:
+            e = o.evaluated_get(dg); m = e.to_mesh(); k = len(m.vertices)
+            if not k: continue
+            co = np.empty(k*3, 'f4'); m.vertices.foreach_get('co', co); M = np.array((inv @ o.matrix_world) if top else o.matrix_world); vs.append(co.reshape(-1, 3) @ M[:3, :3].T+M[:3, 3]); fl = np.linalg.det(M[:3, :3]) < 0; sl = [mats.index(x) if x in mats else (mats.append(x) or len(mats)-1) for x in (o.data.materials or [None])]
+            for f in m.polygons: v = [i+off for i in f.vertices]; fs.append(v[::-1] if fl else v); mi.append(sl[min(f.material_index, len(sl)-1)]); sm.append(f.use_smooth)
+            off += k; e.to_mesh_clear(); n += 1
+        me = D.meshes.new('baked'); me.from_pydata(np.concatenate(vs).tolist(), [], fs); [me.materials.append(x) for x in mats]; me.polygons.foreach_set('material_index', mi); me.polygons.foreach_set('use_smooth', sm); me.update(); b = D.objects.new('baked', me); bpy.context.scene.collection.objects.link(b); b.parent = top; [D.objects.remove(o) for o in L_]
+    print('baked', n, 'objects into', len(bins), flush=True)
 def room(x, W, L, H, wall, floor, win=None, bars=True):
     """A room at (x, 0): the camera side is -Y, windows (cx, cz, w, h) in the +Y wall."""
     g = group(x); y1 = L/2; box((W, L, .1), (0, 0, -.05), floor, g); g['ceil'] = 0; c = box((W, L, .1), (0, 0, H+.05), wall, g); box((.1, L, H), (-W/2, 0, H/2), wall, g); box((.1, L, H), (W/2, 0, H/2), wall, g); box((W, .1, H), (0, -y1, H/2), wall, g); fr = mat('rframe', (.40, .38, .34), .7, fog=False); xs = -W/2
