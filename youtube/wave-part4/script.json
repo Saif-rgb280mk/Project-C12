@@ -58,5 +58,23 @@
    "n",
    "Subscribe for the next series. And go watch part one again."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  1.88,
+  4.49,
+  7.91,
+  9.48,
+  12.16,
+  15.39,
+  18.91,
+  20.74,
+  23.88
+ ],
+ "card": {
+  "from": 23.63,
+  "press": 1.15,
+  "big": "FOR A NEW SERIES",
+  "like": "LIKE if you got the twist"
+ }
 }
