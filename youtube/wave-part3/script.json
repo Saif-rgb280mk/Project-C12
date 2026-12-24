@@ -2,8 +2,10 @@
  "title": "The Old Lady Was Waving At It 👵",
  "out": "WaveBack_Night_Part3.mp4",
  "cast": {
-  "n": "boy",
-  "h": "lady"
+  "n": "recorded",
+  "h": "lady",
+  "d": "dad",
+  "g": "girl"
  },
  "lines": [
   [
@@ -17,6 +19,11 @@
    "And it waved back, like it knew her."
   ],
   [
+   "said",
+   "n",
+   "Then she smiled and said,"
+  ],
+  [
    "son",
    "h",
    "That's my son."
@@ -27,9 +34,19 @@
    "Their house burned down years ago. And everyone got out, except him."
   ],
   [
+   "shout",
+   "d",
+   "Wait! He's still inside!"
+  ],
+  [
    "wave",
    "n",
    "So every night, the whole street waves at him, so he won't feel alone."
+  ],
+  [
+   "night",
+   "g",
+   "Goodnight! We love you!"
   ],
   [
    "forgot",
@@ -49,16 +66,19 @@
  ],
  "starts": [
   0.05,
-  3.64,
-  6.02,
-  7.44,
-  11.53,
-  15.45,
-  18.52,
-  22.22
+  2.65,
+  4.29,
+  5.38,
+  6.71,
+  10.02,
+  11.92,
+  14.61,
+  16.61,
+  19.68,
+  23.05
  ],
  "card": {
-  "from": 21.97,
+  "from": 22.8,
   "press": 1.15,
   "big": "FOR THE ENDING",
   "like": "LIKE if you feel bad for it"

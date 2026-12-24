@@ -1,13 +1,16 @@
 """WAVE BACK, parts 3 and 4.  Shot numbers live in world.py."""
-CAST = {'n': 'boy', 'h': 'lady'}
+CAST = {'n': 'recorded', 'h': 'lady', 'd': 'dad', 'g': 'girl'}      # n: recorded by the channel owner on VoiSpark, cut into lines by engine/cut.py
 PARTS = {
 3: dict(title='The Old Lady Was Waving At It 👵', out='WaveBack_Night_Part3.mp4', scare=7, hush=1.2, card=dict(big='FOR THE ENDING', like='LIKE if you feel bad for it'), lines=[
- ('room', 'n', 'The old lady was in my room. And she was waving at it.', .10, [(0, 0)], {'breath': [.2], 'riser': [.6]}),
- ('knew', 'n', 'And it waved back, like it knew her.', .35, [(1, 0)], {'tap': [.5]}),
- ('son', 'n', "Then she smiled and said, that's my son.", .55, [(2, 0)], {'crack': [.3]}),
- ('fire', 'n', 'Their house burned down years ago. And everyone got out, except him.', .30, [(3, 0)], {'riser': [1.6]}),
- ('wave', 'n', "So every night, the whole street waves at him, so he won't feel alone.", .25, [(4, 0)]),
- ('forgot', 'n', 'But I forgot. And that made him so sad.', .30, [(5, 0)], {'breath': [1.8]}),
+ ('room', 'n', 'The old lady was in my room. And she was waving at it.', .12, [(0, 0)], {'breath': [.2], 'riser': [.6]}),
+ ('knew', 'n', 'And it waved back, like it knew her.', .22, [(1, 0)], {'tap': [.5]}),
+ ('said', 'n', 'Then she smiled and said,', .10, [(2, 0)]),
+ ('son', 'h', "That's my son.", .45, [], {'crack': [.3]}),
+ ('fire', 'n', 'Their house burned down years ago. And everyone got out, except him.', .08, [(3, 0)], {'riser': [1.6]}),
+ ('shout', 'd', "Wait! He's still inside!", .22, []),
+ ('wave', 'n', "So every night, the whole street waves at him, so he won't feel alone.", .08, [(4, 0)]),
+ ('night', 'g', 'Goodnight! We love you!', .22, []),
+ ('forgot', 'h', 'But you forgot, honey. And that made him so sad.', .30, [(5, 0)], {'breath': [1.8]}),
  ('open', 'n', 'And then, she opened my window.', .60, [(6, 0)], {'door': [.5], 'crack': [1.2]}),
  ('sub', 'n', "Subscribe for the ending. It's taking me home.", 0)]),
 4: dict(title='It Took Me Home 😭', out='WaveBack_Night_Part4.mp4', scare=19, hush=1.2, card=dict(big='FOR A NEW SERIES', like='LIKE if you got the twist'), lines=[
