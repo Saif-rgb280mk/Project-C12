@@ -4,6 +4,7 @@ import sys, json, re, difflib, os, numpy as np, soundfile as sf
 from pathlib import Path
 from scipy.signal import resample_poly
 HERE = Path(__file__).resolve().parent; ep = Path(sys.argv[2]).resolve(); os.chdir(sys.argv[1]); sys.path.insert(0, '.'); import gen, sherpa_onnx as s, parselmouth
+sys.path.insert(1, str(HERE)); import tone
 from speechmos import dnsmos
 sc = json.loads((ep/'script.json').read_text()); takes = int(sys.argv[3]) if len(sys.argv) > 3 else 6; (ep/'voice').mkdir(exist_ok=True); t = gen.pocket(); D = 'sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/'
 asr = s.OfflineRecognizer.from_transducer(encoder=D+'encoder.int8.onnx', decoder=D+'decoder.int8.onnx', joiner=D+'joiner.int8.onnx', tokens=D+'tokens.txt', model_type='nemo_transducer', num_threads=2)
@@ -41,5 +42,5 @@ for i, (beat, who, text) in enumerate(sc['lines']):
         cl = difflib.SequenceMatcher(None, norm(got), norm(text)).ratio(); good += cl > .99; pre = pre or norm(got)[:1] != norm(text)[:1]; p = parselmouth.Sound(x.astype('f8'), sr).to_pitch(time_step=.01, pitch_floor=70, pitch_ceiling=450).selected_array['frequency']; p = p[p > 0]; st = 12*np.log2(p/np.median(p)); st = st[abs(st) < 14]; rg = np.percentile(st, 95)-np.percentile(st, 5)
         mos = dnsmos.run((np.pad(y, (0, max(0, 144000-len(y))), mode='wrap')/max(1, abs(y).max())).astype('f4'), 16000)['ovrl_mos']; score = -8*max(0, len(x)/sr-float(os.environ.get('MAXLEN', 99)))+10*cl+mos+.05*min(rg, 15)-.4*abs(np.log2(len(x)/sr/(len(text.split())/3.8+.15)))
         if best is None or score > best[0]: best = (score, x, sr, got, cl, mos, rg)
-    _, x, sr, got, cl, mos, rg = best; sf.write(ep/'voice'/f'{i:02d}.wav', x, sr); tot += len(x)/sr; print(f'{i} {beat:7s} {who} {len(x)/sr:.2f}s clear {cl:.2f} mos {mos:.2f} range {rg:.0f} | {got}', flush=True)
+    _, x, sr, got, cl, mos, rg = best; x = tone.tune(x, sr, sc.get('cast', {}).get(who, who)); sf.write(ep/'voice'/f'{i:02d}.wav', x, sr); tot += len(x)/sr; print(f'{i} {beat:7s} {who} {len(x)/sr:.2f}s clear {cl:.2f} mos {mos:.2f} range {rg:.0f} | {got}', flush=True)
 print('total', round(tot, 1))

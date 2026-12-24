@@ -5,7 +5,7 @@ D = bpy.data
 FOG = dict(col=(.020, .045, .085), dens=.020)
 def reset(w=720, h=1280, spp=16):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='cycles'); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
-    c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 12; c.caustics_reflective = c.caustics_refractive = False
+    c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'FAST'; c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 12; c.caustics_reflective = c.caustics_refractive = False
     s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.render.fps = 24; s.render.use_persistent_data = True; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 95
     return s
 _m = {}
@@ -23,7 +23,7 @@ def mat(name, col, rough=.75, bump=0, bscale=30, emit=0, var=.0, vscale=4, spec=
         n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = bscale; n.inputs['Detail'].default_value = 6; L.new(mp.outputs[0], n.inputs['Vector']); u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = min(1, bump); u.inputs['Distance'].default_value = .02*max(1, bump); L.new(n.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
     end = b
     if fog and FOG['dens'] > 0:   # cheap fog: fade to a blue haze with distance from the camera (camera rays only)
-        cd = N.new('ShaderNodeCameraData'); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*FOG['col'], 1); ma = N.new('ShaderNodeMath'); ma.operation = 'MULTIPLY'; ma.inputs[1].default_value = -FOG['dens']; ex = N.new('ShaderNodeMath'); ex.operation = 'EXPONENT'; sb = N.new('ShaderNodeMath'); sb.operation = 'SUBTRACT'; sb.inputs[0].default_value = 1
+        cd = N.new('ShaderNodeCameraData'); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*FOG['col'], 1); ma = N.new('ShaderNodeMath'); ma.name = 'fogm'; ma.operation = 'MULTIPLY'; ma.inputs[1].default_value = -FOG['dens']; ex = N.new('ShaderNodeMath'); ex.operation = 'EXPONENT'; sb = N.new('ShaderNodeMath'); sb.operation = 'SUBTRACT'; sb.inputs[0].default_value = 1
         lp = N.new('ShaderNodeLightPath'); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mx = N.new('ShaderNodeMixShader'); L.new(cd.outputs['View Distance'], ma.inputs[0]); L.new(ma.outputs[0], ex.inputs[0]); L.new(ex.outputs[0], sb.inputs[1]); L.new(sb.outputs[0], mu.inputs[0]); L.new(lp.outputs['Is Camera Ray'], mu.inputs[1]); L.new(mu.outputs[0], mx.inputs[0]); L.new(b.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); end = mx
     L.new(end.outputs[0], out.inputs[0]); return m
 def link(o, parent=None):

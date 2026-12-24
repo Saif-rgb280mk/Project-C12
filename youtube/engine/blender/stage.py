@@ -34,6 +34,13 @@ def grin(p, k=1):      # far too wide, and full of teeth
         for x in np.linspace(-.86, .86, 12): h = (up(x)-lo(x)); box((.0215, .012, h*.50), (x*.165, y(x)-.004, up(x)-h*.24), tm, g, .004); box((.0200, .012, h*.36), (x*.165+.004, y(x)-.003, lo(x)+h*.17), tm, g, .004)
         _T[n] = g
     p['mouth'].scale = (.001,)*3; p['mouth'].location = (0, -.05, .1); _T[n].location = (0, 0, 0); _T[n].scale = (k, 1, k)
+_FK = [1]
+def fogk(k):      # thinner haze for the very wide shots
+    if _FK[0] != k:
+        _FK[0] = k
+        for m in D.materials:
+            n = m.node_tree and m.node_tree.nodes.get('fogm')
+            if n: n.inputs[1].default_value = -lib.FOG['dens']*k
 def nogape():
     for o in _T.values(): o.location = FAR
     _nog()

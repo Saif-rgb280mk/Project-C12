@@ -1,5 +1,5 @@
 """TWO MOONS: 4 parts.  Shot numbers live in world.py."""
-CAST = {'n': 'teen', 'd': 'dad', 's': 'girl'}
+CAST = {'n': 'boy', 'd': 'dad', 's': 'girl'}
 PARTS = {
 1: dict(title='Last Night We Had Two Moons 🌕🌕', out='TwoMoons_Part1.mp4', scare=8, card=dict(big='FOR PART 2', like="LIKE if you'd look up"), lines=[
  ('two', 'n', 'Last night, our town had two moons.', .20, [(0, 0)]),
