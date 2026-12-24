@@ -44,6 +44,11 @@
    "We did it! We're free!"
   ],
   [
+   "worst",
+   "n",
+   "It was the worst mistake we ever made."
+  ],
+  [
    "quiet",
    "n",
    "But then, the knocking stopped."
@@ -68,5 +73,26 @@
    "n",
    "Subscribe for the ending. It's inside with us."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  2.98,
+  4.97,
+  6.26,
+  7.56,
+  10.13,
+  11.94,
+  13.69,
+  15.6,
+  17.25,
+  18.62,
+  20.44,
+  23.52
+ ],
+ "card": {
+  "from": 23.27,
+  "press": 1.15,
+  "big": "FOR THE ENDING",
+  "like": "LIKE if you believed him"
+ }
 }

@@ -34,6 +34,7 @@ PARTS = {
  ('cry', 'n', 'And I felt the whole hand shaking. It was crying.', .25, [(22, 0)], {'riser': [.5], 'cry': [1.6]}),
  ('fell', 'n', 'Then one of its fingers fell.', .60, [(23, 0)], {'crack': [.2], 'door': [1.7]}),
  ('free', 'v', "We did it! We're free!", .25, [(29, 0)]),
+ ('worst', 'n', 'It was the worst mistake we ever made.', .25, [(41, 0)], {'riser': [.3]}),
  ('quiet', 'n', 'But then, the knocking stopped.', .45, [(28, 0)], {'tap': [.1]}),
  ('hush', 'g', 'Everybody, hide!', .20, [(43, 0)]),
  ('hole', 'n', 'And something reached in through the hole.', .35, [(24, 0), (25, 1.15)], {'riser': [.3], 'breath': [1.4]}),
