@@ -33,8 +33,22 @@ def crowd(face_, rows=ROW, n=8): [put(p, x, y, face_+.10*math.sin(i*2.1)) for i,
 def scared(p, t, i=0): hold(p, 'R', 2.5, -.1, -.5); hold(p, 'L', 2.5, -.1, -.5); look(p, -.25, 0, .02*math.sin(t*23+i))
 def cower(p): p['root'].location.z = -.16; p['root'].rotation_euler.x = -.12
 # torches
-fl = mat('flame', (1, .38, .06), emit=9, fog=False); wd = mat('stick', (.08, .05, .03), .9); TO = []
-for p in CR[:5]: e = empty((0, -.05, -.28), p['eR']); a = tube([(0, 0, 0), (0, -.55, .05)], .022, wd, e); b = ball(.085, (0, -.62, .07), fl, e, (1, 1.5, 1)); TO += [a, b]
+def glow(n, c, e): m = D.materials.new(n); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); a = T.nodes.new('ShaderNodeEmission'); a.inputs[0].default_value = (*c, 1); a.inputs[1].default_value = e; T.links.new(a.outputs[0], T.nodes.new('ShaderNodeOutputMaterial').inputs[0]); return m
+fo = glow('flame', (1, .09, .0), .75); fy = glow('flamein', (1, .38, .02), 1.0); wd = mat('stick', (.08, .05, .03), .9); TO = []; FT = []
+def flame(par=None):      # a leaning teardrop, orange outside and yellow inside
+    g = empty((0, 0, 0), par); N_, Q = 9, 14; vs = []; fs = []
+    for i in range(N_+1):
+        z = i/N_; r = .30*(.55+1.6*z)*(1-z)**1.25*min(1, z*6+.35); vs += [(r*math.cos(2*PI*j/Q)+.13*math.sin(z*7)*z, r*math.sin(2*PI*j/Q), z) for j in range(Q)]
+    fs = [(i*Q+j, i*Q+(j+1) % Q, (i+1)*Q+(j+1) % Q, (i+1)*Q+j) for i in range(N_) for j in range(Q)]
+    a = raw('flame', vs, fs, fo, g, True); b = raw('flamein', [(x*.62, y*.62-.16, z*.62+.02) for x, y, z in vs], fs, fy, g, True); return g, [a, b]
+for p in CR[:5]: e = empty((0, -.05, -.28), p['eR']); a = tube([(0, 0, 0), (0, -.55, .05)], .022, wd, e); q, obs = flame(e); q.location = (0, -.55, .05); TO += [a]+obs; FT.append(q)
+FL = [flame() for _ in range(120)]; _q = _r.Random(5); FP = [(-1.45+2.9*((i*.618) % 1), (i+.5)/120, _q.uniform(.7, 1.3), _q.uniform(0, 6)) for i in range(120)]
+def burn(y, t, h, rad=2.0, k=1.0):      # flames up the front of the finger standing at (0, y)
+    for (g, _), (a, z, w, f) in zip(FL, FP):
+        z = z**1.25*h; w *= k*(1.05-.5*z/h)*(1+.22*math.sin(t*13+f)); g.location = (rad*math.sin(a), y-rad*math.cos(a), z-.1); g.scale = (w*.95, w*.7, w*1.55*(1+.28*math.sin(t*17+f*2.3))); g.rotation_euler = (.10, .22*math.sin(t*9+f)-.18*math.sin(a), .5*math.sin(f))
+    e = .8+.2*math.sin(t*19)*math.sin(t*7.3); light(K3, (0, y-rad-2.6, 1.6), (0, y, 2.6), 800*e, (1, .36, .08), 150)
+def noburn(): [setattr(g, 'location', FAR) for g, _ in FL]
+def flick(t): [(setattr(g, 'scale', (.30, .30, .42*(1+.25*math.sin(t*15+i*2)))), setattr(g, 'rotation_euler', (1.75, .25*math.sin(t*11+i), 0))) for i, g in enumerate(FT)]
 def torches(on): [setattr(o, 'hide_render', not on) for o in TO]
 red = mat('siren', (1, .04, .03), emit=12, fog=False); SI = ball(.16, FAR, red); S['hide'].append(SI)
 # ---- the palm, for the shots from outside; and a plain full of hands
@@ -83,12 +97,12 @@ def b5(u, t): reset(); gap(t, 1.5, 6.5); put(H, 0, 1.6, 0); look(H, .02, 0, .02*
 def b6(u, t): reset(); k = min(1, u/.7)**.6; gap(t, 1.25, 4.6); thing(0, 7.9-2.3*k, 2.6, 10.5, .06, .03*math.sin(t*39), .10*k); light(K1, (-1.2, .4, .8), (0, 5.4, 2.6), 330, (1, .90, .78), 70); light(K2, (1.6, .8, 3.8), (0, 5.4, 2.6), 60, (1, .5, .25), 60); light(RM, (0, 14, 6), (0, 5, 2.6), 2600, (1, .45, .18), 60); shot((0, .0, 2.2), (0, .9, 2.4), (0, 5.4, 2.55), (0, 5.4, 2.58), k, 28, t, .06)
 # ------------------------------------------------ PART 3
 def mob(t, y=3.6):
-    P = [(-1.7, y-.6), (1.7, y-.7), (-.95, y-1.3), (1.0, y-1.4), (.0, y-1.8)]; torches(1)
+    P = [(-1.7, y-.6), (1.7, y-.7), (-.95, y-1.3), (1.0, y-1.4), (.0, y-1.8)]; torches(1); flick(t)
     for i, (p, (x, yy)) in enumerate(zip(CR, P)): put(p, x, yy, PI-.35*x/1.7); hold(p, 'R', 1.75+.30*max(0, math.sin(t*8+i*1.3)), .05, -.35); smile(p, -1)
     f = .85+.15*math.sin(t*19)*math.sin(t*7); light(K3, (0, y-3.4, 3.4), (0, y+2.0, 2.4), 420*f, (1, .42, .12), 130)
 def b_(sh, t, y=6.4, tilt=0): pose(FG[2], (0, y, -2.0), 13, 0, (0, -50, 0), tilt, sh*math.sin(t*33))
-def c0(u, t): reset(); night(1); b_(0, t, 7.0); mob(t); light(K1, (-3, -4, 3), (0, 3, 1.3), 120, (.6, .7, 1), 70); light(RM, (12, 20, 14), (0, 8, 5), 9000, (1, .46, .2), 60); shot((1.0, -3.4, 1.4), (.5, -2.6, 1.3), (0, 6, 2.6), (0, 6, 3.2), E(0, 2.8, u), 23, t, .015)
-def c1(u, t): reset(); night(1); b_(.004, t, 6.2); mob(t, 4.2); [setattr(p['root'], 'location', FAR) for p in CR[4:]]; light(K1, (-2.5, .5, 2.8), (0, 4, 2), 120, (1, .62, .34), 70); light(RM, (12, 20, 14), (0, 8, 5), 5000, (1, .46, .2), 60); shot((-.9, -.4, 1.5), (.7, -.2, 1.5), (0, 5, 1.9), (0, 5, 2.0), u/2.4, 24, t, .02+.03*max(0, math.sin(t*8))**4)
+def c0(u, t): reset(); night(1); b_(0, t, 7.0); mob(t); burn(7.0, t, 2.2+2.6*E(0, 2.6, u), 2.05); light(K1, (-3, -4, 3), (0, 3, 1.3), 120, (.6, .7, 1), 70); light(RM, (12, 20, 14), (0, 8, 5), 9000, (1, .46, .2), 60); shot((1.0, -3.4, 1.4), (.5, -2.6, 1.3), (0, 6, 2.6), (0, 6, 3.2), E(0, 2.8, u), 23, t, .015)
+def c1(u, t): reset(); night(1); b_(.004, t, 6.2); mob(t, 4.2); burn(6.2, t, 5.2, 2.05); [setattr(p['root'], 'location', FAR) for p in CR[4:]]; light(K1, (-2.5, .5, 2.8), (0, 4, 2), 120, (1, .62, .34), 70); light(RM, (12, 20, 14), (0, 8, 5), 5000, (1, .46, .2), 60); shot((-.9, -.4, 1.5), (.7, -.2, 1.5), (0, 5, 1.9), (0, 5, 2.0), u/2.4, 24, t, .02+.03*max(0, math.sin(t*8))**4)
 def c2(u, t): reset(); night(.6); hand(.05, t, .010); big(.8); put(H, .0, 1.5, PI-.7); look(H, -.38, 0, 0); light(K1, (-2.6, .2, 2.0), (0, 1.5, 1.2), 90, (1, .8, .6), 60); shot((.75, -1.6, .75), (.65, -1.4, .75), (-.7, 20, 8.0), (-.7, 20, 9.0), u/2.6, 21, t, .02)
 def c3(u, t): reset(); night(.6); k = E(.25, 1.9, u)**2; hand(.05, t, .003); pose(FG[2], (POS[2][0], POS[2][1], -1), POS[2][2], .12, lean=-1.35*k, roll=.18*k); big(.9); crowd(PI, [(x, y+1) for x, y in ROW]); [look(p, -.25) for p in CR]; put(H, -.5, 1.6, PI); light(K1, (-3, -4, 3), (0, 3, 1), 220, (1, .75, .5), 60); shot((.4, -3.6, 1.2), (.3, -3.0, 1.2), (-2, 40, 15), (-2, 40, 12.5), E(0, 2, u), 21, t, .02+.12*(u > 1.75)*max(0, 1-(u-1.75)*2))
 def c4(u, t): reset(); night(1); over(.42+.34*E(0, 1.8, u), t, (2,)); light(K3, (0, 10, 1), (0, 11, 14), 4600, (1, .72, .5), 130); light(RM, (0, 20, 34), (0, 11, 8), 34000, (1, .42, .16), 90); upcam(t, 16, 0, 0, .03)
@@ -112,7 +126,7 @@ def fist(x, y, z, k, t, sh=0, op=0):
     for i, f in enumerate(FIST): a = (-1.9, -.7, -.12, .45, 1.05)[i]; r = .78*k; pose(f, (x+r*math.sin(a), y+r*math.cos(a), z), k*(.50, .56, .60, .56, .50)[i], 1.02-.30*op*(i == 2), (x, y, z), roll=sh*math.sin(t*37+i))
 _rs = reset
 FK = cast(person(FAR, 0, (.20, .22, .13), (.08, .07, .07), (.62, .62, .64), (.40, .41, .38), smile=False)); NK = tube([(0, 0, -.74), (0, .015, -.35), (0, 0, .05)], .080, D.materials['sk0.40'], FK['head'])
-def reset(): _rs(); nogape(); noface(); [setattr(f['root'], 'location', FAR) for f in FIST]
+def reset(): _rs(); noburn(); nogape(); noface(); [setattr(f['root'], 'location', FAR) for f in FIST]
 def fake(x, y, s, neck, roll, z=0, turn=0): put(FK, x, y, turn, z); FK['root'].scale = (s,)*3; FK['head'].location = (neck*math.sin(roll), 0, 1.27+neck*math.cos(roll)); wrong(FK, 1.05); look(FK, .10, roll, 0); [FK[q].__setattr__('rotation_euler', (0, 0, 0)) for q in 'RL']
 def pal2(x, y, z, k): fogk(.45); palm.location = (x, y, z-.24*k); palm.scale = (.92*k, 1.02*k, .27*k)
 def d7(u, t): reset(); plain(); [setattr(f['root'], 'location', FAR) for f in FG]; disc.location = FAR; pal2(14, 118, -13, 15); fist(14, 118, -13, 15, t, .012*(1 if (u*1.6) % 1 < .3 else 0)); light(K1, (-20, 60, 25), (14, 118, -8), 90000, (1, .82, .58), 50); k = E(0, 2.8, u); shot((2, 52, 9), (6, 70, 5), (13, 118, -8), (14, 118, -8), k, 32, t, .03)
@@ -124,7 +138,7 @@ def a9(u, t): reset(); k = E(.25, .8, u); pose(FG[2], (0, 6.2, -2.0), 13, .10*k,
 def b7(u, t): reset(); night(1); over(.72+.015*math.sin(t*1.4), t, (), .022); light(K3, (0, 10, 1), (0, 11, 14), 1300, (1, .72, .5), 130); light(RM, (0, 13, 40), (0, 11, 8), 90000, (1, .50, .20), 60); upcam(t, 17-.7*u, .12*math.sin(u), 0, .02)
 def b8(u, t): reset(); gap(t, 1.6, 5.2); x = .5-.5*u; thing(x, 13-.9*u, 5.6+.22*math.sin(u*5), 12, .16, .06, .20*math.sin(u*2.4)); light(RM, (12, 34, 12), (x, 14, 5), 30000, (1, .50, .22), 60); light(K3, (-3.0, 5.5, 3.2), (x, 12.5, 5.4), 1500, (.95, .80, .62), 50); put(H, -.45, 2.6, PI); cower(H); light(K1, (-2, .4, 2.6), (-.4, 2.6, 1.1), 50, (.6, .7, 1), 60); shot((.35, -.9, 1.1), (.25, -.5, 1.2), (.1, 12, 4.6), (0, 12, 4.8), u/3, 25, t, .012)
 def b9(u, t): reset(); gap(t, 1.5, 6.5); put(H, -.42, 1.9, .12); put(GP, .48, 2.0, -.12); look(H, .02, 0, .75*E(.8, 1.2, u)-.62*E(1.6, 1.8, u)+.03*math.sin(t*27)); look(GP, .04, 0, -.45*E(1.4, 1.8, u)); (terror(H, .75) if u > 1.7 else eyes(H, 1.08, 1.08)); light(RM, (4, 40, 14), (0, 20, 7), 50000, (1, .5, .22), 60); face(0, 1.9, 1.3, 95); shot((.02, -1.2, 1.20), (.02, -.65, 1.28), (.02, 1.9, 1.22), (.02, 1.9, 1.32), E(0, 2.6, u), 28, t, .01)
-def c7(u, t): reset(); night(1); b_(0, t, 7.6); mob(t, 6.6); [setattr(p['root'], 'location', FAR) for p in CR[4:]]; put(H, 0, 2.7, .0); [hold(H, q, 1.5, (-.9 if q == 'R' else .9), 0) for q in 'RL']; look(H, .0, 0, .30*math.sin(u*6)); face(0, 2.6, 1.1, 85); shot((.18, -.5, .95), (.10, -.1, 1.0), (0, 2.8, 1.30), (0, 2.8, 1.32), u/2.6, 25, t, .015)
+def c7(u, t): reset(); night(1); b_(0, t, 7.6); mob(t, 6.6); burn(7.6, t, 5.8, 2.05); [setattr(p['root'], 'location', FAR) for p in CR[4:]]; put(H, 0, 2.7, .0); [hold(H, q, 1.5, (-.9 if q == 'R' else .9), 0) for q in 'RL']; look(H, .0, 0, .30*math.sin(u*6)); face(0, 2.6, 1.1, 85); shot((.18, -.5, .95), (.10, -.1, 1.0), (0, 2.8, 1.30), (0, 2.8, 1.32), u/2.6, 25, t, .015)
 def c8(u, t): reset(); night(1.2); over(.76, t, (2,)); put(H, 0, 1.7, 0); look(H, -.10-.22*E(1.0, 2.0, u), 0, .02*math.sin(t*25)); (terror(H, .5) if u > 1.0 else eyes(H, 1.12, 1.12)); face(0, 1.7, 1.2, 62); light(RM, (0, 16, 14), (0, 3, 1.5), 3500, (1, .42, .18), 60); shot((-.1, -.35, .95), (-.03, .28, 1.02), (.02, 1.7, 1.26), (0, 1.7, 1.26), u/3.2, 30, t, .006)
 # ------------------------------------------------ the scenes that make parts 2 to 4 move faster
 def e41(u, t): c8(u+.6, t); over(.76, t, (), .02)
@@ -133,7 +147,7 @@ def e42(u, t): reset(); night(3.4); gap(t, 1.15, 6.0); n = .06+.62*E(.7, 2.1, u)
 def e43(u, t): reset(); night(.5); over(.76, t); put(GP, .12, 1.7, 0); look(GP, .02, 0, .25*math.sin(u*2.2)); hold(GP, 'R', 1.75*E(0, .3, u), -.35, -.95); eyes(GP, 1.1, 1.1); put(H, -.72, 2.2, .25); look(H, -.05, 0, -.5); face(.05, 1.6, 1.5, 85); shot((.25, -.6, 1.36), (.18, -.15, 1.44), (0, 1.7, 1.46), (.04, 1.7, 1.52), u/1.8, 30, t, .012)
 def e44(u, t): reset(); night(3.4); gap(t, 1.35, 5.2); peek(0, 7.9, 3.0, 10.5, .30*E(.2, 1.7, u)+.02*math.sin(t*21)*(u > 1)); shot((0, .4, 2.3), (0, 2.3, 2.7), (0, 6.8, 2.95), (0, 6.8, 2.95), u/2, 36, t, .010)
 def e45(u, t):
-    reset(); night(1); b_(0, t, 7.6); mob(t, 6.4)
+    reset(); night(1); b_(0, t, 7.6); mob(t, 6.4); burn(7.6, t, 6.2, 2.05)
     for i, (p, (x, y)) in enumerate(zip(CR, [(-.55, 2.0), (.62, 2.1), (.0, 3.1), (-1.5, 3.3), (1.6, 3.4)])): put(p, x, y, -.12*x); hold(p, 'R', 2.2+.45*math.sin(t*9+i*1.7), .15, -.4); smile(p, -1); look(p, .03, 0, .12*math.sin(t*6+i))
     f = .85+.15*math.sin(t*19); light(K1, (-1.4, -.6, 2.2), (0, 2.2, 1.4), 150*f, (1, .50, .18), 70); shot((-.15, -1.1, 1.25), (.1, -.7, 1.3), (0, 2.3, 1.45), (0, 2.3, 1.5), u/1.6, 26, t, .03)
 def e29(u, t):
