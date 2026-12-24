@@ -1,21 +1,27 @@
 {
- "title": "I Said Sorry To The Giant Hand 😭",
+ "title": "It Copied My Grandpa's Voice 😭",
  "out": "InItsHand_Part4.mp4",
  "cast": {
   "n": "boy",
   "g": "dad",
-  "v": "teacher"
+  "v": "teacher",
+  "m": "dad"
  },
  "lines": [
   [
    "in",
    "n",
-   "It was inside the hand with us, and everybody ran."
+   "Hold your breath. It's inside the hand with us."
+  ],
+  [
+   "where",
+   "m",
+   "Where are you, buddy?"
   ],
   [
    "hug",
    "n",
-   "But I ran to the finger we burned, and I hugged it."
+   "Everybody hid. But I ran to the finger we burned."
   ],
   [
    "sorry",
@@ -23,9 +29,19 @@
    "I'm so sorry. Please help us."
   ],
   [
+   "found",
+   "m",
+   "Found you."
+  ],
+  [
    "other",
    "n",
    "And then its other hand came down."
+  ],
+  [
+   "grab",
+   "n",
+   "And ripped it right out of our town."
   ],
   [
    "dark",
@@ -35,22 +51,27 @@
   [
    "morn",
    "n",
-   "In the morning, it finally opened. And we were safe."
+   "In the morning, it finally opened."
   ],
   [
    "field",
    "n",
-   "Then I saw where we really live. Every hand out there was holding a town."
+   "And I saw where we really live. Every hand was holding a town. Maybe yours too."
   ],
   [
    "one",
    "n",
-   "But one of them is still closed. And something's knocking, from the inside."
+   "But one of them is still closed."
+  ],
+  [
+   "let",
+   "m",
+   "Buddy? Let me out."
   ],
   [
    "sub",
    "n",
-   "Subscribe for the next series. And never let it out."
+   "Subscribe for the next series. And never let him out."
   ]
  ]
 }
