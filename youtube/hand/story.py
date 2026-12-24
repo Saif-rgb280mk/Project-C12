@@ -3,7 +3,10 @@ CAST = {'n': 'boy', 'g': 'dad', 'v': 'teacher'}
 PARTS = {
 1: dict(title='Never Touch The Towers 🖐️', out='InItsHand_Part1.mp4', scare=6, hush=1.2, card=dict(big='FOR PART 2', like="LIKE if you'd run"), lines=[
  ('five', 'n', 'There are five towers around our town. And nobody knows who built them.', .10, [(0, 0)], {'breath': [2.0]}),
+ ('never', 'g', 'Never, ever touch the towers.', .25, [(7, 0)]),
+ ('heart', 'n', 'But today, I heard a heartbeat coming from inside one.', .25, [(8, 0)], {'tap': [.7, 1.0, 1.9, 2.2]}),
  ('warm', 'n', 'So I touched one. And it was warm.', .25, [(1, 0)], {'tap': [.9], 'breath': [1.6]}),
+ ('moved', 'n', 'Then it moved.', .45, [(9, 0)], {'crack': [.3]}),
  ('gp', 'g', 'Those are not towers, buddy.', .25, [(2, 0)]),
  ('siren', 'n', 'Then every siren in town went off.', .15, [(3, 0)], {'riser': [.6]}),
  ('bend', 'n', 'And all five of the towers started to bend.', .25, [(4, 0)], {'crack': [.4, 1.6]}),
@@ -11,19 +14,26 @@ PARTS = {
  ('sub', 'n', 'Subscribe for part two. Our whole town is in its hand.', 0)]),
 2: dict(title='Our Whole Town Is In Its Hand 😨', out='InItsHand_Part2.mp4', scare=16, card=dict(big='FOR PART 3', like="LIKE if you'd look outside"), lines=[
  ('close', 'n', 'Our whole town is sitting in a giant hand. And it just closed.', .10, [(10, 0)], {'crack': [.6, 1.8]}),
+ ('light', 'n', 'Nobody could get out. We could only see the sky between its fingers.', .25, [(17, 0)], {'breath': [1.2]}),
  ('why', 'n', 'Everybody thought it was going to crush us. But it stopped.', .25, [(11, 0)], {'riser': [.2]}),
  ('gap', 'n', 'So I looked out, between two of the fingers.', .25, [(12, 0)], {'breath': [1.0]}),
  ('walks', 'n', 'And something else was out there, walking around us.', .25, [(13, 0)], {'tap': [.5, 1.7]}),
+ ('smell', 'n', 'It was as tall as the hand. And it was smelling us.', .25, [(18, 0)], {'breath': [.6, 2.2]}),
  ('knock', 'n', 'Then it knocked.', .35, [(14, 0)], {'tap': [.35, .68, 1.0]}),
+ ('voice', 'g', "Buddy? It's grandpa. Let me in.", .35, []),
+ ('next', 'n', 'But grandpa was standing right next to me.', .55, [(19, 0)], {'riser': [.4]}),
  ('hide', 'n', "The hand wasn't trapping us. It was hiding us.", .60, [(15, 0)], {'breath': [1.4]}),
  ('sub', 'n', "Subscribe for part three. And don't answer if it knocks.", 0)]),
 3: dict(title='We Made It Let Go 💀', out='InItsHand_Part3.mp4', scare=26, hush=1.2, card=dict(big='FOR THE ENDING', like='LIKE if you believed him'), lines=[
  ('burn', 'n', "I told everyone the hand was protecting us. So they burned it.", .10, [(20, 0)], {'breath': [.5]}),
  ('open', 'v', "Make it open! Keep hitting it!", .20, [(21, 0)], {'tap': [.4, 1.2]}),
  ('shake', 'n', "And I could feel it shaking. It was hurt.", .30, [(22, 0)], {'riser': [.5]}),
+ ('beg', 'n', 'I begged them to stop. But nobody listened.', .20, [(27, 0)]),
  ('fell', 'n', 'Then one of its fingers fell.', .60, [(23, 0)], {'crack': [.2], 'door': [1.7]}),
  ('gap', 'n', 'The others closed even tighter. But now there was a hole.', .25, [(24, 0)], {'breath': [2.0]}),
+ ('quiet', 'n', 'Then the knocking stopped. And that was worse.', .45, [(28, 0)], {'tap': [.1]}),
  ('in', 'n', 'And something reached in through it.', .60, [(25, 0)], {'riser': [.3]}),
+ ('thx', 'g', 'Thank you, buddy.', .50, [], {'breath': [.9]}),
  ('sub', 'n', "Subscribe for the ending. It's inside with us.", 0)]),
 4: dict(title='I Said Sorry To The Giant Hand 😭', out='InItsHand_Part4.mp4', scare=38, hush=1.2, card=dict(big='FOR A NEW SERIES', like='LIKE for the hand'), lines=[
  ('in', 'n', 'It was inside the hand with us, and everybody ran.', .10, [(30, 0)], {'tap': [.3, 1.1, 1.9]}),
