@@ -1,41 +1,42 @@
 {
- "title": "Our Whole Town Is In Its Hand 😨",
+ "title": "What Scares A Giant Hand? 😨",
  "out": "InItsHand_Part2.mp4",
  "cast": {
   "n": "boy",
   "g": "dad",
-  "v": "teacher"
+  "v": "teacher",
+  "m": "dad"
  },
  "lines": [
   [
    "close",
    "n",
-   "Our whole town is sitting in a giant hand. And it just closed."
+   "If you hear your grandpa knocking tonight, don't open the door."
   ],
   [
-   "light",
-   "n",
-   "Nobody could get out. We could only see the sky between its fingers."
+   "help",
+   "v",
+   "We're trapped! Somebody help us!"
   ],
   [
-   "why",
+   "shake",
    "n",
-   "Everybody thought it was going to crush us. But it stopped."
+   "A giant hand had grabbed our whole town. But it wasn't squeezing. It was shaking. Like it was scared."
   ],
   [
-   "gap",
+   "what",
    "n",
-   "So I looked out, between two of the fingers."
+   "So what scares a giant hand?"
   ],
   [
-   "walks",
+   "that",
    "n",
-   "And something else was out there, walking around us."
+   "That."
   ],
   [
    "smell",
    "n",
-   "It was as tall as the hand. And it was smelling us."
+   "And it was smelling us."
   ],
   [
    "knock",
@@ -44,7 +45,7 @@
   ],
   [
    "voice",
-   "g",
+   "m",
    "Buddy? It's grandpa. Let me in."
   ],
   [
@@ -53,33 +54,24 @@
    "But grandpa was standing right next to me."
   ],
   [
+   "dont",
+   "g",
+   "Don't answer it."
+  ],
+  [
    "hide",
    "n",
    "The hand wasn't trapping us. It was hiding us."
   ],
   [
+   "hear",
+   "m",
+   "I can hear you, buddy."
+  ],
+  [
    "sub",
    "n",
-   "Subscribe for part three. And don't answer if it knocks."
+   "Subscribe for part three. And don't open your door."
   ]
- ],
- "starts": [
-  0.05,
-  3.15,
-  6.61,
-  9.37,
-  11.4,
-  13.81,
-  16.28,
-  17.35,
-  19.55,
-  21.87,
-  25.72
- ],
- "card": {
-  "from": 25.47,
-  "press": 1.15,
-  "big": "FOR PART 3",
-  "like": "LIKE if you'd look outside"
- }
+ ]
 }

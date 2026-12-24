@@ -45,6 +45,21 @@ def nogape():
     for o in _T.values(): o.location = FAR
     _nog()
 def _nog(): [setattr(o, 'location', FAR) for o in _G.values()]
+_F = {}
+def _face(p, kind):
+    n = (p['root'].name, kind)
+    if n not in _F:
+        g = empty((0, 0, 0), p['head']); bk = mat('hollow', (.010, .003, .006), .9); rg = mat('ring', (.16, .06, .07), .8); wh = mat('eyewhite', (.86, .84, .80), .25); gw = mat('pin', (1, .96, .88), emit=7, fog=False)
+        for s in (-1, 1):
+            if kind == 'terror': ball(.064, (.098*s, -.200, .280), rg, g, (1, .22, 1.25)); ball(.053, (.098*s, -.207, .288), wh, g, (1, .25, 1.22)); ball(.013, (.098*s, -.2215, .288), bk, g, (1, .4, 1))
+            else: ball(.072, (.100*s, -.200, .285), bk, g, (1, .25, 1.35)); ball(.011, (.100*s, -.222, .285), gw, g, (1, .5, 1)); [tube([(.100*s+d, -.212, .24), (.100*s+d*1.2, -.216, .14), (.100*s+d*1.1, -.216, .05-.03*abs(d)*30)], .0075, bk, g) for d in (-.030, .004, .034)]
+        _F[n] = g
+    _F[n].location = (0, 0, 0); eyes(p, .001, .001)
+def terror(p, k=1): _face(p, 'terror'); gape(p, k, .80)      # white eyes, pinprick pupils, dark rings, and a scream
+def wrong(p, k=1): _face(p, 'wrong'); grin(p, k)      # hollow eyes that run, and far too many teeth
+def noface():
+    for (n, k), g in _F.items(): g.location = FAR
+    for p in S['people']: eyes(p, 1, 1)
 def smile(p, s): p['mouth'].scale = (1, 1, s); p['mouth'].location = (0, 0, .135*(1-s))                     # negative turns the smile upside down
 def run(p, t, ph=0): a = math.sin(t*13+ph); p['R'].rotation_euler = (1.1*a, -.1, 0); p['L'].rotation_euler = (-1.1*a, .1, 0); p['eR'].rotation_euler = p['eL'].rotation_euler = (-.9, 0, 0); p['root'].location.z = .10*abs(a); p['root'].rotation_euler.x = -.14
 def walk(p, t, ph=0): a = math.sin(t*7+ph); p['R'].rotation_euler = (.5*a, -.08, 0); p['L'].rotation_euler = (-.5*a, .08, 0); p['root'].location.z = .035*abs(a); p['root'].rotation_euler.y = .03*a

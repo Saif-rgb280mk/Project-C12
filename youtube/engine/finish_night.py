@@ -8,11 +8,16 @@ def img(w, who, pop):
     k = (w, who, pop)
     if k not in cache:
         im = Image.new('RGBA', (1080, 240)); dr = ImageDraw.Draw(im); f = F.font_variant(size=int(104*(1, 1.10, 1.05)[pop])); f = f if dr.textlength(w.upper(), f) < 900 else f.font_variant(size=int(f.size*900/dr.textlength(w.upper(), f)))
-        dr.text((542, 128), w.upper(), font=f, anchor='mm', fill=(0, 0, 0, 150), stroke_width=16, stroke_fill=(0, 0, 0, 90)); dr.text((540, 120), w.upper(), font=f, anchor='mm', fill=(255, 255, 255, 255) if who == 'n' else (255, 206, 120, 255), stroke_width=10, stroke_fill=(0, 0, 0, 255)); p = d/f'c{len(cache)}.png'; im.save(p); cache[k] = p
+        dr.text((542, 128), w.upper(), font=f, anchor='mm', fill=(0, 0, 0, 150), stroke_width=16, stroke_fill=(0, 0, 0, 90)); dr.text((540, 120), w.upper(), font=f, anchor='mm', fill={'n': (255, 255, 255, 255), 'm': (255, 72, 60, 255)}.get(who, (255, 206, 120, 255)), stroke_width=10, stroke_fill=(0, 0, 0, 255)); p = d/f'c{len(cache)}.png'; im.save(p); cache[k] = p
     return cache[k]
 if (ep/'edit.json').exists():     # lay the rendered frames out in the order of the edit
     e = json.loads((ep/'edit.json').read_text()); sh = e['shots']; (d/'f').mkdir()
     for i in range(n): o, src = [x for x in sh if round(x[0]*fps) <= i][-1]; os.symlink((fr/f'{round(src*24)+(i-round(o*fps))*24//fps:05d}.jpg').resolve(), d/'f'/f'{i:05d}.jpg')
+    for x in e.get('punch', []):      # a quick push-in that settles, on every cut and hit
+        for j, z in enumerate((.075, .05, .03, .015, .006)):
+            p = d/'f'/f'{round(x*fps)+j:05d}.jpg'
+            if not p.exists() or not p.is_symlink(): continue
+            im = Image.open(p).convert('RGB'); a, b = im.size; im = im.crop((a*z/2, b*z/2, a-a*z/2, b-b*z/2)).resize((a, b), Image.LANCZOS); p.unlink(); im.save(p, quality=95)
     fr = d/'f'
 if 'card' in sc:     # the end card: the last picture stays behind, dark and creeping closer, with the subscribe button and the like line
     from endcard import cards

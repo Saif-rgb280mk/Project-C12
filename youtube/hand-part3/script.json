@@ -1,31 +1,37 @@
 {
- "title": "We Made It Let Go 💀",
+ "title": "We Burned The Hand Protecting Us 💀",
  "out": "InItsHand_Part3.mp4",
  "cast": {
   "n": "boy",
   "g": "dad",
-  "v": "teacher"
+  "v": "teacher",
+  "m": "dad"
  },
  "lines": [
   [
    "burn",
    "n",
-   "I told everyone the hand was protecting us. So they burned it."
+   "Would you burn the only thing keeping you alive? My town did."
   ],
   [
-   "open",
+   "hit",
    "v",
-   "Make it open! Keep hitting it!"
+   "Burn it! Make it let go!"
   ],
   [
-   "shake",
+   "stop",
    "n",
-   "And I could feel it shaking. It was hurt."
+   "Stop! It's protecting us!"
   ],
   [
-   "beg",
+   "nobody",
    "n",
-   "I begged them to stop. But nobody listened."
+   "But nobody believed me."
+  ],
+  [
+   "cry",
+   "n",
+   "And I felt the whole hand shaking. It was crying."
   ],
   [
    "fell",
@@ -33,23 +39,28 @@
    "Then one of its fingers fell."
   ],
   [
-   "gap",
-   "n",
-   "The others closed even tighter. But now there was a hole."
+   "free",
+   "v",
+   "We did it! We're free!"
   ],
   [
    "quiet",
    "n",
-   "Then the knocking stopped. And that was worse."
+   "But then, the knocking stopped."
   ],
   [
-   "in",
+   "hush",
+   "g",
+   "Everybody, hide!"
+  ],
+  [
+   "hole",
    "n",
-   "And something reached in through it."
+   "And something reached in through the hole."
   ],
   [
    "thx",
-   "g",
+   "m",
    "Thank you, buddy."
   ],
   [

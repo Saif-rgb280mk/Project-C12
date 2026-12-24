@@ -16,7 +16,7 @@ for i, l in enumerate(L):
     ends.append(t+dur[i]); t += dur[i]+l[3]
     if L[i+1:i+2] and L[i+1][0] == 'sub': scare = round(t, 2); shots.append([scare, P['scare']*10]); t += P.get('scarelen', 1.0)
 end = round(max(ends[-1]+.45, card+2.7), 2); sc['starts'] = st; sc['card'] = dict({'from': round(card, 2), 'press': 1.15}, **P['card']); sj.write_text(json.dumps(sc, indent=1, ensure_ascii=False)); shots.sort(); shots[0][0] = 0
-gaps = [round(b[0]-a[0], 2) for a, b in zip(shots, shots[1:]+[[card, 0]])]; (ep/'edit.json').write_text(json.dumps(dict(end=end, card=round(card, 2), shots=shots)))
+gaps = [round(b[0]-a[0], 2) for a, b in zip(shots, shots[1:]+[[card, 0]])]; (ep/'edit.json').write_text(json.dumps(dict(end=end, card=round(card, 2), shots=shots, **({'punch': sorted(round(x, 2) for x in [a[0] for a in shots[1:]]+fx['tap']+fx['crack'])} if P.get('punch') else {}))))
 r = random.Random(n*7+len(S.name)); hush = P.get('hush', 1.5); stop = round(scare-hush, 2); q = dict(end=end, bpm=P.get('bpm', 112+4*n), stop=stop, scare=scare, dread=P.get('dread', 1.0)); q['holds'] = [[round(a[0]-.35, 2), round(a[0]+.05, 2)] for a in shots[3:-2:3]]
 CH = [(50, 57, 62), (51, 56, 63), (50, 56, 62), (49, 55, 61), (50, 56, 63)]; TR = [(80, 81, 87), (74, 75, 81), (81, 82), (75, 76), (74, 75, 81, 82)]; q['choir'] = []; q['tremolo'] = []; b = [s for s in st if s < stop]+[stop]
 for i, (x, y) in enumerate(zip(b, b[1:])): q['choir'].append([x, y, CH[i % 5], 64+3*i]); (i % 3 != 1) and q['tremolo'].append([x+(y-x)*.25, y, TR[i % 5], 58+4*i])
