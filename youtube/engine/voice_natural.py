@@ -1,5 +1,5 @@
 """Natural storyteller voices (open Pocket TTS model, reading in the style of a synthetic sample voice).
-Makes several takes of every line, keeps the clearest, and writes voice/NN.wav + timing.json (word times).  Usage: python3 voice_natural.py MODELDIR EPISODE"""
+Makes several takes of every line, keeps the clearest, and writes voice/NN.wav + timing.json (word times).  Usage: python3 voice_natural.py MODELDIR EPISODE [first line]"""
 import sys, json, re, difflib, numpy as np, soundfile as sf, os
 from pathlib import Path
 from scipy.signal import resample_poly
@@ -8,7 +8,9 @@ ep = Path(sys.argv[2]); sc = json.loads((ep/'script.json').read_text()); t = gen
 asr = s.OfflineRecognizer.from_whisper(encoder=D+'encoder.int8.onnx', decoder=D+'decoder.int8.onnx', tokens=D+'tokens.txt', num_threads=4)
 REF = {'n': sc.get('ref', 'out/kok_am_michael.wav'), 'h': 'out/kok_hale.wav'}
 norm = lambda x: re.sub(r'[^a-z ]', '', x.lower().replace('9', 'nine').replace('2nd', 'second')).split()
+first = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 for i, (beat, who, text) in enumerate(sc['lines']):
+    if i < first: continue
     best = None
     for k in range(6):
         a = t.generate(text, gen.cfg(REF[who], steps=6, extra={'seed': str(100*i+k), 'temperature': '0.7'})); x = np.array(a.samples, 'f4'); y = resample_poly(x, 2, 3); z = asr.create_stream(); z.accept_waveform(16000, y); asr.decode_stream(z); got = z.result.text

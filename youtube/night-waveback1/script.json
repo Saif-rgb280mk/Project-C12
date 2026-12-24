@@ -36,6 +36,11 @@
    "forgot",
    "n",
    "And I was so scared... I forgot to wave."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for part two. Before it finds your window."
   ]
  ],
  "starts": [
@@ -45,6 +50,13 @@
   10.75,
   13.85,
   18.45,
-  21.85
- ]
+  21.85,
+  29.5
+ ],
+ "card": {
+  "from": 29.25,
+  "big": "FOR PART 2",
+  "like": "LIKE if you'd wave",
+  "press": 1.05
+ }
 }

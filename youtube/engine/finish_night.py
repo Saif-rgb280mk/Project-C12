@@ -14,6 +14,11 @@ if (ep/'edit.json').exists():     # lay the rendered frames out in the order of 
     e = json.loads((ep/'edit.json').read_text()); sh = e['shots']; (d/'f').mkdir()
     for i in range(n): o, src = [x for x in sh if round(x[0]*fps) <= i][-1]; os.symlink((fr/f'{round(src*24)+(i-round(o*fps))*24//fps:05d}.jpg').resolve(), d/'f'/f'{i:05d}.jpg')
     fr = d/'f'
+if 'card' in sc:     # the end card: the last picture stays behind, dark and creeping closer, with the subscribe button and the like line
+    from endcard import cards
+    e0 = round(sc['card']['from']*fps); g = d/'g'; g.mkdir(); files = sorted(fr.glob('*.jpg'))[:e0]
+    for i, p in enumerate(files): os.symlink(p.resolve(), g/f'{i:05d}.jpg')
+    cards(files[-1], sc['card'], n-e0, fps, lambda i: g/f'{e0+i:05d}.jpg'); fr = g; W = [w for w in W if w[1] < sc['card']['from']-.01]
 Image.new('RGBA', (1080, 240)).save(d/'none.png'); L = []
 for i in range(n):
     t = i/fps; c = [w for w in W if w[1] <= t < w[2]]; L.append(img(c[-1][0], c[-1][3], min(2, int((t-c[-1][1])*fps)) if (t-c[-1][1])*fps < 3 and int((t-c[-1][1])*fps) in (1, 2) else 0) if c else d/'none.png')
