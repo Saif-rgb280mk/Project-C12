@@ -48,6 +48,9 @@ fx = bus(); amb = bus(); n = N+SR*6
 w = rng.normal(size=(n, 2)); tt = np.arange(n)/SR; sw = (.55+.3*np.sin(tt*.55)+.15*np.sin(tt*1.7+1))[:, None]
 amb += (filt(w, [160, 620], 'band')*1.7*sw+filt(w, [900, 1500], 'band', 3)*.30*sw**3+filt(w, 90, 'low')*2.2).astype('f4')*.10
 dr = smp('ambi_haunted_hum', .5); [put(amb, dr*env(len(dr), [(0, 0), (1.5, 1), (len(dr)/SR-1.5, 1), (len(dr)/SR, 0)]), k*(len(dr)/SR-1.5), .30) for k in range(5) if k*(len(dr)/SR-1.5) < T]
+if q.get('back'):      # the shop itself: freezer hum, a buzzing tube, something settling far off
+    hz = sum(np.sin(2*np.pi*60*h*tt+h)*a for h, a in ((1, .5), (2, 1), (3, .25), (4, .45), (6, .2))); bz = filt(np.sign(np.sin(2*np.pi*120*tt))*(.5+.5*(np.sin(2*np.pi*.37*tt)*np.sin(2*np.pi*7.3*tt) > .55)), [1800, 5200], 'band'); amb += np.stack([hz*.012+bz*.010, hz*.012+bz*.006], 1).astype('f4')
+    [put(fx, smp('perc_impact1', .40, dur=1.6), t, .16, p) for t, p in ((4.3, -.6), (11.7, .7), (19.1, -.4)) if t < q['stop']]
 for t in q['crow']: put(fx, smp('misc_crow', .82), t, .20, -.6)
 def heart(t, g):
     for d, a in ((0, 1), (.21, .7)): m = int(.22*SR); x = np.arange(m)/SR; put(fx, np.sin(2*np.pi*(46*x+1.6*(1-np.exp(-x*32))))*np.exp(-x*17), t+d, g*a)
@@ -78,7 +81,7 @@ rms = lambda x, a, b: np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
 vo = bus(); vr = bus()
 for i, (b, who, _) in enumerate(sc['lines']):
     x, sr = sf.read(ep/'voice'/f'{i:02d}.wav', dtype='float32'); x = resample_poly(x, SR, sr); x = filt(x, 75, 'high'); x = x+.35*filt(x, 160, 'low')+.30*filt(x, 3500, 'high'); a = np.abs(x); k = int(.012*SR); lv = np.sqrt(fftconvolve(x*x, np.ones(k)/k, 'same').clip(1e-9)); x = x*np.minimum(1, (lv/.09)**-.55*1.0); x = x/np.sqrt((x[a > .02]**2).mean())*.13
-    if who == 'm': x = x+.6*filt(x, 1300, 'high'); x = x/np.sqrt((x[np.abs(x) > .02]**2).mean())*.215      # a monster has to be understood over everything
+    if who in 'mo': x = x+.6*filt(x, 1300, 'high'); x = x/np.sqrt((x[np.abs(x) > .02]**2).mean())*.215      # a monster has to be understood over everything
     if b == 'sub': k = int(.35*SR); lv = np.sqrt(fftconvolve(x*x, np.ones(k)/k, 'same').clip(1e-9)); x = x*np.clip(.15/lv, .5, 5)*np.clip(lv/.012, 0, 1)      # even level for the closing line
     put(vo, x, sc['starts'][i]); put(vr, x, sc['starts'][i], .45 if who == 'h' else .28)
     if who == 'h': y = x[::-1]; r = wet(np.stack([y, y], 1), 1.4, 3000)[::-1]; put(vr, r, sc['starts'][i], .16)       # reversed whisper swelling into her words
@@ -92,6 +95,8 @@ def metal(t0, d, g, f=170, pan=0):         # a bowed sheet of metal: partials th
     m = int(d*SR); tq = np.arange(m)/SR; y = sum(np.sin(2*np.pi*f*r_*tq*(1+.003*np.sin(2*np.pi*.7*tq*(1+.2*k)))+k)*np.sin(np.pi*np.clip(tq/d, 0, 1)**(.6+.12*k))**2/(1+.35*k) for k, r_ in enumerate((1, 1.483, 2.137, 2.91, 4.07, 5.43, 7.19))); put(dr_, y/3, t0, g, pan)
 def groan(t0, d, g, f=48):                  # something huge, far below
     m = int(d*SR); tq = np.arange(m)/SR; ph = 2*np.pi*np.cumsum(f*(1-.14*tq/d+.02*np.sin(2*np.pi*3.1*tq)))/SR; y = np.tanh(2.6*(np.sin(ph)+.6*np.sin(2.01*ph)+.35*np.sin(3.02*ph)))*np.sin(np.pi*tq/d)**1.2; put(dr_, filt(y, 420, 'low'), t0, g)
+if q.get('back'):
+    a_, b_ = q['back']; groan(a_, b_-a_, .34, 44); metal(a_+.6, max(.8, b_-a_-.8), .20, 157, .3); slide(a_+.3, b_-.05, 480, 900, .14, -.2)
 k_ = 0; t_ = 0.0
 while t_ < stop-1.2:
     d_ = min(4.2, stop-t_); groan(t_, d_, .30, (49, 46, 52, 44)[k_ % 4]); metal(t_+.8, min(3.4, stop-t_-.8), .16, (170, 151, 190, 143)[k_ % 4], (-.4, .4)[k_ % 2])
@@ -100,6 +105,7 @@ while t_ < stop-1.2:
 if q['scare']-stop > .8: slide(stop, q['scare']-.12, 900, 2100, .06, 0, to=fx)       # one thin thread of sound in the silence before the scare
 music = music+(dr_+wet(dr_, 3.0, 3400, 8)*.6)*dread*rms(music, 1, stop)/max(1e-6, rms(dr_, 1, stop))*.75
 cutm = np.ones(n); cutm[int(stop*SR):] = 0; cutm = np.convolve(cutm, np.ones(1200)/1200, 'same')
+if q.get('back'): bk_ = np.interp(tt, [q['back'][0], q['back'][0]+1.2, q['back'][1]-.12, q['back'][1]-.05], [0, .85, 1, 0]); cutm = np.maximum(cutm, bk_)      # the story goes on after the scare, so the dread comes back under it
 am = np.interp(tt, [p[0] for p in q['amb']], [p[1] for p in q['amb']])
 music *= .138/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
 mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftconvolve((mu**2).mean(1), np.ones(24000)/24000, 'same').clip(1e-9)); mu *= np.minimum(1, (e/.115)**-.7)[:, None]; F = fx+wet(fx, 2.2, 4200, 3)*.45; A = amb*(am*(.6+.4*duck))[:, None]

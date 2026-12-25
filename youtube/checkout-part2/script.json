@@ -1,0 +1,116 @@
+{
+ "title": "it called me in my own voice. so i went.",
+ "out": "SelfCheckout_Part2.mp4",
+ "cast": {
+  "n": "Sam, telling it",
+  "c": "checkout machine",
+  "m": "the Customer, in Sam's own voice",
+  "o": "the last Sam"
+ },
+ "low": [
+  "sam"
+ ],
+ "key": [
+  "own",
+  "voice",
+  "followed",
+  "longer",
+  "building",
+  "food",
+  "name",
+  "tags",
+  "thousands",
+  "sam",
+  "unexpected",
+  "turned",
+  "shook",
+  "begging",
+  "video",
+  "walking",
+  "yesterday",
+  "first"
+ ],
+ "say": [
+  1.04,
+  0.92,
+  1.02,
+  1.04,
+  0.92,
+  1,
+  0.92,
+  1.0,
+  1.08,
+  0.94,
+  0.86
+ ],
+ "lines": [
+  [
+   "hook",
+   "n",
+   "If something calls you in your own voice, don't follow it."
+  ],
+  [
+   "went",
+   "n",
+   "I followed it."
+  ],
+  [
+   "long",
+   "n",
+   "Aisle four is longer than the whole building."
+  ],
+  [
+   "food",
+   "n",
+   "There's no food on the shelves. Just name tags. Thousands of them."
+  ],
+  [
+   "sam",
+   "n",
+   "And every single one says Sam."
+  ],
+  [
+   "unexp",
+   "c",
+   "Unexpected item in aisle four."
+  ],
+  [
+   "turn",
+   "n",
+   "I turned around."
+  ],
+  [
+   "shook",
+   "n",
+   "It didn't grab me. It just shook its head. Like it was begging me to leave."
+  ],
+  [
+   "ran",
+   "n",
+   "So I ran back to the register. It was playing a video."
+  ],
+  [
+   "video",
+   "n",
+   "Me, walking into aisle four. Yesterday."
+  ],
+  [
+   "first",
+   "n",
+   "But this is my first night here."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.2,
+  4.91,
+  7.58,
+  11.39,
+  13.8,
+  16.23,
+  19.3,
+  23.39,
+  26.64,
+  29.77
+ ]
+}

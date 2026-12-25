@@ -1,0 +1,129 @@
+{
+ "title": "somebody bought a shovel. we were closed.",
+ "out": "SelfCheckout_Part1.mp4",
+ "cast": {
+  "n": "Sam, telling it",
+  "c": "checkout machine",
+  "m": "the Customer, in Sam's own voice",
+  "o": "the last Sam"
+ },
+ "low": [
+  "mine",
+  "receipt"
+ ],
+ "key": [
+  "shovel",
+  "closed",
+  "only",
+  "first",
+  "tape",
+  "nobody",
+  "name",
+  "tag",
+  "sam",
+  "mine",
+  "still",
+  "receipt",
+  "aisle",
+  "four",
+  "lights",
+  "voice"
+ ],
+ "say": [
+  1.04,
+  1.0,
+  1.04,
+  1,
+  0.98,
+  1,
+  0.94,
+  0.94,
+  1.02,
+  0.92,
+  1.0,
+  1,
+  0.86
+ ],
+ "lines": [
+  [
+   "hook",
+   "n",
+   "Somebody just bought a shovel at self checkout."
+  ],
+  [
+   "closed",
+   "n",
+   "The store closed three hours ago."
+  ],
+  [
+   "alone",
+   "n",
+   "It's my first night. And I'm the only one here."
+  ],
+  [
+   "tape",
+   "c",
+   "One roll of tape."
+  ],
+  [
+   "nobody",
+   "n",
+   "There was nobody at the machine."
+  ],
+  [
+   "tag",
+   "c",
+   "One name tag."
+  ],
+  [
+   "said",
+   "n",
+   "It said Sam. That's my name."
+  ],
+  [
+   "mine",
+   "n",
+   "But mine was still on my shirt."
+  ],
+  [
+   "receipt",
+   "n",
+   "Then it printed a receipt. Pickup, aisle four."
+  ],
+  [
+   "three",
+   "n",
+   "We don't have an aisle four."
+  ],
+  [
+   "dark",
+   "n",
+   "The lights went out."
+  ],
+  [
+   "call",
+   "m",
+   "Sam? Come here."
+  ],
+  [
+   "voice",
+   "n",
+   "It was using my voice."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.86,
+  5.25,
+  8.36,
+  9.71,
+  12.1,
+  13.44,
+  15.7,
+  18.05,
+  21.21,
+  23.33,
+  26.12,
+  28.52
+ ]
+}
