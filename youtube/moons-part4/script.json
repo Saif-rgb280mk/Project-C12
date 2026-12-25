@@ -2,73 +2,106 @@
  "title": "there is not supposed to be a moon tonight",
  "out": "TwoMoons_Part4.mp4",
  "cast": {
-  "n": "boy",
+  "n": "boy, telling it",
   "d": "dad",
-  "s": "girl"
+  "s": "little sister",
+  "c": "emergency alert"
  },
  "low": [],
+ "key": [
+  "sister",
+  "eye",
+  "light",
+  "moon",
+  "every",
+  "lamp",
+  "town",
+  "shining",
+  "off",
+  "blind",
+  "dad",
+  "blinked",
+  "normal",
+  "not",
+  "supposed",
+  "tonight",
+  "wall",
+  "outside",
+  "no",
+  "mirror",
+  "past",
+  "me",
+  "since",
+  "first"
+ ],
+ "say": [
+  1.02,
+  1.0,
+  1.0,
+  0.98,
+  0.96,
+  0.94,
+  0.92,
+  0.9,
+  0.9,
+  0.86,
+  1
+ ],
  "lines": [
   [
    "held",
    "n",
-   "It was holding me so close, I could see inside its eye."
+   "It was holding my sister up to its eye."
   ],
   [
    "lights",
    "n",
-   "And that light was not a moon. It was every lamp in our town, shining back."
-  ],
-  [
-   "scream",
-   "n",
-   "So I screamed. Turn everything off!"
+   "And that's when I saw it. That light isn't a moon. It's every lamp in our town, shining back."
   ],
   [
    "dark",
    "n",
-   "One by one, every window went dark. And so did its eyes."
+   "So we turned them off. And it went blind."
   ],
   [
    "leave",
    "n",
-   "It couldn't see anything. So it put me down, and walked away."
+   "It put her down, and it left."
   ],
   [
    "dad",
    "n",
-   "And my dad finally blinked."
-  ],
-  [
-   "one",
-   "n",
-   "Tonight, there is only one moon. Everything is normal."
+   "My dad blinked. Everything was normal again."
   ],
   [
    "cal",
    "n",
-   "Except, there isn't supposed to be a moon tonight."
+   "Except there's not supposed to be a moon tonight."
   ],
   [
-   "sub",
+   "wall",
    "n",
-   "Subscribe for the next series. And go check your moon."
+   "So what's shining on my wall?"
+  ],
+  [
+   "mirror",
+   "n",
+   "I looked in the mirror."
+  ],
+  [
+   "why",
+   "n",
+   "That's why it reached past me."
+  ],
+  [
+   "since",
+   "n",
+   "I haven't blinked since that first night."
+  ],
+  [
+   "did",
+   "d",
+   "So you did look up."
   ]
- ],
- "starts": [
-  0.05,
-  2.93,
-  6.62,
-  8.27,
-  11.55,
-  14.33,
-  16.04,
-  18.55,
-  22.86
- ],
- "card": {
-  "from": 22.61,
-  "press": 1.15,
-  "big": "FOR A NEW SERIES",
-  "like": "LIKE if you checked"
- }
+ ]
 }

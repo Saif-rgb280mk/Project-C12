@@ -7,7 +7,7 @@ WALL4 = box((2.95, .12, HT), (7.05, 5.02, HT/2), wal); W4 = tuple(WALL4.location
 def sign4(par, loc): g = empty(loc, par); box((1.15, .06, .38), (0, 0, 0), SB, g); text('AISLE 4', .235, (0, -.045, 0), G4, g); return g
 S4 = sign4(None, FAR)
 def aisle4(on, lit=1): WALL4.location = FAR if on else W4; S4.location = (6.85, 4.93, 3.0) if on else FAR; level(G4, 2.4*lit+.01)
-aged = [mat('tagw%d' % i, c, .5, emit=.05, fog=False, var=.35, vscale=9) for i, c in enumerate(((.80, .80, .74), (.66, .58, .40), (.46, .36, .20), (.27, .19, .10)))]; agr = [tagr, mat('tagr1', (.40, .05, .03), .5, fog=False), mat('tagr2', (.25, .05, .03), .6, fog=False), mat('tagr3', (.13, .04, .03), .7, fog=False)]
+aged = [mat('tagw%d' % i, c, .5, fog=False, var=.35, vscale=9) for i, c in enumerate(((.80, .80, .74), (.66, .58, .40), (.46, .36, .20), (.27, .19, .10)))]; agr = [tagr, mat('tagr1', (.40, .05, .03), .5, fog=False), mat('tagr2', (.25, .05, .03), .6, fog=False), mat('tagr3', (.13, .04, .03), .7, fog=False)]
 def tag2(par, k, i=0, name='SAM'): g = empty(FAR, par); g.scale = (k,)*3; box((.17, .014, .09), (0, 0, 0), aged[i], g, .008); box((.17, .016, .028), (0, 0, .031), agr[i], g, .004); text('HELLO', .020, (0, -.010, .031), aged[0], g); text(name, .046, (0, -.010, -.014), bk, g); return g
 def rack(cx, y0, y1, side):      # shelves that hold nothing but name tags, facing `side` along x
     sh = [((cx, (y0+y1)/2, .10+.45*lv), (.60, y1-y0, .04)) for lv in range(6)]+[((cx-side*.28, (y0+y1)/2, 1.25), (.05, y1-y0, 2.5))]+[((cx+side*.28, y, 1.25), (.04, .05, 2.5)) for y in np.arange(y0, y1, 2.4)]; crates(sh, met); A, R_ = [[] for _ in aged], [[] for _ in aged]
@@ -19,8 +19,10 @@ def rack(cx, y0, y1, side):      # shelves that hold nothing but name tags, faci
     [crates(a, m) for a, m in zip(A, aged) if a]; [crates(a, m) for a, m in zip(R_, agr) if a]
 rack(8.15, 5.2, 15, -1)
 # ---- inside Aisle 4: it does not end
+IN_SHOP = [o for o in D.objects if o.type == 'MESH' and not o.parent and o not in S['hide'] and o not in (WALL4,)]; _b4 = set(D.objects)
 XC = 100.0; CEN = 95; box((4.4, CEN+8, .1), (XC, CEN/2-4, -.05), flo); box((4.4, CEN+8, .1), (XC, CEN/2-4, 3.75), cei); [box((.1, CEN+8, 3.7), (XC+a*2.2, CEN/2-4, 1.85), wal) for a in (-1, 1)]; crates([((XC+x, CEN/2-4, .001), (.02, CEN+8, .002)) for x in (-1.5, -.5, .5, 1.5)]+[((XC, y, .001), (4.4, .02, .002)) for y in np.arange(-7, CEN, 1.0)], ln)
 rack(XC-1.72, .6, CEN, 1); rack(XC+1.72, .6, CEN, -1); LP4 = glow('lp4', (.72, 1, .90), 1.6); [box((.9, .34, .05), (XC, y, 3.69), LP4) for y in np.arange(1.5, CEN, 4.0)]; S5 = sign4(None, (XC, .35, 3.05)); box((4.4, .1, .75), (XC, .5, 3.40), wal)
+IN_COR = [o for o in D.objects if o not in _b4 and o.type == 'MESH' and not o.parent]
 TX = [tag2(None, 1.42, min(3, i//4)) for i in range(15)]
 def tags(y0=6.0):      # real, readable ones in front of the camera, on the left shelf
     for i, g in enumerate(TX): g.location = (XC-1.40, y0+.30*(i % 5)+.07*(i//5), 1.10+.45*(i//5)); g.rotation_euler = (0, 0, PI/2+.10*math.sin(i*2.3))
@@ -147,11 +149,14 @@ def p98(u, t):      # his own hands lift it over the camera
 def p99(u, t): shop(.60); inbag(True, 1, .02*math.sin(t*1.6)); clock(3, 0, u); light(K1, (.5, -6.1, 3.9), (0, -8, 3.45), 40, (.85, 1, .95), 50); S['s'].view_settings.exposure = 1.55*E(0, .5, u)-1.2*(1-E(0, .5, u)); shot((.20, -4.4, 2.5), (.05, -5.0, 2.6), (-.60, -8, 3.10), (-.50, -8, 3.22), E(0, 1.6, u), 26, t, .020)
 def p130(u, t): shop(.62); inbag(True, 1.02, .02*math.sin(t*1.6)); put(H, .05, 6.2, 0); look(H, 0, 0, .3*math.sin(u*2)); light(K1, (0, 4.0, 3.6), (0, 6.2, .9), 420, (.8, 1, .92), 70); shot((.35, -.2, 2.35), (.22, 1.0, 2.35), (-1.05, 7.0, 1.10), (-.92, 7.0, 1.15), E(0, 2.2, u), 28, t, .022)
 def p131(u, t):      # his own long hand, closing on the shovel
-    shop(.34); bags(.15); k = E(.2, 1.9, u); c_ = E(2.0, 2.5, u); SV.location = (.02, -.35, .94+.05*c_); SV.rotation_euler = (0, 0, .15); cust(-.62, -1.95+.35*k, 0, PI, 1.0, .20, 0, .1, .06, t); arm(1, .0, .1, .1); arm(-1, .86+.07*k, -.08, .33-.18*k, .35-.25*c_, .1+.75*c_, .2); light(K1, (-1.5, -1.8, 2.0), (-.3, -.4, .95), 46, (.85, 1, .95), 50); light(RD, (.1, .1, .95), (-.3, -.5, 1.0), 16, None, 90); light(RM, (1.4, 1.0, 1.9), (-.2, -.4, 1.0), 70, (.45, .75, 1), 50); shot((.95, -1.75, 1.55), (.70, -1.45, 1.38), (-.25, -.45, 1.00), (-.22, -.40, .98), E(0, 2.6, u), 29, t, .008)
+    shop(.34); bags(.15); k = E(.2, 1.9, u); c_ = E(2.0, 2.5, u); SV.location = (.02, -.35, .94+.05*c_); SV.rotation_euler = (0, 0, .15); cust(-.62, -2.12+.35*k, 0, PI, 1.0, .20, 0, .1, .06, t); arm(1, .0, .1, .1); arm(-1, .86+.07*k, -.08, .33-.18*k, .35-.25*c_, .1+.75*c_, .2); light(K1, (-1.5, -1.8, 2.0), (-.3, -.4, .95), 46, (.85, 1, .95), 50); light(RD, (.1, .1, .95), (-.3, -.5, 1.0), 16, None, 90); light(RM, (1.4, 1.0, 1.9), (-.2, -.4, 1.0), 70, (.45, .75, 1), 50); shot((.95, -1.75, 1.55), (.70, -1.45, 1.38), (-.25, -.45, 1.00), (-.22, -.40, .98), E(0, 2.6, u), 29, t, .008)
 def p132(u, t):      # the first second of Part 1 again, as the camera sees it
     p60(1.32+(u-.35), t); cust(-.05, .95, 0, 0, 1.06, .16, .10*math.sin(u*2), .22, .05, t); [arm(s_, .95, .02+.14*(s_ > 0), .55, .1, .8, -.2) for s_ in (-1, 1)]; SV.location = (.02, -.12, 1.14); light(RM, (1.2, 2.8, 3.4), (0, .9, 2.4), 150, (.45, .75, 1), 60); light(K1, (-1.7, -2.2, 2.6), (0, .6, 2.0), 80, (.80, 1, .95), 60); shot((-1.25, -3.6, 1.55), (-1.05, -3.3, 1.60), (.06, .4, 1.62), (.05, .4, 1.68), E(0, 1.6, u), 26, t, .006); cam4('NIGHT 401', '3:00 AM', 26)
+SIDE = [None]
 def cam0(f):
-    def g(u, t): f(u, t); HU.location = (0, -500, 0)
+    def g(u, t):
+        f(u, t); HU.location = (0, -500, 0); c = S['cam'].location.x > 50      # only the place we are in gets loaded
+        if SIDE[0] != c: SIDE[0] = c; [setattr(o, 'hide_render', c) for o in IN_SHOP]; [setattr(o, 'hide_render', not c) for o in IN_COR]
     return g
 SH = {int(k[1:]): cam0(v) for k, v in list(globals().items()) if re.fullmatch(r'p\d+', k)}; SH[62] = cam0(a1); SH[64] = cam0(a2)
 if __name__ == '__main__': go(SH)

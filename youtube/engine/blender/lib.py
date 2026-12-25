@@ -5,7 +5,7 @@ D = bpy.data
 FOG = dict(col=(.020, .045, .085), dens=.020)
 def reset(w=720, h=1280, spp=16):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='cycles'); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
-    c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'FAST'; c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 12; c.caustics_reflective = c.caustics_refractive = False
+    c.samples = spp; c.use_adaptive_sampling = True; c.use_light_tree = False; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'FAST'; c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 12; c.caustics_reflective = c.caustics_refractive = False
     s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.render.fps = 24; s.render.use_persistent_data = True; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 95
     return s
 _m = {}

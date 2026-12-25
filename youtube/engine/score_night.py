@@ -113,6 +113,9 @@ mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftc
 r0 = int((q['scare']-.03)*SR); r1 = min(n, r0+int(1.3*SR)); am_ = (1+.85*np.sign(np.sin(2*np.pi*np.cumsum(62+14*np.sin(np.arange(r1-r0)/SR*9))/SR)))[:, None]/1.4; am_ = filt(am_, 900, 'low', 1); F[r0:r1] *= am_; hit[r0:r1] *= (.45+.55*am_)
 tail = np.ones(n)[:, None]
 if 'card' in sc: tail = np.interp(tt, [sc['card']['from']+.05, sc['card']['from']+.40], [1, .16])[:, None]      # the scream gets out of the way of the closing line
+if q.get('back'):      # the scream steps aside for the first line after it, which is always the one that matters
+    nx = [t for t in sc['starts'] if t > q['scare']]
+    if nx: tail = tail*np.interp(tt, [nx[0]-.45, nx[0]-.08, nx[0]+2.2, nx[0]+3.0], [1, .16, .16, 1])[:, None]
 mix = vo+wet(vr, .9, 5200, 4)*.42+mu+F*tail*(.35+.65*duck)[:, None]*.62+A*.5+(hit+wet(hit, 2.4, 5200, 5)*.35)*tail; mix = mix[:N]; mix[-int(.12*SR):] *= np.linspace(1, 0, int(.12*SR))[:, None]
 def lufs(f): return float([l for l in subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.splitlines() if l.strip().startswith('I:')][-1].split()[1])
 G = 1.0        # plain volume + soft limiter only, so the silences stay silent

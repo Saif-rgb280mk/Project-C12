@@ -2,73 +2,103 @@
  "title": "there were two moons and then they blinked",
  "out": "TwoMoons_Part1.mp4",
  "cast": {
-  "n": "boy",
+  "n": "boy, telling it",
   "d": "dad",
-  "s": "girl"
+  "s": "little sister",
+  "c": "emergency alert"
  },
- "low": [],
+ "low": [
+  "alert"
+ ],
+ "key": [
+  "two",
+  "moons",
+  "blinked",
+  "everyone",
+  "filming",
+  "every",
+  "phone",
+  "message",
+  "looked",
+  "down",
+  "except",
+  "dad",
+  "came",
+  "dark",
+  "gently",
+  "morning",
+  "home",
+  "breakfast",
+  "turn"
+ ],
+ "say": [
+  1.0,
+  1.04,
+  1.04,
+  1,
+  0.98,
+  0.9,
+  1,
+  0.98,
+  1.0,
+  0.9,
+  1
+ ],
  "lines": [
   [
    "two",
    "n",
-   "If you ever see two moons, don't look up. Last night, my whole town did."
+   "There were two moons last night. And then they blinked."
   ],
   [
    "film",
    "n",
-   "Everybody ran outside to film them."
-  ],
-  [
-   "blink",
-   "n",
-   "Then both of the moons blinked."
+   "Everyone on our street was outside, filming them."
   ],
   [
    "phone",
    "n",
-   "Every phone got the same warning. Do not let it see your eyes."
+   "Then every phone lit up with the same message."
+  ],
+  [
+   "alert",
+   "c",
+   "Do not let it see your eyes."
   ],
   [
    "down",
    "n",
-   "So everybody looked down. Except my dad."
+   "So I looked down. We all looked down."
+  ],
+  [
+   "except",
+   "n",
+   "Except my dad."
+  ],
+  [
+   "him",
+   "d",
+   "Oh, buddy. It's looking right at me."
   ],
   [
    "take",
    "n",
-   "And something came down from the sky, and very gently, picked him up."
+   "Something came down out of the dark. And it picked him up. Gently. Like it didn't want to wake him."
   ],
   [
    "home",
    "n",
-   "The next morning, he was back home, making pancakes."
+   "In the morning, he was home, making breakfast."
   ],
   [
-   "eyes",
+   "turn",
    "n",
-   "But his eyes were two little moons."
+   "He wouldn't turn around."
   ],
   [
-   "sub",
-   "n",
-   "Subscribe for part two. And do not look up."
+   "ask",
+   "d",
+   "Did you look up?"
   ]
- ],
- "starts": [
-  0.05,
-  3.73,
-  5.63,
-  7.64,
-  10.66,
-  13.08,
-  16.55,
-  18.98,
-  22.22
- ],
- "card": {
-  "from": 21.97,
-  "press": 1.15,
-  "big": "FOR PART 2",
-  "like": "LIKE if you'd look up"
- }
+ ]
 }

@@ -1,80 +1,102 @@
 {
- "title": "my dad has not blinked since tuesday",
+ "title": "my dad has not blinked since he got back",
  "out": "TwoMoons_Part2.mp4",
  "cast": {
-  "n": "boy",
+  "n": "boy, telling it",
   "d": "dad",
-  "s": "girl"
+  "s": "little sister",
+  "c": "emergency alert"
  },
  "low": [],
+ "key": [
+  "dad",
+  "blinked",
+  "once",
+  "dinner",
+  "watched",
+  "outside",
+  "smiling",
+  "sky",
+  "everyone",
+  "taken",
+  "same",
+  "time",
+  "dark",
+  "glasses",
+  "eyes",
+  "walked",
+  "past",
+  "nobody",
+  "stopped"
+ ],
+ "say": [
+  1.0,
+  1.02,
+  0.98,
+  1.02,
+  0.98,
+  1,
+  1.02,
+  0.96,
+  0.9,
+  1,
+  1
+ ],
  "lines": [
   [
    "back",
    "n",
-   "My dad came back last night. But he hasn't blinked once."
+   "My dad has been home for two days. He hasn't blinked once."
   ],
   [
    "dinner",
    "n",
-   "At dinner, he didn't eat. He just watched me. For three hours."
+   "He doesn't eat dinner. He just watches me not eat mine."
   ],
   [
    "yard",
    "n",
-   "He just stands outside, smiling at the sky."
+   "Then he goes outside, and smiles at the sky."
   ],
   [
    "street",
    "n",
-   "And he's not the only one. My whole street came back like that."
+   "Last night, everyone it had taken came and stood with him."
+  ],
+  [
+   "turned",
+   "n",
+   "And they all turned around at the same time."
   ],
   [
    "sis",
    "s",
-   "They're not people anymore. They're its eyes."
+   "They're not looking at us. It is."
   ],
   [
    "glass",
    "n",
-   "So I covered my eyes with dark glasses."
+   "So I put on dark glasses. If it can't see my eyes, it can't find me."
   ],
   [
    "past",
    "n",
-   "And I walked right past all of them."
+   "I walked right past them. Nobody moved."
   ],
   [
-   "name",
+   "stop",
    "n",
-   "It was working. Until my dad turned around."
+   "Then my dad stopped smiling."
   ],
   [
    "off",
    "d",
-   "Take those off, buddy. It wants to see you."
+   "Take those off, buddy."
   ],
   [
-   "sub",
-   "n",
-   "Subscribe for part three. And keep your eyes closed."
+   "see",
+   "d",
+   "It can't see."
   ]
- ],
- "starts": [
-  0.05,
-  2.83,
-  5.85,
-  7.99,
-  11.01,
-  13.17,
-  15.15,
-  16.7,
-  19.0,
-  22.81
- ],
- "card": {
-  "from": 22.56,
-  "press": 1.15,
-  "big": "FOR PART 3",
-  "like": "LIKE if you'd run"
- }
+ ]
 }

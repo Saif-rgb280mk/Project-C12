@@ -2,73 +2,104 @@
  "title": "we painted eyes on and it kind of worked",
  "out": "TwoMoons_Part3.mp4",
  "cast": {
-  "n": "boy",
+  "n": "boy, telling it",
   "d": "dad",
-  "s": "girl"
+  "s": "little sister",
+  "c": "emergency alert"
  },
  "low": [],
+ "key": [
+  "sees",
+  "eyes",
+  "painted",
+  "new",
+  "worked",
+  "right",
+  "through",
+  "dad",
+  "nothing",
+  "hiding",
+  "never",
+  "blink",
+  "belong",
+  "already",
+  "taken",
+  "down",
+  "count",
+  "blinked",
+  "paint",
+  "sister",
+  "past",
+  "me"
+ ],
+ "say": [
+  1.02,
+  1.0,
+  0.96,
+  0.96,
+  0.92,
+  0.94,
+  0.86,
+  0.98,
+  0.86,
+  0.9,
+  0.86
+ ],
  "lines": [
   [
    "fake",
    "n",
-   "If it sees your real eyes, it takes you. So we painted fake ones."
+   "If it sees your eyes, it takes you. So we painted new ones."
   ],
   [
    "walk",
    "n",
-   "We walked right through them, and nobody noticed."
+   "And it worked. We walked right through them."
   ],
   [
    "dad",
    "n",
-   "Not even my dad."
+   "Dad looked straight at us. Nothing."
+  ],
+  [
+   "why",
+   "n",
+   "But the paint wasn't hiding us. Eyes that never blink belong to it."
+  ],
+  [
+   "ours",
+   "n",
+   "It thought we were already taken."
   ],
   [
    "lean",
    "n",
-   "Then the sky went dark. Because it was leaning down to check."
+   "Then it came down to count."
   ],
   [
-   "look",
+   "one",
    "n",
-   "It looked at us, one by one. We didn't even breathe."
-  ],
-  [
-   "run",
-   "n",
-   "But my sister was sweating. And her paint was starting to run."
+   "One by one."
   ],
   [
    "blink",
    "n",
-   "Then it blinked. So everybody else blinked."
+   "And it blinked. So all of them blinked."
   ],
   [
    "paint",
    "n",
-   "But paint can't blink."
+   "Paint can't blink."
   ],
   [
-   "sub",
+   "took",
    "n",
-   "Subscribe for the ending. And don't blink."
+   "It took my sister."
+  ],
+  [
+   "past",
+   "n",
+   "It reached right past me to do it."
   ]
- ],
- "starts": [
-  0.05,
-  3.75,
-  6.24,
-  7.66,
-  10.76,
-  13.33,
-  16.46,
-  18.83,
-  22.22
- ],
- "card": {
-  "from": 21.97,
-  "press": 1.15,
-  "big": "FOR THE ENDING",
-  "like": "LIKE if you'd survive"
- }
+ ]
 }
