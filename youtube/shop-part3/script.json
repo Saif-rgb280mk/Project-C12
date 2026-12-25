@@ -1,0 +1,54 @@
+{
+ "title": "im trying to get a refund on myself",
+ "out": "SelfCheckout_Part3.mp4",
+ "cast": {
+  "n": "boy",
+  "c": "teacher",
+  "w": "lady"
+ },
+ "low": [
+  "twelve"
+ ],
+ "lines": [
+  [
+   "owns",
+   "n",
+   "It scanned me. So now it owns me. Unless I get a refund."
+  ],
+  [
+   "desk",
+   "n",
+   "But the refund desk is all the way in the back. In the dark."
+  ],
+  [
+   "tags",
+   "n",
+   "On the way, I found what it bought before me."
+  ],
+  [
+   "twelve",
+   "n",
+   "Twelve name tags. All from this store."
+  ],
+  [
+   "light",
+   "n",
+   "Then I saw a light. Somebody was working at the desk."
+  ],
+  [
+   "receipt",
+   "w",
+   "Hi! Do you have your receipt?"
+  ],
+  [
+   "turn",
+   "n",
+   "I was so happy. Until she turned around."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for the ending. She had a bag on her head too."
+  ]
+ ]
+}

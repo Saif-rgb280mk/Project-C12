@@ -1,0 +1,59 @@
+{
+ "title": "so i scanned him back",
+ "out": "SelfCheckout_Part4.mp4",
+ "cast": {
+  "n": "boy",
+  "c": "teacher",
+  "w": "lady"
+ },
+ "low": [
+  "says"
+ ],
+ "lines": [
+  [
+   "none",
+   "n",
+   "No receipt, no refund. And my receipt was in its pocket."
+  ],
+  [
+   "grab",
+   "n",
+   "It grabbed my leg, and started putting me in the bag."
+  ],
+  [
+   "gun",
+   "n",
+   "But it dropped the scanner. So I scanned it back."
+  ],
+  [
+   "cust",
+   "c",
+   "One customer."
+  ],
+  [
+   "fold",
+   "n",
+   "And its own bag started to fold. Smaller, and smaller, until it was gone."
+  ],
+  [
+   "morn",
+   "n",
+   "In the morning, the store opened. Everything was normal."
+  ],
+  [
+   "new",
+   "n",
+   "My boss even gave me a new name tag."
+  ],
+  [
+   "says",
+   "n",
+   "It doesn't say Sam. It says, sold."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for the next series. And check your receipt."
+  ]
+ ]
+}

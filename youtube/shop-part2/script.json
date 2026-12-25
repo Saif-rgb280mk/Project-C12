@@ -1,0 +1,59 @@
+{
+ "title": "he brought his own bag. it's on his head",
+ "out": "SelfCheckout_Part2.mp4",
+ "cast": {
+  "n": "boy",
+  "c": "teacher",
+  "w": "lady"
+ },
+ "low": [
+  "sign"
+ ],
+ "lines": [
+  [
+   "out",
+   "c",
+   "Item removed from bagging area."
+  ],
+  [
+   "means",
+   "n",
+   "That means something just got out of the bag."
+  ],
+  [
+   "hide",
+   "n",
+   "So I ran, and hid in aisle three. Don't make a sound."
+  ],
+  [
+   "walk",
+   "n",
+   "It walks slowly. And it smells like wet paper."
+  ],
+  [
+   "sign",
+   "n",
+   "Then I saw a sign for night workers. It can only take what gets scanned."
+  ],
+  [
+   "easy",
+   "n",
+   "So I just had to stay away from the scanner."
+  ],
+  [
+   "gun",
+   "n",
+   "Then I saw what it was holding."
+  ],
+  [
+   "worker",
+   "c",
+   "One night worker."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for part three. And don't let it scan you."
+  ]
+ ]
+}

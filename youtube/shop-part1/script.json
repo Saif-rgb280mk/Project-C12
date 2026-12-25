@@ -1,10 +1,15 @@
 {
- "title": "Someone's Using Self Checkout At 3 AM 😨",
+ "title": "bro who is buying a shovel at 3am",
  "out": "SelfCheckout_Part1.mp4",
  "cast": {
   "n": "boy",
-  "c": "teacher"
+  "c": "teacher",
+  "w": "lady"
  },
+ "low": [
+  "alone",
+  "paper"
+ ],
  "lines": [
   [
    "hook",
