@@ -3,7 +3,7 @@ Truth: every night at 3:07 a new Sam walks into Aisle 4, and at 3:08 the last on
 The shovel, the tape and the name tag of Part 1 are the last Sam trying to stop the next one.  Part 4 ends on the first second of Part 1."""
 CAST = {'n': 'Sam, telling it', 'c': 'checkout machine', 'm': 'the Customer, in Sam\'s own voice', 'o': 'the last Sam'}
 PARTS = {
-1: dict(title='somebody bought a shovel. we were closed.', out='SelfCheckout_Part1.mp4', hush=1.5, punch=1, bpm=104, key='shovel closed only first tape nobody name tag sam mine still receipt aisle four lights voice', low=['closed', 'tag', 'said', 'mine'], high=['receipt'], lines=[
+1: dict(title='who buys a shovel at 3am. WE ARE CLOSED', out='SelfCheckout_Part1.mp4', hush=1.5, punch=1, bpm=104, key='shovel closed only first tape nobody name tag sam mine still receipt aisle four lights voice', low=['closed', 'tag', 'said', 'mine'], high=['receipt'], lines=[
  ('hook', 'n', 'Somebody just bought a shovel at self checkout.', .35, [(60, 0), (61, .52)], {'beep': [1.32], 'say': 1.04}),
  ('closed', 'n', 'The store closed three hours ago.', .30, [(62, 0)], {'say': 1.0}),
  ('alone', 'n', "It's my first night. And I'm the only one here.", .45, [(63, 0), (64, .50)], {'say': 1.04}),
@@ -17,7 +17,7 @@ PARTS = {
  ('dark', 'n', 'The lights went out.', 1.55, [(102, 0), (103, 1.75)], {'thud': [.10, .35, .60, .85], 'scare': [1.78], 'say': 1.0}),
  ('call', 'm', 'Sam? Come here.', .50, [(104, 0)], {'breath': [.1]}),
  ('voice', 'n', 'It was using my voice.', .15, [(105, 0), (106, .55)], {'say': .86, 'riser': [.2]})]),
-2: dict(title='it called me in my own voice. so i went.', out='SelfCheckout_Part2.mp4', hush=1.3, punch=1, bpm=108, key='own voice followed longer building food name tags thousands sam unexpected turned shook begging video walking yesterday first', low=['sam'], lines=[
+2: dict(title='my own voice called me so i followed it like an idiot', out='SelfCheckout_Part2.mp4', hush=1.3, punch=1, bpm=108, key='own voice followed longer building food name tags thousands sam unexpected turned shook begging video walking yesterday first', low=['sam'], lines=[
  ('hook', 'n', "If something calls you in your own voice, don't follow it.", .45, [(70, 0)], {'say': 1.04}),
  ('went', 'n', 'I followed it.', .45, [(71, 0)], {'say': .92}),
  ('long', 'n', 'Aisle four is longer than the whole building.', .35, [(72, 0)], {'say': 1.02}),
@@ -29,7 +29,7 @@ PARTS = {
  ('ran', 'n', 'So I ran back to the register. It was playing a video.', .30, [(110, 0), (111, .52)], {'say': 1.08}),
  ('video', 'n', 'Me, walking into aisle four. Yesterday.', .50, [(112, 0)], {'riser': [.9], 'say': .94}),
  ('first', 'n', 'But this is my first night here.', .20, [(114, 0)], {'say': .86})]),
-3: dict(title='400 videos of me. i started tonight.', out='SelfCheckout_Part3.mp4', hush=1.5, punch=1, bpm=108, key='four hundred videos one night same seven eight something else sam customer itself six promised already inside', low=['welcome', 'own'], lines=[
+3: dict(title='it has 400 videos of me. this is my FIRST SHIFT', out='SelfCheckout_Part3.mp4', hush=1.5, punch=1, bpm=108, key='four hundred videos one night same seven eight something else sam customer itself six promised already inside', low=['welcome', 'own'], lines=[
  ('hook', 'n', 'This machine has four hundred videos of me.', .30, [(80, 0)], {'say': 1.04}),
  ('one', 'n', "I've worked here for one night.", .45, [(81, 0)], {'say': .94}),
  ('same', 'n', "They're all the same. At three oh seven, I walk into aisle four.", .40, [(82, 0), (83, .34)], {'say': 1.04}),
@@ -41,7 +41,7 @@ PARTS = {
  ('move', 'n', "So I closed my eyes. I promised myself I wouldn't move.", .55, [(121, 0)], {'say': 1.0, 'breath': [.8]}),
  ('open', 'n', 'And when I opened them...', 1.60, [(122, 0), (123, 2.35)], {'say': .92, 'scare': [2.38]}),
  ('inside', 'n', 'I was already inside.', .25, [(124, 0)], {'say': .84})]),
-4: dict(title='i finally saw what was under the bag', out='SelfCheckout_Part4.mp4', hush=1.6, punch=1, bpm=100, key='face paper bag me stop shovel break tape close name tag warn back thank hands three new kid see one way', low=['warn', 'thanks'], lines=[
+4: dict(title='it took the bag off. put it back on. PUT IT BACK', out='SelfCheckout_Part4.mp4', hush=1.6, punch=1, bpm=100, key='face paper bag me stop shovel break tape close name tag warn back thank hands three new kid see one way', low=['warn', 'thanks'], lines=[
  ('hook', 'n', 'The thing in aisle four is taking off its face.', .40, [(90, 0)], {'say': 1.0, 'paper': [.5, 1.2]}),
  ('paper', 'n', "It's only a paper bag. And under it...", 1.60, [(91, 0), (92, 3.55)], {'say': .96, 'scare': [3.58], 'paper': [2.2]}),
  ('me', 'n', 'was me.', .45, [], {'say': .84}),
