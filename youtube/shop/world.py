@@ -207,6 +207,16 @@ def d7(u, t): day(); put(BO, -.42, -2.2, .22); put(H, .55, -2.05, -.30); badge(F
 def d9(u, t): day(); badge(False); put(H, -1.0, -2.6, 0); eyes(H, 1, 1); k = E(.9, 1.6, u); (terror(H, .3+.5*k) if u > 1.25 else None); look(H, .30*(1-E(1.0, 1.3, u)), 0, 0); TS.scale = (1.35,)*3; TS.location = (-.90, -2.6-.165, 1.05); level(ROW[0], 1.5*(1-.8*k)); light(K1, (-1.8, -4.4, 2.2), (-1.0, -2.6, 1.2), 90, (1, .92, .8), 50); light(K2, (.4, -3.8, 1.6), (-.9, -2.6, 1.1), 34, (.9, 1, 1), 50); S['s'].view_settings.exposure = .85-.5*k; shot((-.92, -3.50, 1.08), (-.95, -4.55, 1.30), (-.90, -2.6, 1.05), (-1.0, -2.6, 1.32), E(.7, 1.5, u), 32, t, .010)
 def d8(u, t):      # he is in the packet; the customer looks in
     dim(.04, 0, 1.15); k = min(1, u/1.0)**.7; put(H, 0, 5.0, PI); badge(False); PK.location = (0, 5.1, 0); PK.scale = (1.12, 1, 1.22); terror(H, .4); look(H, -.35, 0, .03*math.sin(t*25)); cust(0, 13.2-3.2*k, -13.0, 0, 5.6, .0, .06*math.sin(t*5), .06, .25+1.1*E(.35, .95, u), t); light(K1, (-3.4, 6.2, 4.0), (0, 10.5, 2.6), 900, (1, .93, .80), 70); light(RD, (2.6, 6.0, .4), (0, 10.5, 2.4), 260, None, 70); light(K2, (-1.6, 3.0, 2.8), (0, 5, 1.2), 60, (1, .92, .8), 60); shot((0, 1.3, 2.35), (0, 1.8, 2.45), (0, 8, 1.95), (0, 8, 2.05), k, 25, t, .02)
-SH2 = {20+i: f for i, f in enumerate((b0, b1, b2, b3, b4, b5, b6, b7, b8, b9))}; SH2.update({30+i: f for i, f in enumerate((c0, c1, c2, c3, c4, c5, c6, c7, c8))}); SH2.update({40+i: f for i, f in enumerate((d0, d1, d2, d3, d4, d5, d6, d7, d8, d9))})
+PHS = mat('phscr', (.55, .75, 1), emit=2.2, fog=False); PHN = empty(FAR, H['head']); box((.07, .13, .36), (0, 0, 0), drk, PHN, .015); box((.055, .012, .28), (0, -.068, 0), PHS, PHN, .005)
+def ph_(on): PHN.location = (-.285, -.17, .20) if on else (0, -500, 0); PHN.rotation_euler = (.15, 0, .25)
+def a15(u, t, near=0):      # on the phone to the boss, with the register busy behind him
+    shop(.45); badge(True); ph_(True); put(H, -.55, -3.0, .12); hold(H, 'R', 1.62, .02, -.72); look(H, .02, .05*math.sin(t*3), .10); eyes(H, 1.06, 1.06); bags(.7+.3*math.sin(t*3), t, .2)
+    if near: terror(H, .10+.30*E(.8, 1.4, u)); look(H, .02, .03*math.sin(t*23), .10-.5*E(1.3, 1.7, u))
+    light(K1, (-1.6, -4.8, 2.0), (-.55, -3.0, 1.5), 75, (1, .92, .80), 50); light(RD, (.6, -1.6, 1.2), (-.4, -3.0, 1.5), 30, None, 60); light(RM, (1.4, -1.0, 2.8), (-.5, -3.0, 1.6), 120, (.45, .80, 1), 60)
+    k = E(0, 1.6, u); shot((-.45, -5.3+.35*near, 1.50), (-.52, -4.95+.35*near, 1.55), (-.50, -3.0, 1.42), (-.56, -3.0, 1.48), k, 30, t, .012)
+def a16(u, t): a15(u, t, 1)
+_s2 = shop
+def shop(*a, **k): _s2(*a, **k); ph_(False)
+SH2 = {15: a15, 16: a16}; SH2.update({20+i: f for i, f in enumerate((b0, b1, b2, b3, b4, b5, b6, b7, b8, b9))}); SH2.update({30+i: f for i, f in enumerate((c0, c1, c2, c3, c4, c5, c6, c7, c8))}); SH2.update({40+i: f for i, f in enumerate((d0, d1, d2, d3, d4, d5, d6, d7, d8, d9))})
 SH = dict(enumerate((a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14)))
 SH.update(SH2); go(SH)

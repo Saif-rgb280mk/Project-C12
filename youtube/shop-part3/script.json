@@ -4,7 +4,9 @@
  "cast": {
   "n": "boy",
   "c": "teacher",
-  "w": "lady"
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
  },
  "low": [
   "twelve"
@@ -13,62 +15,62 @@
   [
    "owns",
    "n",
-   "It scanned me. So now it owns me. Unless I get a refund."
+   "The monster scanned me. So now it owns me, unless I get a refund."
   ],
   [
    "price",
    "n",
-   "Four ninety nine. I thought I was worth more than that."
+   "It only paid four ninety nine for me. That's kind of rude."
   ],
   [
    "desk",
    "n",
-   "But the refund desk is all the way in the back. In the dark."
+   "The refund desk is way in the back. Where all the lights are broken."
   ],
   [
    "tags",
    "n",
-   "On the way, I found what it bought before me."
+   "On the way, I found the other workers' name tags."
   ],
   [
    "twelve",
    "n",
-   "Twelve name tags. All from this store."
+   "There were twelve. None of them ever got out."
   ],
   [
    "light",
    "n",
-   "Then I saw a light. Somebody was working at the desk."
+   "But then I saw a real person, working at the refund desk!"
   ],
   [
    "receipt",
    "w",
-   "Hi! Do you have your receipt?"
+   "Hi, sweetie! Do you have your receipt?"
   ],
   [
    "turn",
    "n",
-   "I was so happy. Until she turned around."
+   "I was finally safe. Then she turned around."
   ],
   [
    "sub",
    "n",
-   "Subscribe for the ending. She had a bag on her head too."
+   "Subscribe for the ending! She's one of them."
   ]
  ],
  "starts": [
   0.05,
-  3.08,
-  5.71,
-  8.92,
-  11.15,
-  13.3,
-  15.92,
-  17.77,
-  21.45
+  3.49,
+  6.93,
+  10.46,
+  13.11,
+  15.39,
+  18.57,
+  20.99,
+  24.94
  ],
  "card": {
-  "from": 21.2,
+  "from": 24.69,
   "press": 1.15,
   "big": "FOR THE ENDING",
   "like": "LIKE if you'd run"

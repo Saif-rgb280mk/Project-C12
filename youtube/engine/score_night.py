@@ -78,6 +78,7 @@ rms = lambda x, a, b: np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
 vo = bus(); vr = bus()
 for i, (b, who, _) in enumerate(sc['lines']):
     x, sr = sf.read(ep/'voice'/f'{i:02d}.wav', dtype='float32'); x = resample_poly(x, SR, sr); x = filt(x, 75, 'high'); x = x+.35*filt(x, 160, 'low')+.30*filt(x, 3500, 'high'); a = np.abs(x); k = int(.012*SR); lv = np.sqrt(fftconvolve(x*x, np.ones(k)/k, 'same').clip(1e-9)); x = x*np.minimum(1, (lv/.09)**-.55*1.0); x = x/np.sqrt((x[a > .02]**2).mean())*.13
+    if who == 'm': x = x+.6*filt(x, 1300, 'high'); x = x/np.sqrt((x[np.abs(x) > .02]**2).mean())*.215      # a monster has to be understood over everything
     if b == 'sub': k = int(.35*SR); lv = np.sqrt(fftconvolve(x*x, np.ones(k)/k, 'same').clip(1e-9)); x = x*np.clip(.15/lv, .5, 5)*np.clip(lv/.012, 0, 1)      # even level for the closing line
     put(vo, x, sc['starts'][i]); put(vr, x, sc['starts'][i], .45 if who == 'h' else .28)
     if who == 'h': y = x[::-1]; r = wet(np.stack([y, y], 1), 1.4, 3000)[::-1]; put(vr, r, sc['starts'][i], .16)       # reversed whisper swelling into her words
@@ -100,7 +101,7 @@ if q['scare']-stop > .8: slide(stop, q['scare']-.12, 900, 2100, .06, 0, to=fx)  
 music = music+(dr_+wet(dr_, 3.0, 3400, 8)*.6)*dread*rms(music, 1, stop)/max(1e-6, rms(dr_, 1, stop))*.75
 cutm = np.ones(n); cutm[int(stop*SR):] = 0; cutm = np.convolve(cutm, np.ones(1200)/1200, 'same')
 am = np.interp(tt, [p[0] for p in q['amb']], [p[1] for p in q['amb']])
-music *= .165/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
+music *= .138/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
 mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftconvolve((mu**2).mean(1), np.ones(24000)/24000, 'same').clip(1e-9)); mu *= np.minimum(1, (e/.115)**-.7)[:, None]; F = fx+wet(fx, 2.2, 4200, 3)*.45; A = amb*(am*(.6+.4*duck))[:, None]
 # roughness: screams and alarms flutter 30-150 times a second, which the brain's fear centre picks up (Arnal et al. 2015), so the scare does too
 r0 = int((q['scare']-.03)*SR); r1 = min(n, r0+int(1.3*SR)); am_ = (1+.85*np.sign(np.sin(2*np.pi*np.cumsum(62+14*np.sin(np.arange(r1-r0)/SR*9))/SR)))[:, None]/1.4; am_ = filt(am_, 900, 'low', 1); F[r0:r1] *= am_; hit[r0:r1] *= (.45+.55*am_)

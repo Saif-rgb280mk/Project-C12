@@ -4,7 +4,9 @@
  "cast": {
   "n": "boy",
   "c": "teacher",
-  "w": "lady"
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
  },
  "low": [
   "says"
@@ -13,17 +15,22 @@
   [
    "none",
    "n",
-   "No receipt, no refund. And my receipt was in its pocket."
+   "I need my receipt to get free. And the monster has it."
+  ],
+  [
+   "mine",
+   "m",
+   "You belong to me."
   ],
   [
    "grab",
    "n",
-   "It grabbed my leg, and started putting me in the bag."
+   "It grabbed me, and started stuffing me into a bag!"
   ],
   [
    "gun",
    "n",
-   "But it dropped the scanner. So I scanned it back."
+   "But it dropped the scanner. So I scanned the monster!"
   ],
   [
    "cust",
@@ -33,12 +40,12 @@
   [
    "fold",
    "n",
-   "And its own bag started to fold. Smaller, and smaller, until it was gone."
+   "Now I owned it. And its own bag swallowed it, until it was gone."
   ],
   [
    "morn",
    "n",
-   "In the morning, the store opened. Everything was normal."
+   "In the morning, the store opened, and everything was normal."
   ],
   [
    "new",
@@ -48,27 +55,28 @@
   [
    "says",
    "n",
-   "It doesn't say Sam. It says, sold."
+   "But it doesn't say Sam. It says, sold."
   ],
   [
    "sub",
    "n",
-   "Subscribe for the next series. And check your receipt."
+   "Subscribe for the next series! And check your receipt."
   ]
  ],
  "starts": [
   0.05,
-  3.2,
-  5.64,
-  8.0,
-  9.37,
-  13.54,
-  16.54,
-  18.76,
-  22.28
+  2.99,
+  5.13,
+  7.61,
+  10.28,
+  11.56,
+  14.95,
+  17.99,
+  20.39,
+  24.1
  ],
  "card": {
-  "from": 22.03,
+  "from": 23.85,
   "press": 1.15,
   "big": "FOR A NEW SERIES",
   "like": "LIKE for Sam"

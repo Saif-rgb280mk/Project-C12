@@ -4,10 +4,12 @@
  "cast": {
   "n": "boy",
   "c": "teacher",
-  "w": "lady"
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
  },
  "low": [
-  "sign"
+  "rule"
  ],
  "lines": [
   [
@@ -18,37 +20,37 @@
   [
    "means",
    "n",
-   "That means something just got out of the bag."
+   "That means a monster just climbed out of the grocery bag."
   ],
   [
    "hide",
    "n",
-   "So I ran, and hid behind aisle one. Don't make a sound."
+   "I ran, and hid behind aisle one. Shh. Don't make a sound."
   ],
   [
    "check",
    "n",
-   "First it checked aisle three. Then, aisle two."
+   "It checked aisle three. Then, aisle two."
   ],
   [
-   "walk",
-   "n",
-   "It walks slowly. And it smells like wet paper."
+   "where",
+   "m",
+   "Sam. Where are you?"
   ],
   [
-   "sign",
+   "rule",
    "n",
-   "Then I saw a sign for night workers. It can only take what gets scanned."
+   "Remember the rule. It can't take me, unless it scans me."
   ],
   [
    "easy",
    "n",
-   "So I just had to stay away from the scanner."
+   "So if I stay away from the checkout, I should be safe. Right?"
   ],
   [
    "gun",
    "n",
-   "Then I saw what it was holding."
+   "Wrong. It brought a scanner with it."
   ],
   [
    "worker",
@@ -58,23 +60,23 @@
   [
    "sub",
    "n",
-   "Subscribe for part three. And don't let it scan you."
+   "Subscribe for part three! And don't let it scan you."
   ]
  ],
  "starts": [
   0.05,
-  2.36,
-  4.36,
-  7.55,
-  10.22,
-  12.86,
-  16.7,
-  18.84,
-  20.52,
-  23.24
+  1.96,
+  4.87,
+  8.66,
+  10.92,
+  13.17,
+  15.98,
+  19.29,
+  21.32,
+  24.03
  ],
  "card": {
-  "from": 22.99,
+  "from": 23.78,
   "press": 1.15,
   "big": "FOR PART 3",
   "like": "LIKE if you'd hide"

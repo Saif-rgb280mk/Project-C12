@@ -4,7 +4,9 @@
  "cast": {
   "n": "boy",
   "c": "teacher",
-  "w": "lady"
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
  },
  "low": [
   "alone",
@@ -14,17 +16,12 @@
   [
    "hook",
    "n",
-   "Someone is using self checkout. We closed three hours ago."
+   "It's three A.M. The store is closed. So who is using self checkout?"
   ],
   [
    "alone",
    "n",
-   "I work nights. I work alone."
-  ],
-  [
-   "four",
-   "n",
-   "Register four just turned on."
+   "I'm Sam. I work here at night, all alone."
   ],
   [
    "shovel",
@@ -39,12 +36,17 @@
   [
    "nobody",
    "n",
-   "Nobody was standing there."
+   "There's nobody there. But the bags are filling up by themselves!"
   ],
   [
-   "bags",
+   "call",
    "n",
-   "But the bags were filling up."
+   "So I called my boss."
+  ],
+  [
+   "rule",
+   "b",
+   "Sam, get out of there! If it scans you, it keeps you!"
   ],
   [
    "tag",
@@ -54,52 +56,46 @@
   [
    "gone",
    "n",
-   "I touched my shirt. Mine was gone."
+   "Wait. That's MY name tag."
   ],
   [
    "paper",
    "n",
-   "The receipt printed. It said, one item left."
+   "Then the receipt printed. One item left. And it's me."
   ],
   [
    "dark",
    "n",
-   "Then every light went out, except the red scanner."
+   "The lights went out. And something stood up behind the register."
   ],
   [
-   "chest",
-   "n",
-   "It was pointing at my chest."
-  ],
-  [
-   "place",
-   "c",
-   "Please place the item in the"
+   "found",
+   "m",
+   "You are the last item."
   ],
   [
    "sub",
    "n",
-   "Subscribe for part two."
+   "Subscribe for part two!"
   ]
  ],
  "starts": [
   0.05,
-  3.2,
-  4.76,
-  6.76,
-  8.17,
-  9.39,
-  10.76,
-  12.82,
-  14.3,
-  16.31,
-  18.82,
-  21.28,
-  22.97,
-  26.22
+  3.27,
+  5.57,
+  6.63,
+  7.98,
+  11.27,
+  12.77,
+  16.11,
+  17.45,
+  19.23,
+  22.09,
+  25.31,
+  29.15
  ],
  "card": {
-  "from": 25.97,
+  "from": 28.9,
   "press": 1.15,
   "big": "FOR PART 2",
   "like": "LIKE if you'd run"
