@@ -1,1 +1,128 @@
-{"title": "it took the bag off. put it back on. PUT IT BACK", "out": "SelfCheckout_Part4.mp4", "cast": {"n": "Sam, telling it", "c": "checkout machine", "m": "the Customer, in Sam's own voice", "o": "the last Sam"}, "low": ["warn", "thanks"], "key": ["face", "paper", "bag", "me", "stop", "shovel", "break", "tape", "close", "name", "tag", "warn", "back", "thank", "hands", "three", "new", "kid", "see", "one", "way"], "say": [1.0, 0.96, 0.84, 1, 1.04, 1.04, 1.0, 1, 0.92, 1.0, 0.94, 1], "lines": [["hook", "n", "The thing in aisle four is taking off its face."], ["paper", "n", "It's only a paper bag. And under it..."], ["me", "n", "was me."], ["tried", "o", "I tried to stop you."], ["shovel", "n", "The shovel was to break the machine."], ["tape", "n", "The tape was to close the aisle."], ["warn", "n", "And the name tag was a warning. I never checked the back."], ["thanks", "c", "Thank you, Sam. Please take your bag."], ["hands", "n", "It was already in my hands."], ["again", "n", "Then it was three A.M. And there was a new kid across the store."], ["way", "n", "Out here, he can't see me. So there's only one way to warn him."], ["one", "c", "One shovel."]], "starts": [0.05, 3.05, 7.02, 8.38, 10.51, 12.71, 14.8, 18.3, 20.57, 23.29, 27.08, 31.25]}
+{
+ "title": "it took the bag off. put it back on. PUT IT BACK",
+ "out": "SelfCheckout_Part4.mp4",
+ "cast": {
+  "n": "Sam, telling it",
+  "c": "checkout machine",
+  "m": "the Customer, in Sam's own voice",
+  "o": "the last Sam"
+ },
+ "low": [
+  "warn",
+  "thanks"
+ ],
+ "high": [],
+ "key": [
+  "face",
+  "paper",
+  "bag",
+  "me",
+  "stop",
+  "shovel",
+  "break",
+  "tape",
+  "close",
+  "name",
+  "tag",
+  "warn",
+  "back",
+  "thank",
+  "hands",
+  "three",
+  "new",
+  "kid",
+  "see",
+  "one",
+  "way"
+ ],
+ "say": [
+  1.0,
+  0.96,
+  0.84,
+  1,
+  1.04,
+  1.04,
+  1.0,
+  1,
+  0.92,
+  1.0,
+  0.94,
+  1
+ ],
+ "lines": [
+  [
+   "hook",
+   "n",
+   "The thing in aisle four is taking off its face."
+  ],
+  [
+   "paper",
+   "n",
+   "It's only a paper bag. And under it..."
+  ],
+  [
+   "me",
+   "n",
+   "was me."
+  ],
+  [
+   "tried",
+   "o",
+   "I tried to stop you."
+  ],
+  [
+   "shovel",
+   "n",
+   "The shovel was to break the machine."
+  ],
+  [
+   "tape",
+   "n",
+   "The tape was to close the aisle."
+  ],
+  [
+   "warn",
+   "n",
+   "And the name tag was a warning. I never checked the back."
+  ],
+  [
+   "thanks",
+   "c",
+   "Thank you, Sam. Please take your bag."
+  ],
+  [
+   "hands",
+   "n",
+   "It was already in my hands."
+  ],
+  [
+   "again",
+   "n",
+   "Then it was three A.M. And there was a new kid across the store."
+  ],
+  [
+   "way",
+   "n",
+   "Out here, he can't see me. So there's only one way to warn him."
+  ],
+  [
+   "one",
+   "c",
+   "One shovel."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.05,
+  7.02,
+  8.38,
+  10.51,
+  12.71,
+  14.8,
+  18.3,
+  20.57,
+  23.29,
+  27.08,
+  31.25
+ ]
+}
