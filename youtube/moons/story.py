@@ -14,7 +14,7 @@ PARTS = {
  ('him', 'd', "Oh, buddy. It's looking right at me.", .45, [], {'breath': [.2]}),
  ('take', 'n', "Something came down out of the dark. And it picked him up. Gently. Like it didn't want to wake him.", .40, [(5, 0)], {'riser': [.3], 'crack': [2.0], 'say': .98}),
  ('home', 'n', 'In the morning, he was home, making breakfast.', .35, [(6, 0)], {'say': 1.0}),
- ('turn', 'n', "He wouldn't turn around.", 1.60, [(7, 0), (8, 2.55)], {'say': .90, 'scare': [2.58]}),
+ ('turn', 'n', "He wouldn't turn around.", 1.95, [(7, 0), (8, 2.55)], {'say': .90, 'scare': [2.58]}),
  ('ask', 'd', 'Did you look up?', .25, [], {})]),
 2: dict(title='my dad has not blinked since he got back', out='TwoMoons_Part2.mp4', hush=1.3, punch=1, bpm=100, key='dad blinked once dinner watched outside smiling sky everyone taken same time dark glasses eyes walked past nobody stopped', lines=[
  ('back', 'n', "My dad has been home for two days. He hasn't blinked once.", .40, [(10, 0)], {'say': 1.0}),
