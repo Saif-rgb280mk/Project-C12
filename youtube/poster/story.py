@@ -9,9 +9,10 @@ PARTS = {
  ('not', 'n', "But I'm not missing.", .35, [(1, 0)], {'say': .98}),
  ('date', 'n', 'It says I disappear tomorrow.', .40, [(2, 0)], {'say': .96}),
  ('hood', 'n', "And I'm wearing a red hoodie. I don't own a red hoodie.", .40, [(3, 0), (4, .50)], {'say': 1.0}),
- ('call', 'n', 'So I called the number at the bottom.', .45, [(5, 0)], {'beep': [1.9], 'say': 1.0}),
+ ('call', 'n', 'So I called the number at the bottom. It rang once.', .45, [(5, 0)], {'beep': [1.9], 'say': 1.0}),
  ('hello', 'q', 'Hello? Did you find him?', .40, [(6, 0)], {'breath': [1.4]}),
- ('mom', 'n', 'That was my mom. And she was crying.', .45, [(7, 0)], {'say': .94}),
+ ('plea', 'q', "Please. He's only ten.", .45, [(7, 0)], {'breath': [.2]}),
+ ('mom', 'n', 'That was my mom. And she was crying.', .50, [(5, 0, 3.0)], {'say': .92}),
  ('kitchen', 'n', 'But my mom was in the kitchen, making dinner.', 1.65, [(8, 0), (9, 3.95)], {'scare': [3.98], 'say': .94}),
  ('last', 'f', 'Who are you calling, sweetie?', .35, [], {})]),
 2: dict(title='i have two moms and only one of them EATS', out='MissingTomorrow_Part2.mp4', hush=1.4, punch=1, bpm=100, key='two moms phone kitchen morning clock four twelve day never seen eat red hoodie', low=['clock'], lines=[
@@ -21,6 +22,7 @@ PARTS = {
  ('clock', 'n', 'Then I looked at the clock. Four twelve.', .35, [(13, 0)], {'tap': [.4], 'say': .98}),
  ('all', 'n', "It's been four twelve all day.", .45, [(14, 0)], {'say': .94}),
  ('eat', 'n', 'And I have never seen my mom eat.', .50, [(15, 0)], {'riser': [.6], 'say': .92}),
+ ('who', 'q', 'Baby? Who is in there with you?', .45, [(12, 0, 2.2)], {'breath': [.1]}),
  ('gift', 'f', 'I got you something, sweetie.', .40, [(16, 0)], {}),
  ('red', 'n', 'It was a red hoodie.', 1.75, [(17, 0), (18, 2.85)], {'paper': [.2], 'scare': [2.88], 'say': .90}),
  ('last', 'f', "Put it on. It's almost tomorrow.", .35, [], {})]),
@@ -31,9 +33,9 @@ PARTS = {
  ('faces', 'n', 'None of them had faces.', .50, [(23, 0)], {'riser': [.2], 'say': .92}),
  ('dont', 'f', "That door isn't for you, sweetie.", .45, [(24, 0)], {}),
  ('knock', 'n', 'Then somebody knocked. From the other side.', .45, [(25, 0)], {'thud': [.9, 1.15, 1.4], 'say': .96}),
- ('me', 'w', "It's me, baby. Open it.", 1.70, [(26, 0), (27, 2.95)], {'scare': [2.98]}),
+ ('me', 'w', "It's me, baby. Open it. Before she comes back.", 1.70, [(26, 0), (27, 3.45)], {'scare': [3.48]}),
  ('last', 'n', 'They had the same voice.', .60, [(28, 0)], {'say': .86})]),
-4: dict(title='ok so i WAS the missing kid. i went home. i think.', out='MissingTomorrow_Part4.mp4', hush=1.5, punch=1, bpm=92, key='two moms door wrong never both last thing true real street thousand posters whole year home everything touch number again', lines=[
+4: dict(title='ok so i WAS the missing kid. i went home. i think.', out='MissingTomorrow_Part4.mp4', tail=1.5, hush=1.5, punch=1, bpm=92, key='two moms door wrong never both last thing true real street thousand posters whole year home everything touch number again', lines=[
  ('choose', 'n', 'Two moms. One door. If I pick wrong, I never go home.', .30, [(30, 0)], {'say': 1.04}),
  ('ask', 'n', 'So I asked them both. What was the last thing I said to you?', .35, [(30, 0, 4.2)], {'say': 1.02}),
  ('love', 'f', 'You said you love me, sweetie.', .30, [(31, 0)], {}),
@@ -44,6 +46,6 @@ PARTS = {
  ('year', 'n', "I'd been gone for a whole year. And I was finally home.", .40, [(36, 0)], {'say': .98}),
  ('ate', 'n', 'Mom made dinner. I ate everything.', .40, [(37, 0)], {'say': .96}),
  ('hers', 'n', "She didn't touch hers.", .50, [(38, 0)], {'riser': [.3], 'say': .90}),
- ('again', 'n', 'So I called the number again.', 1.55, [(39, 0), (40, 3.0)], {'beep': [1.2], 'scare': [3.03], 'say': .90}),
+ ('again', 'n', 'So I called the number again.', 1.55, [(39, 0), (40, 2.25)], {'beep': [1.2], 'scare': [2.28], 'say': .90}),
  ('last', 'w', 'Who are you calling, sweetie?', .60, [(41, 0)], {})]),
 }

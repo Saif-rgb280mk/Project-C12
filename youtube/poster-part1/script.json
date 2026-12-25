@@ -34,7 +34,8 @@
   1.0,
   1.0,
   1,
-  0.94,
+  1,
+  0.92,
   0.94,
   1
  ],
@@ -62,12 +63,17 @@
   [
    "call",
    "n",
-   "So I called the number at the bottom."
+   "So I called the number at the bottom. It rang once."
   ],
   [
    "hello",
    "q",
    "Hello? Did you find him?"
+  ],
+  [
+   "plea",
+   "q",
+   "Please. He's only ten."
   ],
   [
    "mom",
@@ -84,16 +90,5 @@
    "f",
    "Who are you calling, sweetie?"
   ]
- ],
- "starts": [
-  0.05,
-  2.6,
-  4.2,
-  6.59,
-  9.91,
-  12.21,
-  14.13,
-  16.63,
-  20.88
  ]
 }

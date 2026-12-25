@@ -35,6 +35,7 @@
   0.94,
   0.92,
   1,
+  1,
   0.9,
   1
  ],
@@ -68,6 +69,11 @@
    "eat",
    "n",
    "And I have never seen my mom eat."
+  ],
+  [
+   "who",
+   "q",
+   "Baby? Who is in there with you?"
   ],
   [
    "gift",
