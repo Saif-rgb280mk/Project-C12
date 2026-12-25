@@ -23,7 +23,12 @@
   [
    "hide",
    "n",
-   "So I ran, and hid in aisle three. Don't make a sound."
+   "So I ran, and hid behind aisle one. Don't make a sound."
+  ],
+  [
+   "check",
+   "n",
+   "First it checked aisle three. Then, aisle two."
   ],
   [
    "walk",
@@ -55,5 +60,23 @@
    "n",
    "Subscribe for part three. And don't let it scan you."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  2.36,
+  4.36,
+  7.55,
+  10.22,
+  12.86,
+  16.7,
+  18.84,
+  20.52,
+  23.24
+ ],
+ "card": {
+  "from": 22.99,
+  "press": 1.15,
+  "big": "FOR PART 3",
+  "like": "LIKE if you'd hide"
+ }
 }

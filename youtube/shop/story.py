@@ -19,7 +19,8 @@ PARTS = {
 2: dict(title="he brought his own bag. it's on his head", out='SelfCheckout_Part2.mp4', low=['sign'], scare=28, hush=1.3, punch=1, card=dict(big='FOR PART 3', like="LIKE if you'd hide"), lines=[
  ('out', 'c', 'Item removed from bagging area.', .20, [(20, 0)], {'beep': [-.02]}),
  ('means', 'n', 'That means something just got out of the bag.', .25, [(21, 0)]),
- ('hide', 'n', "So I ran, and hid in aisle three. Don't make a sound.", .25, [(22, 0), (23, .55)]),
+ ('hide', 'n', "So I ran, and hid behind aisle one. Don't make a sound.", .30, [(22, 0), (23, .55)]),
+ ('check', 'n', 'First it checked aisle three. Then, aisle two.', .45, [(29, 0)], {'thud': [.5, 1.7]}),
  ('walk', 'n', 'It walks slowly. And it smells like wet paper.', .30, [(24, 0)]),
  ('sign', 'n', 'Then I saw a sign for night workers. It can only take what gets scanned.', .25, [(25, 0)]),
  ('easy', 'n', 'So I just had to stay away from the scanner.', .30, [(23, 0, 3.0)]),
@@ -27,7 +28,8 @@ PARTS = {
  ('worker', 'c', 'One night worker.', .40, [(27, -.28)], {'beep': [-.22]}),
  ('sub', 'n', "Subscribe for part three. And don't let it scan you.", 0)]),
 3: dict(title='im trying to get a refund on myself', out='SelfCheckout_Part3.mp4', low=['twelve'], scare=38, hush=1.3, punch=1, card=dict(big='FOR THE ENDING', like="LIKE if you'd run"), lines=[
- ('owns', 'n', 'It scanned me. So now it owns me. Unless I get a refund.', .20, [(30, 0), (31, .55)]),
+ ('owns', 'n', 'It scanned me. So now it owns me. Unless I get a refund.', .25, [(30, 0)]),
+ ('price', 'n', 'Four ninety nine. I thought I was worth more than that.', .35, [(31, 0)]),
  ('desk', 'n', 'But the refund desk is all the way in the back. In the dark.', .25, [(32, 0)]),
  ('tags', 'n', 'On the way, I found what it bought before me.', .30, [(33, 0)]),
  ('twelve', 'n', 'Twelve name tags. All from this store.', .35, [(34, 0)]),
@@ -41,7 +43,7 @@ PARTS = {
  ('gun', 'n', 'But it dropped the scanner. So I scanned it back.', .35, [(42, 0), (43, .55)]),
  ('cust', 'c', 'One customer.', .40, [(44, -.28)], {'beep': [-.22]}),
  ('fold', 'n', 'And its own bag started to fold. Smaller, and smaller, until it was gone.', .30, [(45, 0)]),
- ('morn', 'n', 'In the morning, the store opened. Everything was normal.', .25, [(46, 0)]),
+ ('morn', 'n', 'In the morning, the store opened. Everything was normal.', .45, [(46, 0)]),
  ('new', 'n', 'My boss even gave me a new name tag.', .35, [(47, 0)]),
  ('says', 'n', "It doesn't say Sam. It says, sold.", .55, [(49, 0)]),
  ('sub', 'n', 'Subscribe for the next series. And check your receipt.', 0)]),

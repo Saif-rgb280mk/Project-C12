@@ -16,6 +16,11 @@
    "It scanned me. So now it owns me. Unless I get a refund."
   ],
   [
+   "price",
+   "n",
+   "Four ninety nine. I thought I was worth more than that."
+  ],
+  [
    "desk",
    "n",
    "But the refund desk is all the way in the back. In the dark."
@@ -50,5 +55,22 @@
    "n",
    "Subscribe for the ending. She had a bag on her head too."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  3.08,
+  5.71,
+  8.92,
+  11.15,
+  13.3,
+  15.92,
+  17.77,
+  21.45
+ ],
+ "card": {
+  "from": 21.2,
+  "press": 1.15,
+  "big": "FOR THE ENDING",
+  "like": "LIKE if you'd run"
+ }
 }

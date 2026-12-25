@@ -55,5 +55,22 @@
    "n",
    "Subscribe for the next series. And check your receipt."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  3.2,
+  5.64,
+  8.0,
+  9.37,
+  13.54,
+  16.54,
+  18.76,
+  22.28
+ ],
+ "card": {
+  "from": 22.03,
+  "press": 1.15,
+  "big": "FOR A NEW SERIES",
+  "like": "LIKE for Sam"
+ }
 }
