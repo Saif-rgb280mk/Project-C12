@@ -1,11 +1,42 @@
 {
- "title": "it came to pick me up from school",
+ "title": "it came to pick me up from school. i do not have a parent that TALL",
  "out": "ItCountsUs_Part4.mp4",
  "cast": {
-  "n": "boy",
+  "n": "boy, telling it",
   "t": "teacher",
-  "m": "girl"
+  "g": "Maya",
+  "m": "the Counter"
  },
+ "low": [],
+ "high": [],
+ "key": [
+  "take",
+  "home",
+  "everybody",
+  "again",
+  "ten",
+  "long",
+  "waved",
+  "closed",
+  "breathed",
+  "cloud",
+  "every",
+  "outside",
+  "never",
+  "reflection"
+ ],
+ "say": [
+  1.04,
+  1.02,
+  1,
+  0.98,
+  0.96,
+  0.96,
+  0.98,
+  1,
+  0.9,
+  0.84
+ ],
  "lines": [
   [
    "home",
@@ -19,18 +50,18 @@
   ],
   [
    "ours",
-   "m",
+   "g",
    "He's ours! Count again!"
   ],
   [
    "again",
    "n",
-   "So it did. One. Two. Three. All the way to ten."
+   "So it counted again. All the way to ten."
   ],
   [
    "wave",
    "n",
-   "It looked at me for a long time. Then it waved goodbye, and closed the roof."
+   "It looked at me for a long time. Then it waved, and closed the roof."
   ],
   [
    "cloud",
@@ -38,14 +69,24 @@
    "The next day, I breathed on the window. And I made a cloud."
   ],
   [
-   "eleven",
+   "all",
    "n",
-   "So Maya counted all ten of our clouds. And she got eleven."
+   "Ten kids. Ten clouds. Maya counted every one."
   ],
   [
-   "sub",
+   "eleven",
+   "g",
+   "Eleven."
+  ],
+  [
+   "out",
    "n",
-   "Subscribe for the next series. And check your windows."
+   "The last one was on the outside."
+  ],
+  [
+   "last",
+   "n",
+   "That was never my reflection."
   ]
  ]
 }

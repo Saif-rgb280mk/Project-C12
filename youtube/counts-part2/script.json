@@ -1,31 +1,59 @@
 {
- "title": "one kid in my class does not breathe",
+ "title": "one kid in my class does not breathe and i have a bad feeling",
  "out": "ItCountsUs_Part2.mp4",
  "cast": {
-  "n": "boy",
+  "n": "boy, telling it",
   "t": "teacher",
-  "m": "girl"
+  "g": "Maya",
+  "m": "the Counter"
  },
+ "low": [],
+ "high": [],
+ "key": [
+  "real",
+  "nobody",
+  "remember",
+  "lying",
+  "cold",
+  "window",
+  "cloud",
+  "clouds",
+  "turn",
+  "hard",
+  "nothing",
+  "smiling"
+ ],
+ "say": [
+  1.02,
+  1,
+  1,
+  1.0,
+  0.94,
+  0.96,
+  1,
+  0.92,
+  0.82
+ ],
  "lines": [
   [
    "fake",
    "n",
-   "Somebody in my class isn't real. And we all remember each other."
+   "One kid in my class isn't real. And nobody knows which one."
   ],
   [
    "take",
    "t",
-   "Tomorrow, it's going to take the extra one."
+   "Tomorrow, it takes the extra one."
   ],
   [
    "maya",
-   "m",
+   "g",
    "Fake things can't breathe."
   ],
   [
    "glass",
    "n",
-   "So we all breathed on the cold window. One cloud. Two clouds. Three."
+   "So we lined up, and breathed on the cold window. One cloud. Two clouds. Three."
   ],
   [
    "turn",
@@ -35,17 +63,22 @@
   [
    "hard",
    "n",
-   "I breathed as hard as I could. And there was nothing."
+   "I breathed as hard as I could. Nothing."
+  ],
+  [
+   "again",
+   "g",
+   "Do it again."
   ],
   [
    "refl",
    "n",
-   "But my reflection was smiling."
+   "I looked at the glass. And my reflection was smiling."
   ],
   [
-   "sub",
+   "last",
    "n",
-   "Subscribe for part three. And go breathe on a window."
+   "I wasn't."
   ]
  ]
 }

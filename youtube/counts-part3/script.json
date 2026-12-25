@@ -1,16 +1,50 @@
 {
- "title": "turns out i am the extra kid",
+ "title": "great news. i am the extra kid",
  "out": "ItCountsUs_Part3.mp4",
  "cast": {
-  "n": "boy",
+  "n": "boy, telling it",
   "t": "teacher",
-  "m": "girl"
+  "g": "Maya",
+  "m": "the Counter"
  },
+ "low": [
+  "photo"
+ ],
+ "high": [],
+ "key": [
+  "extra",
+  "nobody",
+  "photo",
+  "empty",
+  "chair",
+  "mom",
+  "face",
+  "early",
+  "roof",
+  "stopped",
+  "take",
+  "patted",
+  "never",
+  "counting",
+  "looking",
+  "kid"
+ ],
+ "say": [
+  1.0,
+  0.98,
+  0.94,
+  1.0,
+  1,
+  0.94,
+  0.92,
+  0.92,
+  1
+ ],
  "lines": [
   [
    "me",
    "n",
-   "I'm the extra kid. And nobody knows, except me."
+   "It's me. I'm the extra kid. And I can't tell anybody."
   ],
   [
    "photo",
@@ -20,7 +54,7 @@
   [
    "mom",
    "n",
-   "I tried to remember my mom's face. But she doesn't have one."
+   "I tried to picture my mom. She doesn't have a face."
   ],
   [
    "early",
@@ -29,23 +63,28 @@
   ],
   [
    "count",
-   "n",
+   "m",
    "Seven. Eight. Nine."
   ],
   [
    "stop",
    "n",
-   "And it stopped, right on me."
+   "And it stopped, right above me. I waited for it to take me."
   ],
   [
    "pat",
    "n",
-   "But it didn't take me. It patted my head. It was looking for its own kid."
+   "It patted my head."
   ],
   [
-   "sub",
+   "why",
    "n",
-   "Subscribe for the ending. It finally found me."
+   "It was never counting us. It was looking for its kid."
+  ],
+  [
+   "last",
+   "m",
+   "Found you."
   ]
  ]
 }
