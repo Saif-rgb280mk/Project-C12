@@ -26,7 +26,7 @@ PARTS = {
  ('gift', 'f', 'I got you something, sweetie.', .40, [(16, 0)], {}),
  ('red', 'n', 'It was a red hoodie.', 1.75, [(17, 0), (18, 2.85)], {'paper': [.2], 'scare': [2.88], 'say': .90}),
  ('last', 'f', "Put it on. It's almost tomorrow.", .35, [], {})]),
-3: dict(title='my real mom is calling from UNDER MY FLOOR', out='MissingTomorrow_Part3.mp4', hush=1.5, punch=1, bpm=104, key='real ringing under floor basement door neighbors facing house none faces knocked other side same voice', lines=[
+3: dict(title='my real mom is calling from UNDER MY FLOOR', out='MissingTomorrow_Part3.mp4', tail=1.2, hush=1.5, punch=1, bpm=104, key='real ringing under floor basement door neighbors facing house none faces knocked other side same voice', lines=[
  ('ring', 'n', 'I called my real mom back. And I heard it ringing under my floor.', .45, [(20, 0)], {'beep': [2.0], 'say': 1.0}),
  ('base', 'n', "We don't have a basement. But there was a door.", .40, [(21, 0)], {'crack': [2.2], 'say': .98}),
  ('neigh', 'n', 'I looked outside for help. All my neighbors were facing my house.', .30, [(22, 0)], {'say': 1.02}),
