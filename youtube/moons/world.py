@@ -54,7 +54,7 @@ box((7, .1, 6), (-.5, 5.2, 2), mat('dawn', (.95, .62, .42), emit=1.3, fog=False)
 def crowd(n, face, rows, moon=False, t=0):
     for i, p in enumerate(CR[:n]): x, y = rows[i]; put(p, x, y, face+(.10*math.sin(i*2.1))); moon_on(p, 1 if moon else 0)
 ROW = [(-1.35, 3.2), (1.25, 2.9), (-2.4, 5.2), (2.5, 5.0), (-.4, 6.4), (1.0, 7.6), (-2.0, 8.6), (2.4, 9.0)]
-def reset(): glasses('H', 0); glasses('S', 0); phones(0); town(); thing(*FAR, 1); T.location = FAR
+def reset(): drips(0); glasses('H', 0); glasses('S', 0); phones(0); town(); thing(*FAR, 1); T.location = FAR
 def far(z=30, **k): thing(0, 82, z, 32, **k)
 # ------------------------------------------------ PART 1
 def a0(u, t): reset(); far(31, body=False); moonlight(); shot((-.6, -9, 1.3), (-.3, -7.0, 1.5), (0, 40, 15.5), (0, 40, 17.5), E(0, 2.4, u), 27, t, .02)
@@ -76,6 +76,11 @@ def kitchen(e=1): S['s'].view_settings.exposure = 1.5; light(RM, (KX-2.4, 4.8, 3
 def a6(u, t): reset(); kitchen(); put(DAD, KX+.75, 1.45, PI); hold(DAD, 'R', .95+.05*math.sin(t*5), .0, -.55); put(H, KX-.35, -1.25, PI); H['root'].location.z = .10; shot((KX-.05, -2.62, 1.75), (KX+.05, -2.45, 1.70), (KX+.18, 1.2, 1.10), (KX+.30, 1.2, 1.18), u/2.4, 25, t, .01)
 def a7(u, t): reset(); kitchen(.75); r = E(.7, 1.9, u); put(DAD, KX+.75, 1.35, PI*(1-r)); moon_on(DAD, 1); look(DAD, .04, .10*r); smile(DAD, 1.25); shot((KX+.50, -1.0, 1.55), (KX+.62, -.35, 1.58), (KX+.72, 1.3, 1.45), (KX+.74, 1.3, 1.52), E(0, 2, u), 38, t, .01)
 def a8(u, t): reset(); S['s'].view_settings.exposure = 1.1; k = min(1, u/.7)**.6; put(DAD, KX+.75, .9, 0); moon_on(DAD, 1.25+.2*k); look(DAD, .05, .16+.04*math.sin(t*41), .04*math.sin(t*53)); grin(DAD, 1+.10*k); light(K1, (KX+.4, -.8, .7), (KX+.75, .9, 1.5), 34, (.80, .88, 1), 60); light(K2, (KX+2, 0, 2.5), (KX+.75, .9, 1.5), 12, (1, .7, .4), 60); shot((KX+.70, -1.1, 1.46), (KX+.73, -.30, 1.52), (KX+.75, .9, 1.50), (KX+.75, .9, 1.51), k, 36, t, .04)
+def a9(u, t):      # everybody looking up, two moons in every eye
+    reset(); crowd(8, 0, ROW); put(DAD, .15, 2.0, 0); put(H, -.75, 1.35, 0); k = E(.1, .9, u)
+    for i, p in enumerate(CR+[DAD, H]): look(p, -.50*E(.03*i, .5+.03*i, u), .02*math.sin(t*2+i))
+    for p in CR+[DAD]: moon_on(p, .8*k)
+    eyes(H, 1.1, 1.1); front(0, 2.2, 1.5, 150); light(RM, (0, -14, 16), (0, 3, 1), 9000, (1, .90, .66), 40); shot((.35, -1.9, 2.5), (.15, -1.1, 2.7), (0, 3.0, 1.45), (0, 3.0, 1.5), E(0, 2, u), 27, t, .014)
 # ------------------------------------------------ PART 2
 YARD = (0, 3.0)
 def b0(u, t): reset(); far(29, pupil=.8, tilt=.05); put(DAD, 0, 2.6, 0); moon_on(DAD, 1); look(DAD, -.16+.02*math.sin(t*1.3), .03*math.sin(t)); smile(DAD, 1.2); front(0, 2.6, 1.5, 120); light(RM, (2, 9, 5), (0, 2.6, 1.5), 900, (1, .9, .66), 40); shot((-.25, .35, 1.15), (-.10, .95, 1.30), (0, 2.6, 1.42), (0, 2.6, 1.52), E(0, 2.3, u), 32, t, .01)
@@ -117,6 +122,13 @@ def c7(u, t): reset(); rowd(8, 0); put(DAD, .1, 3.0, 0); b = blinkat(u, .45, .42
 def c8(u, t):
     reset(); pair(1.5, t); look(H, 0, 0, .5*E(.7, 1.1, u)); look(SIS, 0, 0, -.5*E(.7, 1.1, u)); AM.location = (-.1, 2.5, 5.9-2.6*E(.9, 2.3, u)); AM.scale = (5.2,)*3; AM.rotation_euler = (PI+.12, 0, 0); light(K1, (0, -2.8, 2.6), (0, 1.5, 1.1), 170, (1, .93, .74), 50); light(RM, (2.5, 7, 6), (0, 2.2, 2), 2600, (.6, .7, 1), 50); shot((0, -1.0, .9), (0, -1.3, .95), (.02, 1.5, 1.05), (.02, 1.7, 1.45), E(.6, 2.3, u), 28, t, .01)
 def c9(u, t): reset(); k = min(1, u/.7)**.6; thing(-.2*3.2, 7.2-3.0*k, 2.6, 3.2, pupil=1.5-1.0*k, tilt=.05, yaw=.03*math.sin(t*39), glow=1.7); light(K1, (3, 3, 4), (0, 5, 2.6), 500, (.6, .7, 1), 60); shot((0, -.6, 2.6), (0, .1, 2.65), (-.05, 6, 2.72), (-.02, 6, 2.72), k, 30, t, .05)
+DR = []; dp = mat('drip', (.80, .76, .62), .35)
+for q in (-1, 1):
+    for j, x in enumerate((-.028, .004, .030)): o = box((.013, .010, 1), (0, 0, 0), dp, SIS['head'], .004); o['h'] = (.098*q+x, .24-.02*(j == 1), (.10, .19, .13)[j]*(1.15 if q > 0 else .8)); DR.append(o); S['hide'].append(o)
+def drips(k):
+    for o in DR: x, z, L = o['h']; L = max(.004, L*k); o.scale = (1, 1, L); o.location = (x, -.246, z-L/2); o.hide_render = k <= .01
+def c10(u, t): reset(); pair(1.5, t); drips(E(.9, 3.0, u)); H['root'].location.x = -.62; look(H, 0, 0, .55*E(1.5, 1.9, u)); look(SIS, .02*math.sin(t*31), .02*math.sin(t*27), 0); light(K1, (-.9, -1.0, 1.7), (.42, 1.6, 1), 70, (1, .93, .78), 50); light(K2, (2.0, .4, .9), (.42, 1.6, 1), 40, (.6, .7, 1)); light(RM, (0, 8, 6), (0, 1.5, 1), 1000, (.5, .6, 1), 50); shot((.30, -.35, .98), (.38, .25, 1.02), (.30, 1.6, 1.0), (.41, 1.6, 1.00), E(0, 2.6, u), 31, t, .012)
+def b10(u, t): reset(); kitchen(.42); put(DAD, KX-.3, .28, 0); moon_on(DAD, 1.05); look(DAD, .06, .22*E(1.2, 2.8, u), 0); smile(DAD, 1.2); put(H, KX-.82, -1.75, PI-.25); H['root'].location.z = -.05; light(K3, (KX-.3, -.5, 2.6), (KX-.3, 0, .9), 60*(1-.6*(math.sin(t*23) > .8)), (1, .70, .38), 60); shot((KX-.12, -2.55, 1.42), (KX-.28, -1.75, 1.42), (KX-.3, .3, 1.25), (KX-.3, .3, 1.42), E(0, 3.0, u), 30, t, .010)
 # ------------------------------------------------ PART 4
 def d0(u, t): reset(); S['s'].view_settings.exposure = .9; thing(-.2*9, 9.6, 10-.05*9, 9, pupil=.55, glow=1.25); put(H, 0, 5.6, 0, 9.05+.05*math.sin(t*2)); [setattr(H[q], 'rotation_euler', (0, (-1 if q == 'R' else 1)*(.6+.2*math.sin(t*9)), 0)) for q in 'RL']; look(H, 0, .06*math.sin(t*6), .1); AM.location = (.25, 6.3, 5.0); AM.scale = (7,)*3; AM.rotation_euler = (.05, 0, PI); light(K1, (-1.5, 2.4, 10.6), (0, 5.6, 10), 70, (.75, .83, 1), 60); light(RM, (5, 9, 12), (0, 5.8, 9), 900, (1, .9, .66), 60); shot((.1, 1.7, 9.9), (.05, 2.5, 10.05), (0, 6, 10.0), (0, 6, 10.1), E(0, 2.6, u), 26, t, .02)
 BL = []; wq = mat('refl', (1, .36, .04), emit=1.5, fog=False)
@@ -136,6 +148,6 @@ def d6(u, t):
 def d7(u, t): reset(); thing(-.2*32, 82, 26, 32, body=False, one=True, glow=1.5); T.location.x = .2*32; moonlight(.8); put(DAD, .05, 2.2, PI); put(H, -.68, 2.0, PI); put(SIS, .72, 2.0, PI); [look(p, -.22) for p in (DAD, H, SIS)]; hold(DAD, 'R', .1, .55, 0); light(K1, (-3, -4, 3), (0, 2, 1), 260); shot((.35, -3.2, 1.15), (.25, -2.6, 1.2), (0, 40, 11.5), (0, 40, 12.0), u/2.4, 27, t, .012)
 def d8(u, t): reset(); town(); phone(0, -.9, 1.32, True, -.05+.015*math.sin(t*3)); light(K1, (-2, -3, 3), (0, 3, 1.4), 200); shot((.02, -2.75, 1.34), (.0, -2.30, 1.35), (0, 0, 1.32), (0, 0, 1.33), u/2.4, 34, t, .012, 2.8, (0, -.9, 1.3))
 def d9(u, t): reset(); thing(.2*32, 82, 26, 32, body=False, one=True, pupil=E(.95, 1.1, u)*(1.3-.5*E(1.2, 1.7, u)), blink=blinkat(u, .8, .5), glow=1.6); moonlight(.8); k = E(.8, 1.5, u); shot((0, -6, 1.4), (0, -6, 1.4), (0, 82, 24), (0, 82, 27.3), E(0, .6, u), 40+60*k, t, .02)
-SH = {i+k: f for i, L in ((0, (a0, a1, a2, a3, a4, a5, a6, a7, a8)), (10, (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9)), (20, (c0, c1, c2, c3, c4, c5, c6, c7, c8, c9)), (30, (d0, d1, d2, d3, d4, d5, d6, d7, d8, d9))) for k, f in enumerate(L)}
+SH = {40: c10, 41: b10}; SH.update({i+k: f for i, L in ((0, (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9)), (10, (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9)), (20, (c0, c1, c2, c3, c4, c5, c6, c7, c8, c9)), (30, (d0, d1, d2, d3, d4, d5, d6, d7, d8, d9))) for k, f in enumerate(L)})
 bake(hk+BL+MP+MSG+CAL+EY+PU, (h['in'], h['ruin']['root']))
 go(SH)

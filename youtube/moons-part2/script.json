@@ -6,11 +6,17 @@
   "d": "dad",
   "s": "girl"
  },
+ "low": [],
  "lines": [
   [
    "back",
    "n",
    "My dad came back last night. But he hasn't blinked once."
+  ],
+  [
+   "dinner",
+   "n",
+   "At dinner, he didn't eat. He just watched me. For three hours."
   ],
   [
    "yard",
@@ -52,5 +58,23 @@
    "n",
    "Subscribe for part three. And keep your eyes closed."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  2.83,
+  5.85,
+  7.99,
+  11.01,
+  13.17,
+  15.15,
+  16.7,
+  19.0,
+  22.81
+ ],
+ "card": {
+  "from": 22.56,
+  "press": 1.15,
+  "big": "FOR PART 3",
+  "like": "LIKE if you'd run"
+ }
 }

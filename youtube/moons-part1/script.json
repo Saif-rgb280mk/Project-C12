@@ -6,6 +6,7 @@
   "d": "dad",
   "s": "girl"
  },
+ "low": [],
  "lines": [
   [
    "two",
@@ -52,5 +53,22 @@
    "n",
    "Subscribe for part two. And do not look up."
   ]
- ]
+ ],
+ "starts": [
+  0.05,
+  3.73,
+  5.63,
+  7.64,
+  10.66,
+  13.08,
+  16.55,
+  18.98,
+  22.22
+ ],
+ "card": {
+  "from": 21.97,
+  "press": 1.15,
+  "big": "FOR PART 2",
+  "like": "LIKE if you'd look up"
+ }
 }
