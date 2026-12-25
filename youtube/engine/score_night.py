@@ -66,6 +66,13 @@ for t, d, g in q['breath']: breath(t, d, g)
 for t, g in q['cry']:      # the thing's voice: a crow slowed until it sounds like a throat, plus a low growl
     for r, a in ((.24, 1), (.31, .7), (.155, .9)): x = smp('misc_crow', r); put(fx, np.tanh(x*3)*.6, t, g*a)
     put(fx, np.tanh(filt(smp('misc_crow', .5), 400, 'high')*4)*.4, t+.03, g*.6)
+for t in q.get('beep', []):      # a shop scanner
+    m = int(.13*SR); x = np.arange(m)/SR; y = np.tanh(2.2*np.sin(2*np.pi*2093*x))*.75+.25*np.sin(2*np.pi*4186*x); put(fx, y*np.minimum(1, np.minimum(x/.003, (.13-x)/.006)), t, .42)
+for t in q.get('thud', []): put(fx, smp('perc_impact1', .55, dur=.9), t, .9); put(fx, smp('bd_boom', .8), t, .8); put(fx, filt(smp('elec_tick', .6), 900, 'high'), t, .5)      # a breaker going over
+for t in q.get('print', []):
+    for k in range(26): m = int(.028*SR); put(fx, filt(rng.normal(size=m), [1400, 5200], 'band')*np.hanning(m), t+k*.036, .20+.08*(k % 3 == 0), .15)
+for t in q.get('paper', []):
+    for k in range(16): m = int(rng.uniform(.006, .03)*SR); put(fx, filt(rng.normal(size=m+200), [900, 7000], 'band')[:m]*np.hanning(m), t+rng.uniform(0, .5), rng.uniform(.15, .55), rng.uniform(-.3, .3))
 rms = lambda x, a, b: np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
 # ---------- voices: dry and close, tiny room, a cold tail behind the lady
 vo = bus(); vr = bus()
