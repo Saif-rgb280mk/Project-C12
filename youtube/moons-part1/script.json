@@ -1,5 +1,5 @@
 {
- "title": "Last Night We Had Two Moons 🌕🌕",
+ "title": "there were two moons and then they blinked",
  "out": "TwoMoons_Part1.mp4",
  "cast": {
   "n": "boy",
@@ -10,7 +10,7 @@
   [
    "two",
    "n",
-   "Last night, our town had two moons."
+   "If you ever see two moons, don't look up. Last night, my whole town did."
   ],
   [
    "film",
@@ -52,22 +52,5 @@
    "n",
    "Subscribe for part two. And do not look up."
   ]
- ],
- "starts": [
-  0.05,
-  2.5,
-  4.64,
-  6.92,
-  10.47,
-  13.48,
-  17.16,
-  20.09,
-  23.93
- ],
- "card": {
-  "from": 23.68,
-  "press": 1.15,
-  "big": "FOR PART 2",
-  "like": "LIKE if you'd look up"
- }
+ ]
 }
