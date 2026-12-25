@@ -17,7 +17,7 @@ PARTS = {
  ('dark', 'n', 'The lights went out.', 1.55, [(102, 0), (103, 1.75)], {'thud': [.10, .35, .60, .85], 'scare': [1.78], 'say': 1.0}),
  ('call', 'm', 'Sam? Come here.', .50, [(104, 0)], {'breath': [.1]}),
  ('voice', 'n', 'It was using my voice.', .15, [(105, 0), (106, .55)], {'say': .86, 'riser': [.2]})]),
-2: dict(title='my own voice called me so i followed it like an idiot', out='SelfCheckout_Part2.mp4', hush=1.3, punch=1, bpm=108, key='own voice followed longer building food name tags thousands sam unexpected turned shook begging video walking yesterday first', low=['sam'], lines=[
+2: dict(high=['video'], title='my own voice called me so i followed it like an idiot', out='SelfCheckout_Part2.mp4', hush=1.3, punch=1, bpm=108, key='own voice followed longer building food name tags thousands sam unexpected turned shook begging video walking yesterday first', low=['sam'], lines=[
  ('hook', 'n', "If something calls you in your own voice, don't follow it.", .45, [(70, 0)], {'say': 1.04}),
  ('went', 'n', 'I followed it.', .45, [(71, 0)], {'say': .92}),
  ('long', 'n', 'Aisle four is longer than the whole building.', .35, [(72, 0)], {'say': 1.02}),
