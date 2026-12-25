@@ -28,7 +28,7 @@ def pimg(p, fade):
     for w in words:
         if rows[-1] and sum(wd(x)+sp for x in rows[-1])+wd(w) > 900: rows.append([])
         rows[-1].append(w)
-    base = {'n': (255, 255, 255), 'm': (255, 92, 78), 'o': (255, 168, 150)}.get(p[3], (150, 236, 205)); y = (190 if p[4] == 'high' else 1130+90+(250 if p[4] else 0))+(6 if fade == 0 else 0)
+    base = {'n': (255, 255, 255), 'm': (255, 92, 78), 'o': (255, 168, 150), 'f': (255, 150, 130), 'd': (158, 202, 255), 'w': (255, 226, 170), 'q': (255, 226, 170), 's': (255, 221, 150), 'g': (255, 221, 150), 't': (200, 214, 255)}.get(p[3], (150, 236, 205)); y = (190 if p[4] == 'high' else 1130+90+(250 if p[4] else 0))+(6 if fade == 0 else 0)
     from PIL import ImageFilter
     for layer in (0, 1):
         dr = ImageDraw.Draw(im); yy = y

@@ -43,6 +43,6 @@ PARTS = {
  ('cloud', 'n', 'The next day, I breathed on the window. And I made a cloud.', .40, [(35, 0)], {'breath': [.7], 'say': .96}),
  ('all', 'n', 'Ten kids. Ten clouds. Maya counted every one.', .40, [(36, 0)], {'say': .98}),
  ('eleven', 'g', 'Eleven.', .55, [(37, 0)], {'riser': [.1]}),
- ('out', 'n', 'The last one was on the outside.', 1.60, [(37, 0, .9), (39, 3.05)], {'scare': [3.08], 'say': .90}),
+ ('out', 'n', 'The last one was on the outside.', 2.15, [(37, 0, .9), (39, 3.05)], {'scare': [3.08], 'say': .90}),
  ('last', 'n', 'That was never my reflection.', .70, [(40, 0)], {'say': .84})]),
 }

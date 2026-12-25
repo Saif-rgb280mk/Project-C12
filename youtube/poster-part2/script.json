@@ -1,0 +1,88 @@
+{
+ "title": "i have two moms and only one of them EATS",
+ "out": "MissingTomorrow_Part2.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "q": "mom, on the phone",
+  "f": "mom, in the kitchen",
+  "w": "mom, behind the door"
+ },
+ "low": [
+  "clock"
+ ],
+ "high": [],
+ "key": [
+  "two",
+  "moms",
+  "phone",
+  "kitchen",
+  "morning",
+  "clock",
+  "four",
+  "twelve",
+  "day",
+  "never",
+  "seen",
+  "eat",
+  "red",
+  "hoodie"
+ ],
+ "say": [
+  1.02,
+  1,
+  0.94,
+  0.98,
+  0.94,
+  0.92,
+  1,
+  0.9,
+  1
+ ],
+ "lines": [
+  [
+   "two",
+   "n",
+   "I have two moms. One is on the phone. One is in my kitchen."
+  ],
+  [
+   "year",
+   "q",
+   "Baby? You've been gone for a year."
+  ],
+  [
+   "saw",
+   "n",
+   "I saw her this morning."
+  ],
+  [
+   "clock",
+   "n",
+   "Then I looked at the clock. Four twelve."
+  ],
+  [
+   "all",
+   "n",
+   "It's been four twelve all day."
+  ],
+  [
+   "eat",
+   "n",
+   "And I have never seen my mom eat."
+  ],
+  [
+   "gift",
+   "f",
+   "I got you something, sweetie."
+  ],
+  [
+   "red",
+   "n",
+   "It was a red hoodie."
+  ],
+  [
+   "last",
+   "f",
+   "Put it on. It's almost tomorrow."
+  ]
+ ]
+}

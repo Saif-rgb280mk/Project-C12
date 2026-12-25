@@ -1,43 +1,49 @@
-"""MISSING TOMORROW: a mystery in 4 parts.  Every part plants a clue that the next one pays off; the shots are added when world.py is built.
-Truth: his whole street is a copy, made by something that wanted a son.  The real street, and his real mom, are on the other side of the basement door.
-Clues: the red hoodie, every clock stopped at 4:12, the phone that rings under the floor, a mom who never eats."""
-CAST = {'n': 'boy', 'm': 'lady', 'f': 'lady'}      # m: the real mom, on the phone; f: the one in his kitchen (bent by engine/mimic.py)
+"""MISSING TOMORROW, one story in four parts.  Shots live in world.py.
+Truth: the street is a copy, made by something that wants a son.  It is always 4:12 on the day before he vanished, so the poster from the real world is right: he disappears tomorrow.
+The basement door does not lead home.  It leads to the next copy, and this one learned what to say by listening to the phone.
+Clues: 4:12 on every clock, a mom who never eats, both moms with one voice, the red hoodie he does not own yet.  Part 4 ends on the last line of Part 1, said by the other mom."""
+CAST = {'n': 'boy, telling it', 'q': 'mom, on the phone', 'f': 'mom, in the kitchen', 'w': 'mom, behind the door'}
 PARTS = {
-1: dict(title='my missing poster has tomorrows date on it', out='MissingTomorrow_Part1.mp4', scare=8, punch=1, card=dict(big='FOR PART 2', like='LIKE if you saw the clock'), lines=[
- ('poster', 'n', "There's a missing poster with my face on it. But I'm not missing.", .15, []),
- ('date', 'n', 'It says I disappear tomorrow.', .30, []),
- ('hoodie', 'n', "In the picture, I'm wearing a red hoodie. I don't own a red hoodie.", .20, []),
- ('call', 'n', 'So I called the number at the bottom.', .40, []),
- ('mom', 'm', 'Hello? Did you find him?', .30, []),
- ('voice', 'n', 'That was my mom. And she was crying.', .30, []),
- ('kitchen', 'n', 'But my mom was in the kitchen, making dinner. Smiling at me.', .45, []),
- ('sub', 'n', 'Subscribe for part two. And check the clock behind her.', 0)]),
-2: dict(title='two of my moms and only one of them eats', out='MissingTomorrow_Part2.mp4', scare=18, punch=1, card=dict(big='FOR PART 3', like='LIKE if you know who is real'), lines=[
- ('two', 'n', 'I have two moms. One is on the phone. One is in my kitchen.', .15, []),
- ('year', 'm', "Baby? You've been gone for a year.", .30, []),
- ('clock', 'n', 'Then I looked at the clock. Four twelve. It was four twelve when I got home.', .20, []),
- ('all', 'n', "Every clock in my house says four twelve.", .25, []),
- ('eat', 'n', 'And I have never seen my mom eat.', .30, []),
- ('gift', 'f', 'I got you a present, sweetie.', .35, []),
- ('red', 'n', 'It was a red hoodie.', .50, []),
- ('sub', 'n', "Subscribe for part three. And don't put it on.", 0)]),
-3: dict(title='the phone is ringing under my floor', out='MissingTomorrow_Part3.mp4', scare=28, punch=1, card=dict(big='FOR THE ENDING', like="LIKE if you'd open it"), lines=[
- ('ring', 'n', 'I called my real mom again. And I heard it ringing under my floor.', .20, []),
- ('base', 'n', "We don't have a basement. But there was a door.", .25, []),
- ('street', 'n', 'So I looked outside. All my neighbors were standing still.', .20, []),
- ('facing', 'n', 'Every one of them was facing my house.', .30, []),
- ('dont', 'f', "Sweetie, that door isn't for you.", .30, []),
- ('knock', 'n', 'Then somebody knocked from the other side.', .50, []),
- ('real', 'm', "It's me, baby. Open it.", .35, []),
- ('sub', 'n', 'Subscribe for the ending. Which mom would you trust?', 0)]),
-4: dict(title='ok so i was the missing kid', out='MissingTomorrow_Part4.mp4', scare=38, punch=1, card=dict(big='FOR A NEW SERIES', like='LIKE if you guessed it'), lines=[
- ('trust', 'n', 'Two moms are calling me. If I pick wrong, I never go home.', .15, []),
- ('ask', 'n', 'So I asked them both one question. What did I have for breakfast?', .25, []),
- ('panc', 'f', 'Pancakes, sweetie. Your favorite.', .25, []),
- ('nothing', 'm', "Nothing. You were mad at me. I'm so sorry.", .35, []),
- ('open', 'n', 'So I opened the door.', .30, []),
- ('home', 'n', 'And there was my street. My real one. My mom was standing under a thousand posters.', .30, []),
- ('ok', 'n', 'I was the missing kid. And now I was home.', .35, []),
- ('new', 'n', 'But this morning, there was a new poster. It says, come back, sweetie.', .55, []),
- ('sub', 'n', 'Subscribe for the next series. And check your clocks.', 0)]),
+1: dict(title='my missing poster says i disappear TOMORROW. i am literally right here', out='MissingTomorrow_Part1.mp4', hush=1.4, punch=1, bpm=96, key='missing poster face not tomorrow red hoodie own called number mom crying kitchen dinner', low=['date'], lines=[
+ ('poster', 'n', "There's a missing poster with my face on it.", .30, [(0, 0)], {'riser': [.6], 'say': 1.02}),
+ ('not', 'n', "But I'm not missing.", .35, [(1, 0)], {'say': .98}),
+ ('date', 'n', 'It says I disappear tomorrow.', .40, [(2, 0)], {'say': .96}),
+ ('hood', 'n', "And I'm wearing a red hoodie. I don't own a red hoodie.", .40, [(3, 0), (4, .50)], {'say': 1.0}),
+ ('call', 'n', 'So I called the number at the bottom.', .45, [(5, 0)], {'beep': [1.9], 'say': 1.0}),
+ ('hello', 'q', 'Hello? Did you find him?', .40, [(6, 0)], {'breath': [1.4]}),
+ ('mom', 'n', 'That was my mom. And she was crying.', .45, [(7, 0)], {'say': .94}),
+ ('kitchen', 'n', 'But my mom was in the kitchen, making dinner.', 1.65, [(8, 0), (9, 3.95)], {'scare': [3.98], 'say': .94}),
+ ('last', 'f', 'Who are you calling, sweetie?', .35, [], {})]),
+2: dict(title='i have two moms and only one of them EATS', out='MissingTomorrow_Part2.mp4', hush=1.4, punch=1, bpm=100, key='two moms phone kitchen morning clock four twelve day never seen eat red hoodie', low=['clock'], lines=[
+ ('two', 'n', 'I have two moms. One is on the phone. One is in my kitchen.', .35, [(10, 0)], {'say': 1.02}),
+ ('year', 'q', "Baby? You've been gone for a year.", .40, [(11, 0)], {'breath': [.2]}),
+ ('saw', 'n', 'I saw her this morning.', .45, [(12, 0)], {'say': .94}),
+ ('clock', 'n', 'Then I looked at the clock. Four twelve.', .35, [(13, 0)], {'tap': [.4], 'say': .98}),
+ ('all', 'n', "It's been four twelve all day.", .45, [(14, 0)], {'say': .94}),
+ ('eat', 'n', 'And I have never seen my mom eat.', .50, [(15, 0)], {'riser': [.6], 'say': .92}),
+ ('gift', 'f', 'I got you something, sweetie.', .40, [(16, 0)], {}),
+ ('red', 'n', 'It was a red hoodie.', 1.75, [(17, 0), (18, 2.85)], {'paper': [.2], 'scare': [2.88], 'say': .90}),
+ ('last', 'f', "Put it on. It's almost tomorrow.", .35, [], {})]),
+3: dict(title='my real mom is calling from UNDER MY FLOOR', out='MissingTomorrow_Part3.mp4', hush=1.5, punch=1, bpm=104, key='real ringing under floor basement door neighbors facing house none faces knocked other side same voice', lines=[
+ ('ring', 'n', 'I called my real mom back. And I heard it ringing under my floor.', .45, [(20, 0)], {'beep': [2.0], 'say': 1.0}),
+ ('base', 'n', "We don't have a basement. But there was a door.", .40, [(21, 0)], {'crack': [2.2], 'say': .98}),
+ ('neigh', 'n', 'I looked outside for help. All my neighbors were facing my house.', .30, [(22, 0)], {'say': 1.02}),
+ ('faces', 'n', 'None of them had faces.', .50, [(23, 0)], {'riser': [.2], 'say': .92}),
+ ('dont', 'f', "That door isn't for you, sweetie.", .45, [(24, 0)], {}),
+ ('knock', 'n', 'Then somebody knocked. From the other side.', .45, [(25, 0)], {'thud': [.9, 1.15, 1.4], 'say': .96}),
+ ('me', 'w', "It's me, baby. Open it.", 1.70, [(26, 0), (27, 2.95)], {'scare': [2.98]}),
+ ('last', 'n', 'They had the same voice.', .60, [(28, 0)], {'say': .86})]),
+4: dict(title='ok so i WAS the missing kid. i went home. i think.', out='MissingTomorrow_Part4.mp4', hush=1.5, punch=1, bpm=92, key='two moms door wrong never both last thing true real street thousand posters whole year home everything touch number again', lines=[
+ ('choose', 'n', 'Two moms. One door. If I pick wrong, I never go home.', .30, [(30, 0)], {'say': 1.04}),
+ ('ask', 'n', 'So I asked them both. What was the last thing I said to you?', .35, [(30, 0, 4.2)], {'say': 1.02}),
+ ('love', 'f', 'You said you love me, sweetie.', .30, [(31, 0)], {}),
+ ('hate', 'w', "You said you hated me. I don't care. Just come home.", .40, [(32, 0)], {'breath': [1.4]}),
+ ('open', 'n', 'That was true. So I opened the door.', .35, [(33, 0)], {'door': [1.6], 'say': .96}),
+ ('street', 'n', 'And there was my real street. With a thousand posters of me.', .35, [(34, 0)], {'say': .98}),
+ ('got', 'w', "I've got you.", .35, [(35, 0)], {}),
+ ('year', 'n', "I'd been gone for a whole year. And I was finally home.", .40, [(36, 0)], {'say': .98}),
+ ('ate', 'n', 'Mom made dinner. I ate everything.', .40, [(37, 0)], {'say': .96}),
+ ('hers', 'n', "She didn't touch hers.", .50, [(38, 0)], {'riser': [.3], 'say': .90}),
+ ('again', 'n', 'So I called the number again.', 1.55, [(39, 0), (40, 3.0)], {'beep': [1.2], 'scare': [3.03], 'say': .90}),
+ ('last', 'w', 'Who are you calling, sweetie?', .60, [(41, 0)], {})]),
 }
