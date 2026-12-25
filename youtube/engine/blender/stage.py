@@ -128,7 +128,7 @@ def go(SHOTS):
     if MODE == 'edit':      # edit EPISODE[,EPISODE] [dry | part/of]
         need = []
         for ep in sys.argv[4].split(','):
-            e = json.load(open(ep+'/edit.json')); card = e.get('card', e['end'])
+            e = json.load(open(ep+'/edit.json')); card = e['card'] if 'card' in json.load(open(ep+'/script.json')) else e['end']      # no end card: the last shot runs to the end
             for k, (o, src) in enumerate(e['shots']): need += range(round(src*FPS), round(src*FPS)+round((e['shots']+[[card, 0]])[k+1][0]*FPS)-round(o*FPS))
         need = [f for f in sorted(set(need)) if not os.path.exists(f'{OUT}/{f:05d}.jpg')]; print('to render', len(need), flush=True)
         if sys.argv[5:] != ['dry']:

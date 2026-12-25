@@ -3,7 +3,7 @@ Truth: every night at 3:07 a new Sam walks into Aisle 4, and at 3:08 the last on
 The shovel, the tape and the name tag of Part 1 are the last Sam trying to stop the next one.  Part 4 ends on the first second of Part 1."""
 CAST = {'n': 'Sam, telling it', 'c': 'checkout machine', 'm': 'the Customer, in Sam\'s own voice', 'o': 'the last Sam'}
 PARTS = {
-1: dict(title='somebody bought a shovel. we were closed.', out='SelfCheckout_Part1.mp4', hush=1.5, punch=1, bpm=104, key='shovel closed only first tape nobody name tag sam mine still receipt aisle four lights voice', low=['mine', 'receipt'], lines=[
+1: dict(title='somebody bought a shovel. we were closed.', out='SelfCheckout_Part1.mp4', hush=1.5, punch=1, bpm=104, key='shovel closed only first tape nobody name tag sam mine still receipt aisle four lights voice', low=['closed', 'tag', 'said', 'mine'], high=['receipt'], lines=[
  ('hook', 'n', 'Somebody just bought a shovel at self checkout.', .35, [(60, 0), (61, .52)], {'beep': [1.32], 'say': 1.04}),
  ('closed', 'n', 'The store closed three hours ago.', .30, [(62, 0)], {'say': 1.0}),
  ('alone', 'n', "It's my first night. And I'm the only one here.", .45, [(63, 0), (64, .50)], {'say': 1.04}),

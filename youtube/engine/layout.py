@@ -4,7 +4,7 @@ draft writes script.json for the voices; final reads the voice lengths and write
 import sys, json, runpy, random, subprocess, os, soundfile as sf
 from pathlib import Path
 S, n, mode = Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; m = runpy.run_path(str(S/'story.py')); P = m['PARTS'][n]; ep = Path(f'{S}-part{n}'); ep.mkdir(exist_ok=True); L = P['lines']; sj = ep/'script.json'
-sc = dict(title=P['title'], out=P['out'], cast=m['CAST'], low=P.get('low', []), key=P.get('key', '').split(), say=[(l[5] if len(l) > 5 else {}).get('say', 1) for l in L], lines=[[l[0], l[1], l[2]] for l in L])
+sc = dict(title=P['title'], out=P['out'], cast=m['CAST'], low=P.get('low', []), high=P.get('high', []), key=P.get('key', '').split(), say=[(l[5] if len(l) > 5 else {}).get('say', 1) for l in L], lines=[[l[0], l[1], l[2]] for l in L])
 if mode == 'draft': sj.write_text(json.dumps(sc, indent=1, ensure_ascii=False)); sys.exit()
 dur = [sf.info(ep/'voice'/f'{i:02d}.wav').duration for i in range(len(L))]; t = .05; st = []; shots = []; scare = None; fx = {k: [] for k in ('door', 'crack', 'breath', 'tap', 'riser', 'cry', 'crow', 'beep', 'thud', 'print', 'paper')}; ends = []
 for i, l in enumerate(L):
