@@ -1,7 +1,7 @@
 """SOMEONE IS USING SELF CHECKOUT.  Shot numbers live in world.py."""
-CAST = {'n': 'boy', 'c': 'teacher'}      # c: the checkout machine, cheerful (engine/machine.py puts it through a small speaker)
+CAST = {'n': 'boy', 'c': 'teacher', 'w': 'lady'}      # c: the checkout machine, cheerful (engine/machine.py puts it through a small speaker)
 PARTS = {
-1: dict(title="Someone's Using Self Checkout At 3 AM 😨", out='SelfCheckout_Part1.mp4', scare=14, hush=1.3, punch=1, card=dict(big='FOR PART 2', like="LIKE if you'd run"), lines=[
+1: dict(title='bro who is buying a shovel at 3am', out='SelfCheckout_Part1.mp4', scare=14, hush=1.3, punch=1, card=dict(big='FOR PART 2', like="LIKE if you'd run"), lines=[
  ('hook', 'n', 'Someone is using self checkout. We closed three hours ago.', .15, [(0, 0), (1, .52)], {'beep': [.12, 1.05]}),
  ('alone', 'n', 'I work nights. I work alone.', .20, [(2, 0)], {'riser': [.5]}),
  ('four', 'n', 'Register four just turned on.', .55, [(3, 0)], {'thud': [.75]}),
@@ -16,4 +16,33 @@ PARTS = {
  ('chest', 'n', 'It was pointing at my chest.', .45, [(12, 0)], {'breath': [.7]}),
  ('place', 'c', 'Please place the item in the', .02, [(13, -.2)], {'crack': [.5]}),
  ('sub', 'n', 'Subscribe for part two.', 0)]),
+2: dict(title="he brought his own bag. it's on his head", out='SelfCheckout_Part2.mp4', scare=28, hush=1.3, punch=1, card=dict(big='FOR PART 3', like="LIKE if you'd hide"), lines=[
+ ('out', 'c', 'Item removed from bagging area.', .20, [], {'beep': [-.02]}),
+ ('means', 'n', 'That means something just got out of the bag.', .25, []),
+ ('hide', 'n', "So I ran, and hid in aisle three. Don't make a sound.", .25, []),
+ ('walk', 'n', 'It walks slowly. And it smells like wet paper.', .30, []),
+ ('sign', 'n', 'Then I saw a sign for night workers. It can only take what gets scanned.', .25, []),
+ ('easy', 'n', 'So I just had to stay away from the scanner.', .30, []),
+ ('gun', 'n', 'Then I saw what it was holding.', .45, []),
+ ('worker', 'c', 'One night worker.', .40, [], {'beep': [-.22]}),
+ ('sub', 'n', "Subscribe for part three. And don't let it scan you.", 0)]),
+3: dict(title='im trying to get a refund on myself', out='SelfCheckout_Part3.mp4', scare=38, hush=1.3, punch=1, card=dict(big='FOR THE ENDING', like="LIKE if you'd run"), lines=[
+ ('owns', 'n', 'It scanned me. So now it owns me. Unless I get a refund.', .20, []),
+ ('desk', 'n', 'But the refund desk is all the way in the back. In the dark.', .25, []),
+ ('tags', 'n', 'On the way, I found what it bought before me.', .30, []),
+ ('twelve', 'n', 'Twelve name tags. All from this store.', .35, []),
+ ('light', 'n', 'Then I saw a light. Somebody was working at the desk.', .25, []),
+ ('receipt', 'w', 'Hi! Do you have your receipt?', .35, []),
+ ('turn', 'n', 'I was so happy. Until she turned around.', .50, []),
+ ('sub', 'n', 'Subscribe for the ending. She had a bag on her head too.', 0)]),
+4: dict(title='so i scanned him back', out='SelfCheckout_Part4.mp4', scare=48, hush=1.3, punch=1, card=dict(big='FOR A NEW SERIES', like='LIKE for Sam'), lines=[
+ ('none', 'n', 'No receipt, no refund. And my receipt was in its pocket.', .20, []),
+ ('grab', 'n', 'It grabbed my leg, and started putting me in the bag.', .25, []),
+ ('gun', 'n', 'But it dropped the scanner. So I scanned it back.', .35, []),
+ ('cust', 'c', 'One customer.', .40, [], {'beep': [-.22]}),
+ ('fold', 'n', 'And its own bag started to fold. Smaller, and smaller, until it was gone.', .30, []),
+ ('morn', 'n', 'In the morning, the store opened. Everything was normal.', .25, []),
+ ('new', 'n', 'My boss even gave me a new name tag.', .35, []),
+ ('says', 'n', "It doesn't say Sam. It says, sold.", .55, []),
+ ('sub', 'n', 'Subscribe for the next series. And check your receipt.', 0)]),
 }
