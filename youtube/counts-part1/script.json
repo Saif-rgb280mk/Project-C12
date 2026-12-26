@@ -9,11 +9,14 @@
  },
  "low": [
   "kept",
-  "me",
   "behind",
   "last"
  ],
- "high": [],
+ "high": [
+  "roof",
+  "tap",
+  "me"
+ ],
  "key": [
   "every",
   "counts",
