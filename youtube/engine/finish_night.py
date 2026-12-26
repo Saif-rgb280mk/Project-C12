@@ -42,7 +42,7 @@ def pimg(p, fade):
                 x += wd(w)+sp
             yy += 104
         lab = p[5]      # who is talking, for people watching without sound
-        if lab: dr.text((540, y-78), lab, font=F2.font_variant(size=40), anchor='mm', fill=(0, 0, 0, 235) if layer == 0 else (255, 214, 64, 255), stroke_width=7 if layer == 0 else 3, stroke_fill=(0, 0, 0, 255))
+        if lab: dr.text((540, y-88), lab, font=F2.font_variant(size=58), anchor='mm', fill=(0, 0, 0, 235) if layer == 0 else (255, 214, 64, 255), stroke_width=7 if layer == 0 else 3, stroke_fill=(0, 0, 0, 255))
         if layer == 0: im = im.filter(ImageFilter.GaussianBlur(5))
     if fade == 0: im.putalpha(im.getchannel('A').point(lambda v: int(v*.55)))
     q_ = d/f'c{len(cache)}.png'; im.save(q_); cache[k] = q_; return q_

@@ -4,7 +4,7 @@ The basement door does not lead home.  It leads to the next copy, and this one l
 Clues: 4:12 on every clock, a mom who never eats, both moms with one voice, the red hoodie he does not own yet.  Part 4 ends on the last line of Part 1, said by the other mom."""
 CAST = {'n': 'boy, telling it', 'q': 'mom, on the phone', 'f': 'mom, in the kitchen', 'w': 'mom, behind the door'}
 PARTS = {
-1: dict(title='My Missing Poster Says I Disappear Tomorrow', out='MissingTomorrow_Part1.mp4', hush=.85, punch=1, bpm=96, tail=.22, tag={'hello': 'MOM, on the phone', 'plea': 'MOM, on the phone'}, key='missing face tomorrow red own number once him ten mom crying kitchen dinner', low=['date', 'mom'], high=['poster', 'hood', 'last'], at={'hello': 1110, 'call': 1300}, lines=[
+1: dict(title='My Missing Poster Says I Disappear Tomorrow', out='MissingTomorrow_Part1.mp4', hush=.85, punch=1, bpm=96, tail=.22, tag={'hello': 'MOM, on the phone', 'plea': 'MOM, on the phone'}, key='missing face tomorrow red own number once him ten mom crying kitchen dinner', low=['date', 'mom'], high=['poster', 'hood', 'last'], at={'hello': 1110, 'call': 1440}, lines=[
  ('poster', 'n', "There's a missing poster with my face on it.", .30, [(0, 0)], {'riser': [.6], 'say': 1.02}),
  ('not', 'n', "But I'm not missing.", .35, [(1, 0)], {'say': .98}),
  ('date', 'n', 'It says I disappear tomorrow.', .40, [(2, 0)], {'say': .96}),
