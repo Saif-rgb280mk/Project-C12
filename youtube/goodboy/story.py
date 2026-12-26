@@ -4,7 +4,7 @@ Rules: 1 no adult ever looks at Biscuit before the last part; Oscar always does.
 4 the man never touches the baby and always speaks to Biscuit.  5 the snow on his shoulders never melts.  6 the narrator never says bark, paw or tail before the end of Part 1."""
 CAST = {'n': 'Biscuit, telling it', 'k': 'The man in the wardrobe', 'y': 'Dad'}
 PARTS = {
-1: dict(title="I'm the Only One Who Can See Him", out='GoodBoy_Part1.mp4', hush=1.1, tail=.35, punch=1, bpm=76, scream=0, hit=.38, tag={'boy': 'THE MAN'}, key='baby past TV every stare winter second standing thing hear', low=['man', 'mom', 'dad', 'crib', 'over', 'did'], high=['boy'], lines=[
+1: dict(title="I'm the Only One Who Can See Him", out='GoodBoy_Part1.mp4', hush=1.1, tail=.35, punch=1, bpm=76, scream=0, hit=.22, tag={'boy': 'THE MAN'}, key='baby past TV every stare winter second standing thing hear', low=['man', 'mom', 'dad', 'crib', 'over', 'did'], high=['boy'], lines=[
  ('man', 'n', "There's a man in the baby's room.", .20, [(0, 0)], {'creak': [.0], 'say': .98}),
  ('mom', 'n', 'I told Mom. She walked right past me.', .20, [(1, 0)], {'say': 1.0}),
  ('dad', 'n', 'I told Dad. He turned up the TV.', .20, [(2, 0)], {'click': [1.55], 'say': 1.0}),
