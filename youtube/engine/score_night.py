@@ -95,6 +95,17 @@ for t in q.get('whistle', []):      # two short, one long
 for t in q.get('clip', []): put(fx, filt(smp('elec_ping', 1.5, dur=.35), 1500, 'high'), t, .28, .2); put(fx, smp('elec_tick', 1.6), t, .22, .2)      # the brass clip
 for t in q.get('crackle', []):
     for _k in range(70): m = int(rng.uniform(.002, .009)*SR); put(fx, filt(rng.normal(size=m+200), [900, 7000], 'band')[:m]*np.hanning(m), t+rng.uniform(0, 2.6), rng.uniform(.1, .5), rng.uniform(-.5, .5))
+for t in q.get('buzz', []): m = int(.8*SR); x = np.arange(m)/SR; y = filt(np.sign(np.sin(2*np.pi*120*x))*(.6+.4*(np.sin(2*np.pi*17*x) > -.2)), [300, 5200], 'band'); put(fx, y*np.interp(x, [0, .02, .5, .8], [0, 1, .5, 0]), t, .10, -.4)      # the streetlight at one
+for t in q.get('handle', []): put(fx, own('lock.ogg', .72), t, .62); put(fx, smp('perc_door', 1.5, dur=.5), t+.05, .20)
+for t in q.get('lock', []): put(fx, own('lock.ogg', 1.0), t, .75)
+for t in q.get('keys', []): put(fx, own('keys.ogg', 1.0, 1.4), t, .22, .3)
+for t in q.get('fall', []): put(fx, own('fall.ogg', 1.0, 1.3), t, .60)
+for t in q.get('sigh', []):      # the breath of relief: the same recording recipe in Part 1 and in Part 4
+    m = int(1.7*SR); x = np.arange(m)/SR; w_ = np.random.default_rng(11).normal(size=m); e = np.interp(x, [0, .18, .5, 1.7], [0, 1, .7, 0])**1.3; y = sum(filt(w_, [f*.80, f*1.22], 'band')*a for f, a in ((330, 1.3), (640, 1), (1500, .45), (2700, .20))); put(fx, y/np.abs(y).max()*e, t, .80); put(fx, filt(w_, [70, 160], 'band')*e*.8, t, .5)
+for t in q.get('rattle', []):
+    for k_ in range(13): put(fx, own('wood.ogg', .85+.3*rng.random(), .16), t+k_*.095+rng.uniform(0, .02), rng.uniform(.18, .42), rng.uniform(-.8, .8)); put(fx, filt(smp('elec_tick', .7), 500, 'high'), t+k_*.095+.03, .22, rng.uniform(-.8, .8))
+for t in q.get('dig', []): m = int(.30*SR); put(fx, filt(rng.normal(size=m), [250, 2600], 'band')*np.exp(-np.arange(m)/SR*13)*np.minimum(1, np.arange(m)/SR/.02), t, .34, rng.uniform(-.3, .3)); put(fx, smp('bd_soft' if False else 'perc_impact1', .8, dur=.2), t, .12)
+for t in q.get('knock', []): put(fx, own('wood.ogg', .55), t, .8); put(fx, smp('bd_boom', .62), t, .8)
 if 'rain' in q:
     w2 = rng.normal(size=(n, 2)); w2 = (filt(w2, [900, 7500], 'band')*.050+filt(w2, [180, 700], 'band')*.055)*np.interp(tt, [q['rain'], q['rain']+1.0], [0, 1])[:, None]
     for _k in range(int((T-q['rain'])*26)): m = int(rng.uniform(.004, .012)*SR); put(w2, filt(rng.normal(size=m+200), [1500, 6000], 'band')[:m]*np.hanning(m), rng.uniform(q['rain'], T), rng.uniform(.04, .16), rng.uniform(-.8, .8))

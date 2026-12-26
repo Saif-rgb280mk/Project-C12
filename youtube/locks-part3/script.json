@@ -1,0 +1,106 @@
+{
+ "title": "My Whole Street Gets Up at One",
+ "out": "HeChecksTheLocks_Part3.mp4",
+ "cast": {
+  "n": "Mark",
+  "h": "The night man"
+ },
+ "low": [
+  "shake",
+  "van",
+  "dig",
+  "asked",
+  "hit"
+ ],
+ "high": [
+  "eight",
+  "fill",
+  "tell",
+  "wood"
+ ],
+ "tag": {
+  "fill": "THE NIGHT MAN",
+  "tell": "THE NIGHT MAN"
+ },
+ "key": [
+  "shake",
+  "awake",
+  "held",
+  "broken",
+  "dig",
+  "eleven",
+  "there",
+  "before",
+  "something",
+  "wood"
+ ],
+ "say": [
+  1.02,
+  1.02,
+  1.0,
+  0.96,
+  1.0,
+  0.96,
+  1.0,
+  0.94,
+  0.84
+ ],
+ "lines": [
+  [
+   "shake",
+   "n",
+   "One o'clock. Every door on my street starts to shake."
+  ],
+  [
+   "van",
+   "n",
+   "He kept me awake in his van so I could watch."
+  ],
+  [
+   "eight",
+   "n",
+   "Eight doors held. Mrs. Finch had a broken lock."
+  ],
+  [
+   "dig",
+   "n",
+   "She went into the field. And she started to dig."
+  ],
+  [
+   "fill",
+   "h",
+   "They dig it. I fill it in. Eleven years."
+  ],
+  [
+   "asked",
+   "n",
+   "I asked him what's down there."
+  ],
+  [
+   "tell",
+   "h",
+   "I always filled it before they could tell me."
+  ],
+  [
+   "hit",
+   "n",
+   "Then her hands hit something."
+  ],
+  [
+   "wood",
+   "n",
+   "It was wood."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.23,
+  5.96,
+  9.75,
+  12.61,
+  15.82,
+  17.76,
+  20.83,
+  23.18
+ ]
+}

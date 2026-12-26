@@ -1,0 +1,101 @@
+{
+ "title": "A Man Checks Our Front Door Every Night",
+ "out": "HeChecksTheLocks_Part1.mp4",
+ "cast": {
+  "n": "Mark",
+  "h": "The night man"
+ },
+ "low": [
+  "one",
+  "nine",
+  "locks",
+  "out"
+ ],
+ "high": [
+  "wait",
+  "turn",
+  "held",
+  "relief",
+  "found"
+ ],
+ "key": [
+  "one",
+  "nine",
+  "second",
+  "waited",
+  "handle",
+  "breathe",
+  "relieved",
+  "lock",
+  "outside"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  0.98,
+  0.98,
+  0.92,
+  0.92,
+  0.86,
+  0.96,
+  0.84
+ ],
+ "lines": [
+  [
+   "one",
+   "n",
+   "Every night at one, a man tries our front door."
+  ],
+  [
+   "nine",
+   "n",
+   "Then he does the next house. All nine."
+  ],
+  [
+   "locks",
+   "n",
+   "So I put in a second lock. A chain. A bolt."
+  ],
+  [
+   "wait",
+   "n",
+   "And I sat down in the hall, and I waited."
+  ],
+  [
+   "turn",
+   "n",
+   "One o'clock. The handle turned."
+  ],
+  [
+   "held",
+   "n",
+   "It held. And I heard him breathe out."
+  ],
+  [
+   "relief",
+   "n",
+   "Like he was relieved."
+  ],
+  [
+   "found",
+   "n",
+   "In the morning I found the lock he put in."
+  ],
+  [
+   "out",
+   "n",
+   "It's on the outside."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.88,
+  5.18,
+  8.3,
+  10.85,
+  13.37,
+  16.83,
+  18.92,
+  21.46
+ ]
+}

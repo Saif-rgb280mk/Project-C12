@@ -1,0 +1,102 @@
+{
+ "title": "Tonight Nobody Checked the Doors",
+ "out": "HeChecksTheLocks_Part4.mp4",
+ "cast": {
+  "n": "Mark",
+  "h": "The night man"
+ },
+ "low": [
+  "open",
+  "street",
+  "done",
+  "down",
+  "both"
+ ],
+ "high": [
+  "old",
+  "bottom",
+  "held",
+  "same"
+ ],
+ "key": [
+  "nobody",
+  "closed",
+  "sound",
+  "door",
+  "back",
+  "turned",
+  "breathed",
+  "relieved",
+  "locks",
+  "both"
+ ],
+ "say": [
+  0.98,
+  0.98,
+  0.94,
+  0.92,
+  0.92,
+  0.9,
+  0.88,
+  0.82,
+  0.9
+ ],
+ "lines": [
+  [
+   "open",
+   "n",
+   "One o'clock. And nobody checked the doors."
+  ],
+  [
+   "old",
+   "n",
+   "The old man was already in the field. His eyes were closed."
+  ],
+  [
+   "street",
+   "n",
+   "The whole street. And nobody made a sound."
+  ],
+  [
+   "bottom",
+   "n",
+   "At the bottom there was a door."
+  ],
+  [
+   "done",
+   "n",
+   "They all stepped back. Like they were done."
+  ],
+  [
+   "down",
+   "n",
+   "I climbed down. And the handle turned."
+  ],
+  [
+   "held",
+   "n",
+   "It held. And something breathed out."
+  ],
+  [
+   "same",
+   "n",
+   "Like it was relieved."
+  ],
+  [
+   "both",
+   "n",
+   "So now I do the locks. For both of us."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.7,
+  6.39,
+  9.21,
+  11.42,
+  13.99,
+  16.92,
+  20.55,
+  23.04
+ ]
+}

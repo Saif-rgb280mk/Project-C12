@@ -3,7 +3,7 @@ n narrator, m monster, c machine on a small speaker, b/p/... see WHO.  Files are
 import sys, json, re, os, difflib, numpy as np, soundfile as sf, parselmouth
 from pathlib import Path; from scipy.signal import resample_poly, butter, sosfilt, fftconvolve; from parselmouth.praat import call
 DEEP = (('am_onyx', .4), ('bm_lewis', .2), ('am_liam', .4))      # Sam telling it: deep and controlled, but still moving
-WHO = dict(k=((('bm_george', .6), ('am_onyx', .4)), .80, 'old'), y=('am_michael', .92, ''), r=('af_sarah', .92, ''), a=('bf_isabella', .84, 'old'), n=(DEEP, 1.0, ''), o=(DEEP, .86, 'old'), c=('af_heart', 1.0, 'speaker'), w=('af_bella', 1.0, ''), b=('am_michael', 1.10, 'phone'), m=(DEEP, .84, 'monster'), f=('af_bella', .92, 'fake'), t=('bf_emma', 1.0, ''), q=('af_bella', 1.0, 'phone'), g=('af_sky', 1.05, ''), s=('af_sky', 1.05, ''), d=('am_fenrir', .92, 'fake'), p=('af_sarah', 1.02, 'phone'))
+WHO = dict(h=('bm_daniel', .86, 'old'), k=((('bm_george', .6), ('am_onyx', .4)), .80, 'old'), y=('am_michael', .92, ''), r=('af_sarah', .92, ''), a=('bf_isabella', .84, 'old'), n=(DEEP, 1.0, ''), o=(DEEP, .86, 'old'), c=('af_heart', 1.0, 'speaker'), w=('af_bella', 1.0, ''), b=('am_michael', 1.10, 'phone'), m=(DEEP, .84, 'monster'), f=('af_bella', .92, 'fake'), t=('bf_emma', 1.0, ''), q=('af_bella', 1.0, 'phone'), g=('af_sky', 1.05, ''), s=('af_sky', 1.05, ''), d=('am_fenrir', .92, 'fake'), p=('af_sarah', 1.02, 'phone'))
 def band(x, sr, a, b): return sosfilt(butter(2, [a, b], 'band', fs=sr, output='sos'), x)
 def fx(y, sr, kind):
     if kind in ('speaker', 'phone'): z = band(y, sr, 260 if kind == 'speaker' else 330, 6000 if kind == 'speaker' else 3600); z = np.tanh(z/abs(z).max()*1.5); return .85*z+.15*y/abs(y).max()

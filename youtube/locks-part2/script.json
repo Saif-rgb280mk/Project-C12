@@ -1,0 +1,104 @@
+{
+ "title": "So I Cut the Lock Off",
+ "out": "HeChecksTheLocks_Part2.mp4",
+ "cast": {
+  "n": "Mark",
+  "h": "The night man"
+ },
+ "low": [
+  "cut",
+  "fourth",
+  "sat",
+  "morn",
+  "feet",
+  "girl",
+  "step"
+ ],
+ "high": [
+  "which"
+ ],
+ "tag": {
+  "which": "THE NIGHT MAN"
+ },
+ "key": [
+  "locked",
+  "cut",
+  "fourth",
+  "midnight",
+  "blinked",
+  "morning",
+  "mud",
+  "daughter",
+  "sitting",
+  "which"
+ ],
+ "say": [
+  1.02,
+  0.98,
+  1.0,
+  0.86,
+  0.96,
+  0.92,
+  0.86,
+  0.92,
+  0.94
+ ],
+ "lines": [
+  [
+   "cut",
+   "n",
+   "A stranger locked my family in. So I cut it off."
+  ],
+  [
+   "fourth",
+   "n",
+   "Mine wasn't even new. It was the fourth one."
+  ],
+  [
+   "sat",
+   "n",
+   "At midnight I sat down to catch him."
+  ],
+  [
+   "blink",
+   "n",
+   "I blinked."
+  ],
+  [
+   "morn",
+   "n",
+   "It was morning. I was in bed."
+  ],
+  [
+   "feet",
+   "n",
+   "And my feet were covered in mud."
+  ],
+  [
+   "girl",
+   "n",
+   "So were my daughter's."
+  ],
+  [
+   "step",
+   "n",
+   "And he was sitting on our step."
+  ],
+  [
+   "which",
+   "h",
+   "Please. Which of you cut the lock?"
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.3,
+  6.13,
+  8.53,
+  10.42,
+  12.58,
+  14.88,
+  16.98,
+  19.0
+ ]
+}
