@@ -14,7 +14,7 @@ PARTS = {
  ('over', 'n', 'And he was standing over the crib.', .25, [(7, 0)], {'scare': [.02], 'say': .98}),
  ('did', 'n', 'So I did the only thing I can do.', 1.45, [(4, 0, 2.2), (8, 1.72)], {'bark': [1.75, 2.12, 2.72, 3.05], 'say': .98}),
  ('boy', 'k', "They can't hear you, boy.", .45, [(9, 0)], {'say': .95})]),
-2: dict(title='He Learned How My Dad Whistles', out='GoodBoy_Part2.mp4', hush=.6, tail=.75, punch=1, bpm=84, scream=0, hit=.34, key='whistle always empty closed through laugh stairs one leash', low=['whistle', 'come', 'garden', 'mom', 'up', 'hand', 'leash'], high=['door', 'laugh'], lines=[
+2: dict(title='He Learned How My Dad Whistles', out='GoodBoy_Part2.mp4', hush=.6, tail=.75, punch=1, bpm=84, scream=0, hit=.19, key='whistle always empty closed through laugh stairs one leash', low=['whistle', 'come', 'garden', 'mom', 'up', 'hand', 'leash'], high=['door', 'laugh'], lines=[
  ('whistle', 'n', "The man in the wardrobe learned my dad's whistle.", .35, [(10, 0)], {'whistle': [.0], 'say': 1.0}),
  ('come', 'n', "It means come here. I always go. I'm sorry.", .25, [(19, 0), (11, 1.15)], {'whistle': [-.95], 'say': 1.0}),
  ('garden', 'n', 'The garden was empty.', .45, [(12, 0)], {'say': .92}),
