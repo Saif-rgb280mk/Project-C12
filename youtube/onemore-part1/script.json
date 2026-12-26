@@ -1,0 +1,115 @@
+{
+ "title": "Our Stairs Had 13 Steps Yesterday",
+ "out": "OneMoreStep_Part1.mp4",
+ "cast": {
+  "n": "Nell",
+  "y": "Dad",
+  "k": "Grandpa",
+  "g": "Theo",
+  "r": "Mom"
+ },
+ "low": [
+  "steps",
+  "fell",
+  "brushes",
+  "wet",
+  "dont"
+ ],
+ "high": [
+  "dad",
+  "count",
+  "five",
+  "word",
+  "theo"
+ ],
+ "tag": {
+  "dad": "DAD"
+ },
+ "key": [
+  "thirteen",
+  "fourteen",
+  "fell",
+  "toothbrushes",
+  "five",
+  "four",
+  "wet",
+  "scratched",
+  "theo"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  1.0,
+  0.92,
+  1.0,
+  0.98,
+  0.96,
+  0.98,
+  0.86,
+  0.9
+ ],
+ "lines": [
+  [
+   "steps",
+   "n",
+   "Our stairs had thirteen steps yesterday."
+  ],
+  [
+   "fell",
+   "n",
+   "Today I fell on number fourteen."
+  ],
+  [
+   "dad",
+   "y",
+   "Then count them again, Nell."
+  ],
+  [
+   "count",
+   "n",
+   "Twelve. Thirteen. Fourteen."
+  ],
+  [
+   "brushes",
+   "n",
+   "Then I saw the toothbrushes."
+  ],
+  [
+   "five",
+   "n",
+   "Five of them. There are four of us."
+  ],
+  [
+   "wet",
+   "n",
+   "And the little one was still wet."
+  ],
+  [
+   "word",
+   "n",
+   "So I went back to the new step. Somebody had scratched a word in it."
+  ],
+  [
+   "theo",
+   "n",
+   "It said Theo."
+  ],
+  [
+   "dont",
+   "n",
+   "I don't know a Theo."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.56,
+  4.73,
+  6.4,
+  8.55,
+  10.35,
+  12.38,
+  14.24,
+  18.5,
+  20.42
+ ]
+}

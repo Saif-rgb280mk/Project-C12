@@ -1,0 +1,116 @@
+{
+ "title": "Who's Grandpa?",
+ "out": "OneMoreStep_Part3.mp4",
+ "cast": {
+  "n": "Nell",
+  "y": "Dad",
+  "k": "Grandpa",
+  "g": "Theo",
+  "r": "Mom"
+ },
+ "low": [
+  "asked",
+  "write",
+  "photo",
+  "one",
+  "up"
+ ],
+ "high": [
+  "mom",
+  "carpet",
+  "names",
+  "old",
+  "year"
+ ],
+ "tag": {
+  "mom": "MOM"
+ },
+ "key": [
+  "grandpa",
+  "writing",
+  "carpet",
+  "name",
+  "fifteen",
+  "old",
+  "photo",
+  "year",
+  "one",
+  "upstairs"
+ ],
+ "say": [
+  1.02,
+  0.96,
+  1.0,
+  1.0,
+  0.98,
+  0.98,
+  0.98,
+  0.96,
+  0.88,
+  0.84
+ ],
+ "lines": [
+  [
+   "asked",
+   "n",
+   "I asked where Grandpa was."
+  ],
+  [
+   "mom",
+   "r",
+   "Whose grandpa?"
+  ],
+  [
+   "write",
+   "n",
+   "So this time I'm writing it down."
+  ],
+  [
+   "carpet",
+   "n",
+   "Then I pulled up the carpet."
+  ],
+  [
+   "names",
+   "n",
+   "Every step has a name. All fifteen."
+  ],
+  [
+   "old",
+   "n",
+   "The first thirteen are old. They were here before us."
+  ],
+  [
+   "photo",
+   "n",
+   "Under the last one, I found a photo."
+  ],
+  [
+   "year",
+   "n",
+   "It's our house. The year it was built."
+  ],
+  [
+   "one",
+   "n",
+   "There's only one floor."
+  ],
+  [
+   "up",
+   "n",
+   "I'm upstairs right now."
+  ]
+ ],
+ "starts": [
+  0.05,
+  1.93,
+  3.28,
+  5.48,
+  7.39,
+  9.71,
+  12.86,
+  15.21,
+  17.85,
+  20.31
+ ]
+}

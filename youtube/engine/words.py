@@ -4,11 +4,11 @@ from pathlib import Path
 from scipy.signal import resample_poly
 D = sys.argv[1]+'/'; ep = Path(sys.argv[2]); sc = json.loads((ep/'script.json').read_text())
 r = s.OfflineRecognizer.from_transducer(encoder=D+'encoder.int8.onnx', decoder=D+'decoder.int8.onnx', joiner=D+'joiner.int8.onnx', tokens=D+'tokens.txt', model_type='nemo_transducer', num_threads=2)
-out = []; n = lambda w: re.sub(r'[^a-z0-9]', '', w.lower()).replace('9', 'nine')
+out = []; n = lambda w: re.sub(r'[^a-z0-9]', '', w.lower()).replace('9', 'nine').replace('12', 'twelve').replace('13', 'thirteen').replace('14', 'fourteen').replace('15', 'fifteen')
 for i, (b, who, text) in enumerate(sc['lines']):
     a, sr = sf.read(ep/'voice'/f'{i:02d}.wav', dtype='float32'); z = r.create_stream(); z.accept_waveform(16000, resample_poly(a, 160, sr//100)); r.decode_stream(z); R = z.result; ws = []
     for tk, t in zip(R.tokens, R.timestamps):
-        if tk.startswith(' ') or not ws: ws.append([tk.strip(), t])
+        if tk.startswith(' ') or not ws or (tk.strip().isdigit() and ws[-1][0].isdigit() and len(ws[-1][0]) >= 2): ws.append([tk.strip(), t])
         else: ws[-1][0] += tk
     ws = [w for w in ws if n(w[0])]; mine = text.split(); m = difflib.SequenceMatcher(None, [n(w[0]) for w in ws], [n(w) for w in mine]); at = {}
     for x in m.get_matching_blocks():

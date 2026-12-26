@@ -1,0 +1,108 @@
+{
+ "title": "There Is a Bedroom in My House Nobody Remembers",
+ "out": "OneMoreStep_Part2.mp4",
+ "cast": {
+  "n": "Nell",
+  "y": "Dad",
+  "k": "Grandpa",
+  "g": "Theo",
+  "r": "Mom"
+ },
+ "low": [
+  "door",
+  "chart",
+  "mine",
+  "watch",
+  "gdown",
+  "more"
+ ],
+ "high": [
+  "dad",
+  "note",
+  "gcount"
+ ],
+ "tag": {
+  "dad": "DAD",
+  "gcount": "GRANDPA"
+ },
+ "key": [
+  "nobody",
+  "storage",
+  "chart",
+  "sunday",
+  "theo",
+  "handwriting",
+  "stairs",
+  "counting",
+  "more"
+ ],
+ "say": [
+  1.0,
+  0.98,
+  1.0,
+  0.98,
+  0.9,
+  0.98,
+  0.96,
+  0.9,
+  0.84
+ ],
+ "lines": [
+  [
+   "door",
+   "n",
+   "There's a door in my hallway that nobody opens."
+  ],
+  [
+   "dad",
+   "y",
+   "It's just storage, Nell."
+  ],
+  [
+   "chart",
+   "n",
+   "There's a height chart. It goes up to last Sunday."
+  ],
+  [
+   "note",
+   "n",
+   "And next to it, a note. Theo is taller than my elbow."
+  ],
+  [
+   "mine",
+   "n",
+   "That's my handwriting."
+  ],
+  [
+   "watch",
+   "n",
+   "So that night I stayed up to watch the stairs."
+  ],
+  [
+   "gdown",
+   "n",
+   "At three, Grandpa came down. He was counting."
+  ],
+  [
+   "gcount",
+   "k",
+   "Twelve. Thirteen. Fourteen."
+  ],
+  [
+   "more",
+   "n",
+   "Then he took one more."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.87,
+  4.45,
+  7.13,
+  10.53,
+  12.45,
+  15.22,
+  18.13,
+  21.52
+ ]
+}

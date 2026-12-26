@@ -32,7 +32,15 @@ prog = [38, 38, 39, 38, 36, 37, 38, 39]       # D D Eb D C C# D Eb: a creeping h
 def bar_root(t): return prog[int(t/(bt*4)) % len(prog)]
 BOX = [(0, 74), (1, 78), (1.5, 81), (3, 79), (4, 78), (4.5, 76), (6, 74), (7, 73), (8, 71), (9, 74), (9.5, 78), (11, 76), (12, 74), (13, 73), (14, 76)]      # an own lullaby in D; its last note (74) only ever comes in Part 4
 def boxtune(a, b, step, v=92, notes_=None, slow=.0, full=False):
-    t_ = a; out = []; T_ = BOX[:notes_]+([(16, 74)] if full else [])
+    t_ = a; out = []; tn = q['box'].get('tune')
+    if tn:      # a tune of its own: one piano note per step of the stairs, with a soft low fifth under every fourth one
+        while t_ < b-.1:
+            for k, nt in enumerate(tn):
+                x = t_+k*step*(1+slow*(t_+k*step-a)/max(1, b-a))
+                if x < b-.12: out += [(0, x, 1.8, nt, int(v*(.92 if k % 4 else 1)), 58)]+([(0, x, 2.6, 38 if k % 8 else 31+7*(k//8 % 2), int(v*.62), 44), (0, x+.01, 2.6, 45, int(v*.42), 50)] if k % 4 == 0 else [])
+            t_ += (len(tn)+3)*step*(1+slow)
+        return out
+    T_ = BOX[:notes_]+([(16, 74)] if full else [])
     while t_ < b-.1:
         for k, nt in T_:
             x = t_+k*step*(1+slow*(t_+k*step-a)/max(1, b-a))
@@ -120,7 +128,15 @@ for t in q.get('rattle', []):
     for k_ in range(13): put(fx, own('wood.ogg', .85+.3*rng.random(), .16), t+k_*.095+rng.uniform(0, .02), rng.uniform(.18, .42), rng.uniform(-.8, .8)); put(fx, filt(smp('elec_tick', .7), 500, 'high'), t+k_*.095+.03, .22, rng.uniform(-.8, .8))
 for t in q.get('dig', []): m = int(.30*SR); put(fx, filt(rng.normal(size=m), [250, 2600], 'band')*np.exp(-np.arange(m)/SR*13)*np.minimum(1, np.arange(m)/SR/.02), t, .34, rng.uniform(-.3, .3)); put(fx, smp('bd_soft' if False else 'perc_impact1', .8, dur=.2), t, .12)
 for t in q.get('knock', []): put(fx, own('wood.ogg', .55), t, .8); put(fx, smp('bd_boom', .62), t, .8)
+def orch1(m_):      # one single piano note on its own
+    d = tempfile.mkdtemp(); mf = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); mf.tracks.append(tr); tr += [mido.Message('program_change', program=0), mido.Message('note_on', note=int(m_), velocity=112), mido.Message('note_off', note=int(m_), velocity=0, time=1500)]; mf.save(d+'/a.mid'); subprocess.run(['fluidsynth', '-ni', '-R', '0', '-C', '0', '-g', '.9', '-r', str(SR), '-F', d+'/a.wav', '/usr/share/sounds/sf2/FluidR3_GM.sf2', d+'/a.mid'], check=True, capture_output=True); x, _ = sf.read(d+'/a.wav', dtype='float32'); return x[:int(2.6*SR)]/np.abs(x).max()
 for t in q.get('bell', []): put(fx, smp('perc_bell2' if False else 'perc_bell', 2.1, dur=3), t, .42, .15); put(fx, smp('elec_bell', 1.0, dur=2.5), t, .10)      # the seller's little brass bell: one ring for one sale
+for t, m_ in q.get('notes', []): put(fx, orch1(m_), t, .50)
+for t in q.get('drip', []): m = int(.16*SR); x = np.arange(m)/SR; put(fx, np.sin(2*np.pi*np.cumsum(620+1500*np.exp(-x*38)*(x > .012)+900*np.minimum(1, x/.10))/SR)*np.exp(-x*32)*np.minimum(1, x/.002), t, .55, .1)
+for t in q.get('brush', []):
+    for _k in range(5): m = int(.11*SR); put(fx, filt(rng.normal(size=m), [2200, 8000], 'band')*np.hanning(m), t+_k*.17, .11+.04*(_k % 2))
+for t in q.get('roll', []):
+    for _k in range(9): put(fx, own('wood.ogg', 1.25+.05*_k, .10), t+.17*_k*(1+.05*_k), .42*(.82**_k), -.2+.06*_k)
 for t in q.get('salt', []):
     for _k in range(3): m = int(.13*SR); put(fx, filt(rng.normal(size=m), [2500, 9000], 'band')*np.hanning(m), t+_k*.19, .20)
 for t in q.get('crickets', []):

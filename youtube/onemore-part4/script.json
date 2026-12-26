@@ -1,0 +1,117 @@
+{
+ "title": "I Live on a Floor That Doesn't Exist",
+ "out": "OneMoreStep_Part4.mp4",
+ "cast": {
+  "n": "Nell",
+  "y": "Dad",
+  "k": "Grandpa",
+  "g": "Theo",
+  "r": "Mom"
+ },
+ "low": [
+  "makes",
+  "ada",
+  "walt",
+  "theo",
+  "five",
+  "above",
+  "say"
+ ],
+ "high": [
+  "names",
+  "gone",
+  "four"
+ ],
+ "tag": {
+  "five": "THEO",
+  "four": "MOM"
+ },
+ "key": [
+  "people",
+  "first",
+  "ada",
+  "walt",
+  "theo",
+  "stairs",
+  "upstairs",
+  "above",
+  "name",
+  "nell"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  1.0,
+  0.94,
+  0.9,
+  0.92,
+  1.0,
+  0.94,
+  0.94,
+  0.84
+ ],
+ "lines": [
+  [
+   "makes",
+   "n",
+   "This house doesn't have stairs. It makes them. Out of people."
+  ],
+  [
+   "ada",
+   "n",
+   "So I read the first name out loud. Ada."
+  ],
+  [
+   "names",
+   "n",
+   "John. May. Otto. Ruth."
+  ],
+  [
+   "walt",
+   "n",
+   "Walt."
+  ],
+  [
+   "theo",
+   "n",
+   "And Theo."
+  ],
+  [
+   "gone",
+   "n",
+   "And then there were no stairs. And I was still upstairs."
+  ],
+  [
+   "five",
+   "g",
+   "Mom? Why do we have five toothbrushes?"
+  ],
+  [
+   "four",
+   "r",
+   "I don't know, sweetheart. There are four of us."
+  ],
+  [
+   "above",
+   "n",
+   "If your house only has one floor, and you hear footsteps above you."
+  ],
+  [
+   "say",
+   "n",
+   "Say my name. It's Nell."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.41,
+  6.24,
+  8.14,
+  9.12,
+  11.02,
+  14.32,
+  16.77,
+  19.79,
+  23.67
+ ]
+}
