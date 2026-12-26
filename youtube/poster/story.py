@@ -35,7 +35,7 @@ PARTS = {
  ('knock', 'n', 'Then somebody knocked. From the other side.', .45, [(25, 0)], {'thud': [.9, 1.15, 1.4], 'say': .96}),
  ('me', 'w', "It's me, baby. Open it. Before she comes back.", 1.15, [(26, 0), (28, .42, .8), (26, .66, 1.4), (27, 2.87)], {'scare': [2.90]}),
  ('last', 'n', 'They had the same voice.', .60, [(28, 0)], {'say': .86})]),
-4: dict(title='Okay, So I Was the Missing Kid', out='MissingTomorrow_Part4.mp4', tail=1.4, hush=.9, punch=1, bpm=92, tag={'hate': 'BEHIND THE DOOR'}, key='moms door wrong both last true real thousand year home everything touch again', low=['love', 'again', 'last'], high=['ate', 'hers'], lines=[
+4: dict(title='Okay, So I Was the Missing Kid', out='MissingTomorrow_Part4.mp4', tail=1.4, hush=.9, punch=1, bpm=92, tag={'hate': 'BEHIND THE DOOR'}, key='moms door wrong both last true real thousand year home everything touch again', low=['love', 'again', 'last'], high=['ate', 'street'], at={'hers': 1400, 'hate': 1310}, lines=[
  ('choose', 'n', 'Two moms. One door. If I pick wrong, I never go home.', .20, [(31, 0, .3), (32, .22, .3), (30, 1.45, .8)], {'say': 1.04}),
  ('ask', 'n', 'So I asked them both. What was the last thing I said to you?', .30, [(30, 0, 2.6), (28, 1.35, 0)], {'say': 1.02}),
  ('love', 'f', 'You said you love me, sweetie.', .30, [(31, 0)], {}),

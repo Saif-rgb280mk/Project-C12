@@ -6,8 +6,8 @@ def phrases(sc, W):
     for (b, who, text), t0 in zip(sc['lines'], sc['starts']):
         ws = text.split(); tm = W[i:i+len(ws)]; i += len(ws); cur = []
         for j, w in enumerate(ws):
-            cur.append((w, tm[j])); left = len(ws)-j-1; n = sum(len(x[0])+1 for x in cur)
-            if w[-1] in '.,?!' or left == 0 or (n >= 17 and left > 1) or (len(cur) >= 4 and left > 1): P.append(([x[0] for x in cur], cur[0][1][1], who)); cur = []
+            cur.append((w, tm[j])); left = next((k for k, x in enumerate(ws[j+1:], 1) if x[-1] in '.,?!'), len(ws)-j-1); n = sum(len(x[0])+1 for x in cur)
+            if w[-1] in '.,?!' or j == len(ws)-1 or (n >= 19 and left > 1) or (len(cur) >= 4 and left > 1): P.append(([x[0] for x in cur], cur[0][1][1], who)); cur = []
     return P
 def sfx(q, a, b, first):
     r = []; hit = lambda k: [x for x in q.get(k, []) if a-.02 <= (x[0] if isinstance(x, list) else x) < b-.02]
