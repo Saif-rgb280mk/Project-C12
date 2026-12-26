@@ -1,0 +1,127 @@
+{
+ "title": "Okay, So I Was the Missing Kid",
+ "out": "MissingTomorrow_Part4.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "q": "mom, on the phone",
+  "f": "mom, in the kitchen",
+  "w": "mom, behind the door"
+ },
+ "low": [
+  "love",
+  "again",
+  "last"
+ ],
+ "high": [
+  "ate",
+  "hers"
+ ],
+ "tag": {
+  "hate": "BEHIND THE DOOR"
+ },
+ "key": [
+  "moms",
+  "door",
+  "wrong",
+  "both",
+  "last",
+  "true",
+  "real",
+  "thousand",
+  "year",
+  "home",
+  "everything",
+  "touch",
+  "again"
+ ],
+ "say": [
+  1.04,
+  1.02,
+  1,
+  1,
+  0.96,
+  0.98,
+  1,
+  0.98,
+  0.96,
+  0.9,
+  0.9,
+  1
+ ],
+ "lines": [
+  [
+   "choose",
+   "n",
+   "Two moms. One door. If I pick wrong, I never go home."
+  ],
+  [
+   "ask",
+   "n",
+   "So I asked them both. What was the last thing I said to you?"
+  ],
+  [
+   "love",
+   "f",
+   "You said you love me, sweetie."
+  ],
+  [
+   "hate",
+   "w",
+   "You said you hated me. I don't care. Just come home."
+  ],
+  [
+   "open",
+   "n",
+   "That was true. So I opened the door."
+  ],
+  [
+   "street",
+   "n",
+   "And there was my real street. With a thousand posters of me."
+  ],
+  [
+   "got",
+   "w",
+   "I've got you."
+  ],
+  [
+   "year",
+   "n",
+   "I'd been gone for a whole year. And I was finally home."
+  ],
+  [
+   "ate",
+   "n",
+   "Mom made dinner. I ate everything."
+  ],
+  [
+   "hers",
+   "n",
+   "She didn't touch hers."
+  ],
+  [
+   "again",
+   "n",
+   "So I called the number again."
+  ],
+  [
+   "last",
+   "w",
+   "Who are you calling, sweetie?"
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.32,
+  6.88,
+  8.58,
+  11.6,
+  13.97,
+  17.68,
+  18.81,
+  22.07,
+  24.62,
+  26.62,
+  29.4
+ ]
+}

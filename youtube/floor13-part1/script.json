@@ -1,0 +1,48 @@
+{
+  "title": "Floor 13 (Part 1)",
+  "world": "elevator",
+  "music": "horror2",
+  "out": "Floor13_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "There is no button for floor thirteen in my building. So why did the elevator just stop there?"
+    },
+    {
+      "beat": "work",
+      "text": "I was coming home late from work. Like every night."
+    },
+    {
+      "beat": "press",
+      "text": "I pressed twelve. The doors closed."
+    },
+    {
+      "beat": "stop",
+      "text": "Then the screen changed. Thirteen."
+    },
+    {
+      "beat": "doors",
+      "text": "The doors opened to a hallway I had never seen. Completely dark."
+    },
+    {
+      "beat": "mirror",
+      "text": "I looked at the mirror on the back wall."
+    },
+    {
+      "beat": "someone",
+      "text": "Someone was standing right behind me. But only in the reflection."
+    },
+    {
+      "beat": "end",
+      "text": "The doors closed. With it still inside. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "someone",
+      "text": "Going up?",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

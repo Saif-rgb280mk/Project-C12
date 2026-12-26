@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "On the camera, a mannequin was standing right behind me.",
+   "start": 0.35,
+   "end": 3.336,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "I turned around with my phone light on. Nothing.",
+   "start": 3.786,
+   "end": 6.298,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "light",
+   "text": "Light. That was the rule. In the light, they can't move.",
+   "start": 6.748,
+   "end": 10.566,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "fountain",
+   "text": "At the fountain, I found Leo's phone. Still recording.",
+   "start": 11.015,
+   "end": 14.013,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "video",
+   "text": "The video was shaking. Mannequins, carrying Leo, through a door.",
+   "start": 14.463,
+   "end": 18.697,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "door",
+   "text": "A door that said, staff only. Do not enter.",
+   "start": 22.161,
+   "end": 25.853,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And my phone said, battery twenty percent. Part four.",
+   "start": 26.303,
+   "end": 29.889,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "video",
+   "text": "Help! They're taking me into the...",
+   "speaker": "friend2",
+   "start": 19.147,
+   "end": 21.711,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.939,
+ "voice": "hq"
+}

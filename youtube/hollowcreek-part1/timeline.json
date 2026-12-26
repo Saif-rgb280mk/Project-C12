@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Our GPS took us to a town that isn't on any map.",
+   "start": 0.35,
+   "end": 3.613,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "road",
+   "text": "We were driving home at night. The GPS said, turn left. There was no road. Then there was.",
+   "start": 4.063,
+   "end": 11.096,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "sign",
+   "text": "A sign said, welcome to Hollow Creek. Population, zero.",
+   "start": 14.051,
+   "end": 18.559,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "town",
+   "text": "Houses with lights on. Cars in driveways. Nobody anywhere.",
+   "start": 19.009,
+   "end": 22.682,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "clocks",
+   "text": "And every clock in every window said three seventeen.",
+   "start": 23.132,
+   "end": 26.336,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then dad's phone rang. Caller ID, Hollow Creek. Part two. Would you answer?",
+   "start": 26.786,
+   "end": 31.922,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "road",
+   "text": "Turn left. Then stay.",
+   "speaker": "tv",
+   "start": 11.546,
+   "end": 13.601,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 33.972,
+ "voice": "hq"
+}

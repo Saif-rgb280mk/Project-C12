@@ -1,0 +1,83 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Never go through the secret door in Rainbow Obby. Here is why.",
+   "start": 0.35,
+   "end": 4.033,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "dark",
+   "text": "Stage eleven was dark. Completely silent.",
+   "start": 4.353,
+   "end": 7.014,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "float",
+   "text": "The platforms were floating in nothing.",
+   "start": 7.334,
+   "end": 9.209,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "steps",
+   "text": "Then he heard footsteps. But he wasn't moving.",
+   "start": 9.529,
+   "end": 12.041,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "He turned around. Nothing there.",
+   "start": 12.361,
+   "end": 14.072,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "out",
+   "text": "He jumped to the next platform, and the lights went out.",
+   "start": 14.392,
+   "end": 17.088,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "eyes",
+   "text": "When they came back on, two red eyes were watching him.",
+   "start": 17.408,
+   "end": 20.373,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "run",
+   "text": "Bloxy ran faster than he ever had.",
+   "start": 20.693,
+   "end": 22.856,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "red",
+   "text": "He reached a checkpoint. But it wasn't green. It was red.",
+   "start": 23.176,
+   "end": 26.035,
+   "file": "line_08.wav"
+  },
+  {
+   "beat": "whisper",
+   "text": "And a voice whispered, you are not the first Bloxy here.",
+   "start": 26.355,
+   "end": 29.436,
+   "file": "line_09.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Who else is in stage eleven? Follow for part three.",
+   "start": 29.756,
+   "end": 32.788,
+   "file": "line_10.wav"
+  }
+ ],
+ "total": 34.708,
+ "voice": "hq"
+}

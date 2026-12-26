@@ -1,0 +1,58 @@
+"""SELF CHECKOUT, the four-part mystery.  Shots live in world.py.
+Truth: every night at 3:07 a new Sam walks into Aisle 4, and at 3:08 the last one walks out as the Customer, a bag on his head.  People cannot see a Customer in the shop, only cameras can.
+The shovel, the tape and the name tag of Part 1 are the last Sam trying to stop the next one.  Part 4 ends on the first second of Part 1."""
+CAST = {'n': 'Sam, telling it', 'c': 'checkout machine', 'm': 'the Customer, in Sam\'s own voice', 'o': 'the last Sam'}
+PARTS = {
+1: dict(title='who buys a shovel at 3am. WE ARE CLOSED', out='SelfCheckout_Part1.mp4', hush=1.5, punch=1, bpm=104, key='shovel closed only first tape nobody name tag sam mine still receipt aisle four lights voice', low=['closed', 'tag', 'said', 'mine'], high=['receipt'], lines=[
+ ('hook', 'n', 'Somebody just bought a shovel at self checkout.', .35, [(60, 0), (61, .52)], {'beep': [1.32], 'say': 1.04}),
+ ('closed', 'n', 'The store closed three hours ago.', .30, [(62, 0)], {'say': 1.0}),
+ ('alone', 'n', "It's my first night. And I'm the only one here.", .45, [(63, 0), (64, .50)], {'say': 1.04}),
+ ('tape', 'c', 'One roll of tape.', .30, [(65, -.28)], {'beep': [-.22]}),
+ ('nobody', 'n', 'There was nobody at the machine.', .55, [(66, 0)], {'breath': [.9], 'say': .98}),
+ ('tag', 'c', 'One name tag.', .35, [(67, -.28)], {'beep': [-.22]}),
+ ('said', 'n', "It said Sam. That's my name.", .40, [(68, 0)], {'riser': [.4], 'say': .94}),
+ ('mine', 'n', 'But mine was still on my shirt.', .50, [(69, 0)], {'say': .94}),
+ ('receipt', 'n', 'Then it printed a receipt. Pickup, aisle four.', .40, [(100, 0)], {'print': [.1], 'say': 1.02}),
+ ('three', 'n', "We don't have an aisle four.", .55, [(101, 0)], {'say': .92}),
+ ('dark', 'n', 'The lights went out.', 1.55, [(102, 0), (103, 1.75)], {'thud': [.10, .35, .60, .85], 'scare': [1.78], 'say': 1.0}),
+ ('call', 'm', 'Sam? Come here.', .50, [(104, 0)], {'breath': [.1]}),
+ ('voice', 'n', 'It was using my voice.', .15, [(105, 0), (106, .55)], {'say': .86, 'riser': [.2]})]),
+2: dict(at={'unexp': 175, 'food': 690, 'sam': 575, 'video': 330, 'first': 250}, bed=.62, ceil=.74, title='My Own Voice Called Me Into Aisle 4', out='SelfCheckout_Part2.mp4', hush=1.3, punch=1, bpm=108, key='own voice followed longer building food name tags thousands sam unexpected turned shook begging video walking yesterday first', low=['long', 'turn', 'ran'], lines=[
+ ('hook', 'n', "If something calls you in your own voice, don't follow it.", .25, [(70, 0)], {'say': 1.04}),
+ ('call2', 'm', 'Sam?', .35, [], {}),
+ ('went', 'n', 'I followed it.', .45, [(71, 0)], {'say': .92}),
+ ('long', 'n', 'Aisle four is longer than the whole building.', .35, [(72, 0)], {'say': 1.02}),
+ ('food', 'n', "There's no food on the shelves. Just name tags. Thousands of them.", .30, [(73, 0), (74, .55)], {'say': 1.04}),
+ ('sam', 'n', 'And every single one says Sam.', .50, [(75, 0)], {'riser': [.5], 'say': .92}),
+ ('unexp', 'c', 'Unexpected item in aisle four.', .55, [(76, -.05)], {'beep': [-.05]}),
+ ('turn', 'n', 'I turned around.', 1.75, [(77, 0), (78, 1.75)], {'scare': [1.78], 'say': .92}),
+ ('shook', 'n', "It didn't grab me. It just shook its head. Like it was begging me to leave.", .35, [(79, 0), (115, .60)], {'say': 1.0, 'breath': [.8, 2.6]}),
+ ('ran', 'n', 'So I ran back to the register. It was playing a video.', .30, [(110, 0), (111, .52)], {'say': 1.08}),
+ ('video', 'n', 'Me, walking into aisle four. Yesterday.', .50, [(112, 0), (113, .22)], {'riser': [.9], 'say': .94}),
+ ('first', 'n', 'But this is my first night here.', .20, [(114, 0)], {'say': .86})]),
+3: dict(title='The Machine Has 400 Videos of Me', out='SelfCheckout_Part3.mp4', hush=1.5, punch=1, bpm=108, key='four hundred videos one night same seven eight something else sam customer itself six promised already inside', low=['welcome', 'own', 'hook', 'open', 'inside'], at={'one': 250, 'same': 330, 'inout': 330, 'six': 300}, lines=[
+ ('hook', 'n', 'This machine has four hundred videos of me.', .30, [(80, 0)], {'say': 1.04}),
+ ('one', 'n', "I've worked here for one night.", .45, [(81, 0)], {'say': .94}),
+ ('same', 'n', "They're all the same. At three oh seven, I walk into aisle four.", .40, [(82, 0), (83, .34)], {'say': 1.04}),
+ ('else', 'n', 'And at three oh eight, something else walks out.', .50, [(84, 0)], {'say': .94, 'riser': [1.2]}),
+ ('inout', 'n', 'Every night, one Sam goes in. And one customer comes out.', .45, [(85, 0), (86, .55)], {'say': 1.0}),
+ ('welcome', 'c', 'Welcome back, Sam.', .45, [(88, -.10)], {'beep': [-.08]}),
+ ('own', 'c', 'Would you like to use your own bag?', .55, [(89, 0)], {'paper': [.3, 1.0]}),
+ ('six', 'n', 'It was three oh six.', .35, [(120, 0)], {'say': .94, 'tap': [.2]}),
+ ('move', 'n', "So I closed my eyes. I promised myself I wouldn't move.", .55, [(121, 0)], {'say': 1.0, 'breath': [.8]}),
+ ('open', 'n', 'And when I opened them...', 1.60, [(122, 0), (123, 2.35)], {'say': .92, 'scare': [2.38]}),
+ ('inside', 'n', 'I was already inside.', .25, [(124, 0)], {'say': .84})]),
+4: dict(title="Don't Look Under the Bag", out='SelfCheckout_Part4.mp4', hush=1.6, punch=1, bpm=100, key='face paper bag me stop shovel break tape close name tag warn back thank hands three new kid see one way', low=['warn', 'thanks', 'again', 'shovel', 'one'], lines=[
+ ('hook', 'n', 'The thing in aisle four is taking off its face.', .40, [(90, 0)], {'say': 1.0, 'paper': [.5, 1.2]}),
+ ('paper', 'n', "It's only a paper bag. And under it...", 1.60, [(91, 0), (92, 3.55)], {'say': .96, 'scare': [3.58], 'paper': [2.2]}),
+ ('me', 'n', 'was me.', .45, [], {'say': .84}),
+ ('tried', 'o', 'I tried to stop you.', .45, [(93, 0)], {}),
+ ('shovel', 'n', 'The shovel was to break the machine.', .20, [(94, 0)], {'say': 1.04, 'crack': [1.0]}),
+ ('tape', 'n', 'The tape was to close the aisle.', .20, [(95, 0)], {'say': 1.04}),
+ ('warn', 'n', 'And the name tag was a warning. I never checked the back.', .45, [(96, 0)], {'say': 1.0, 'riser': [1.4]}),
+ ('thanks', 'c', 'Thank you, Sam. Please take your bag.', .30, [(97, -.05)], {'beep': [-.05]}),
+ ('hands', 'n', 'It was already in my hands.', .90, [(98, 0)], {'say': .92, 'paper': [1.2, 1.7]}),
+ ('again', 'n', "Then it was three A.M. And there was a new kid across the store.", .40, [(99, 0), (130, .42)], {'say': 1.0}),
+ ('way', 'n', "Out here, he can't see me. So there's only one way to warn him.", .50, [(131, 0)], {'say': .94}),
+ ('one', 'c', 'One shovel.', .10, [(132, -.35)], {'beep': [-.22]})]),
+}

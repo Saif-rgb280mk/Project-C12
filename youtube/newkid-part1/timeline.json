@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "A new kid sat next to me in class. Nobody else could see him.",
+   "start": 0.35,
+   "end": 4.207,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "seat",
+   "text": "The teacher marked his seat absent. While he was sitting in it.",
+   "start": 4.657,
+   "end": 7.942,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "note",
+   "text": "He passed me a note. Find locker two one seven.",
+   "start": 8.393,
+   "end": 11.658,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "locker",
+   "text": "Our school doesn't have a locker two one seven. They stop at two one six.",
+   "start": 15.309,
+   "end": 20.218,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "gap",
+   "text": "But next to two one six, there was a tiny locker. Painted over. With a lock.",
+   "start": 20.668,
+   "end": 26.781,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And the code was my birthday. Part two. What do you think was inside?",
+   "start": 27.231,
+   "end": 32.646,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "note",
+   "text": "Please. Find it before Friday.",
+   "speaker": "kid",
+   "start": 12.108,
+   "end": 14.859,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 34.696,
+ "voice": "hq"
+}

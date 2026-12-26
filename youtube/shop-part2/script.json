@@ -1,0 +1,84 @@
+{
+ "title": "he brought his own bag. it's on his head",
+ "out": "SelfCheckout_Part2.mp4",
+ "cast": {
+  "n": "boy",
+  "c": "teacher",
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
+ },
+ "low": [
+  "rule"
+ ],
+ "lines": [
+  [
+   "out",
+   "c",
+   "Item removed from bagging area."
+  ],
+  [
+   "means",
+   "n",
+   "That means a monster just climbed out of the grocery bag."
+  ],
+  [
+   "hide",
+   "n",
+   "I ran, and hid behind aisle one. Shh. Don't make a sound."
+  ],
+  [
+   "check",
+   "n",
+   "It checked aisle three. Then, aisle two."
+  ],
+  [
+   "where",
+   "m",
+   "Sam. Where are you?"
+  ],
+  [
+   "rule",
+   "n",
+   "Remember the rule. It can't take me, unless it scans me."
+  ],
+  [
+   "easy",
+   "n",
+   "So if I stay away from the checkout, I should be safe. Right?"
+  ],
+  [
+   "gun",
+   "n",
+   "Wrong. It brought a scanner with it."
+  ],
+  [
+   "worker",
+   "c",
+   "One night worker."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for part three! And don't let it scan you."
+  ]
+ ],
+ "starts": [
+  0.05,
+  1.96,
+  4.87,
+  8.66,
+  10.92,
+  13.17,
+  15.98,
+  19.29,
+  21.32,
+  24.03
+ ],
+ "card": {
+  "from": 23.78,
+  "press": 1.15,
+  "big": "FOR PART 3",
+  "like": "LIKE if you'd hide"
+ }
+}

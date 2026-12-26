@@ -1,0 +1,98 @@
+{
+ "title": "What Scares A Giant Hand? 😨",
+ "out": "InItsHand_Part2.mp4",
+ "cast": {
+  "n": "boy",
+  "g": "dad",
+  "v": "teacher",
+  "m": "dad"
+ },
+ "lines": [
+  [
+   "close",
+   "n",
+   "If you hear your grandpa knocking tonight, don't open the door."
+  ],
+  [
+   "help",
+   "v",
+   "We're trapped! Somebody help us!"
+  ],
+  [
+   "shake",
+   "n",
+   "A giant hand had grabbed our whole town. But it wasn't squeezing. It was shaking. Like it was scared."
+  ],
+  [
+   "what",
+   "n",
+   "So what scares a giant hand?"
+  ],
+  [
+   "that",
+   "n",
+   "That."
+  ],
+  [
+   "smell",
+   "n",
+   "And it was smelling us."
+  ],
+  [
+   "knock",
+   "n",
+   "Then it knocked."
+  ],
+  [
+   "voice",
+   "m",
+   "Buddy? It's grandpa. Let me in."
+  ],
+  [
+   "next",
+   "n",
+   "But grandpa was standing right next to me."
+  ],
+  [
+   "dont",
+   "g",
+   "No, no, no. Do not answer that."
+  ],
+  [
+   "hide",
+   "n",
+   "The hand wasn't trapping us. It was hiding us."
+  ],
+  [
+   "hear",
+   "m",
+   "I can hear you, buddy."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for part three. And don't open your door."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.98,
+  5.13,
+  10.3,
+  11.91,
+  13.25,
+  14.5,
+  15.56,
+  18.4,
+  20.52,
+  23.13,
+  25.44,
+  28.69
+ ],
+ "card": {
+  "from": 28.44,
+  "press": 1.15,
+  "big": "FOR PART 3",
+  "like": "LIKE if you'd stay quiet"
+ }
+}

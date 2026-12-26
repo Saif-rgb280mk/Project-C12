@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I threw the phone in a drawer. The camera kept clicking.",
+   "start": 0.35,
+   "end": 3.307,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "click",
+   "text": "Click. Click. Every few seconds, from inside the drawer.",
+   "start": 3.757,
+   "end": 8.887,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "open",
+   "text": "I opened it. The screen said, recording.",
+   "start": 9.337,
+   "end": 12.037,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "screen",
+   "text": "On the screen, my room. Me, holding the phone. And behind me, it.",
+   "start": 12.487,
+   "end": 17.888,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "still",
+   "text": "I didn't move. I didn't breathe. It leaned closer to the screen.",
+   "start": 20.52,
+   "end": 24.743,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "I never turned around. Would you? Comment below.",
+   "start": 25.193,
+   "end": 28.002,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "screen",
+   "text": "Turn around.",
+   "speaker": "it",
+   "start": 18.338,
+   "end": 20.07,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.052,
+ "voice": "hq"
+}

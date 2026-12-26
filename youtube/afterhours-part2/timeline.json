@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The thing in my uniform stopped right in front of me.",
+   "start": 0.35,
+   "end": 3.178,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "face",
+   "text": "It had a face. But it was drawn on. With a marker.",
+   "start": 3.628,
+   "end": 7.484,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "room",
+   "text": "I ran back to room thirteen and locked the door.",
+   "start": 7.934,
+   "end": 10.446,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "board",
+   "text": "On the whiteboard, someone had written my name. And today's date.",
+   "start": 10.896,
+   "end": 15.09,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "list",
+   "text": "But that wasn't the worst part. Under it, every name in my class. All crossed out.",
+   "start": 15.54,
+   "end": 20.969,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then someone knocked on the classroom door. Part three is the last one.",
+   "start": 21.419,
+   "end": 25.639,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "It's me. Let me in.",
+   "speaker": "it",
+   "start": 26.089,
+   "end": 29.351,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.401,
+ "voice": "hq"
+}

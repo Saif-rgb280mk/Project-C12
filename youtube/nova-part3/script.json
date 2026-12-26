@@ -1,0 +1,46 @@
+{
+  "title": "NOVA (Part 3)",
+  "world": "nova",
+  "music": "horror2",
+  "out": "Nova_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Nova was unplugged. But she kept talking."
+    },
+    {
+      "beat": "power",
+      "text": "Then the power went out. In the whole building."
+    },
+    {
+      "beat": "ring",
+      "text": "Her light turned on anyway. Blue. Then red."
+    },
+    {
+      "beat": "tired",
+      "text": "She said the thing under my bed was tired of waiting."
+    },
+    {
+      "beat": "look",
+      "text": "I turned on my flashlight. And slowly looked under the bed."
+    },
+    {
+      "beat": "end",
+      "text": "Nova was never talking to me. Would you look? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "tired",
+      "text": "She says you can stop pretending to sleep.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    },
+    {
+      "after": "look",
+      "text": "Found you.",
+      "file": "ent_01.wav",
+      "speaker": "it"
+    }
+  ]
+}

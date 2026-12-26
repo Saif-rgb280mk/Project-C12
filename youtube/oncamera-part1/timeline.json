@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "My new phone camera sees something my eyes can't.",
+   "start": 0.35,
+   "end": 3.9,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "selfie",
+   "text": "I took a selfie in my room. Behind me, in the doorway, a tall shape.",
+   "start": 4.35,
+   "end": 8.687,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "I turned around. The doorway was empty.",
+   "start": 9.137,
+   "end": 11.48,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "again",
+   "text": "I took another photo. It was closer. Halfway across my room.",
+   "start": 11.93,
+   "end": 16.135,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "flash",
+   "text": "So I turned on the flash, and took one more.",
+   "start": 16.585,
+   "end": 19.566,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "It was right next to me, staring into the lens. Part two is coming.",
+   "start": 20.016,
+   "end": 24.377,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "I can see you too.",
+   "speaker": "it",
+   "start": 24.827,
+   "end": 27.382,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 29.432,
+ "voice": "hq"
+}

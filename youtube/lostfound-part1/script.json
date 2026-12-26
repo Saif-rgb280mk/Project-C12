@@ -1,0 +1,54 @@
+{
+ "title": "Lost and Found (Part 1)",
+ "world": "lost",
+ "music": "drive",
+ "out": "LostFound_Part1.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "My shoe was in the lost and found. But I was still wearing it."
+  },
+  {
+   "beat": "label",
+   "text": "Same scuff. Same purple lace. And someone had sewn a tiny red S inside."
+  },
+  {
+   "beat": "bus",
+   "text": "I put it back. At three, I ran for the bus, and my foot went cold. Shoe gone."
+  },
+  {
+   "beat": "key",
+   "text": "Next day, I looked again. My house key was in there."
+  },
+  {
+   "beat": "pocket",
+   "text": "I checked my pocket. Still had it."
+  },
+  {
+   "beat": "bell",
+   "text": "Ms. Bell at the desk didn't even look up."
+  },
+  {
+   "beat": "end",
+   "text": "So, obviously, I took it early."
+  }
+ ],
+ "voices": [
+  {
+   "after": "bell",
+   "text": "Never take it early. It hates that.",
+   "file": "ent_00.wav",
+   "speaker": "bell"
+  }
+ ],
+ "drops": [
+  [
+   23.05,
+   26.1
+  ],
+  [
+   27.95,
+   31
+  ]
+ ]
+}

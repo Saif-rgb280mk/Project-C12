@@ -1,0 +1,48 @@
+{
+  "title": "Closing Time (Part 1)",
+  "world": "mall",
+  "music": "horror2",
+  "out": "ClosingTime_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Never fall asleep in a mall right before it closes."
+    },
+    {
+      "beat": "hide",
+      "text": "Me and my friend Leo were playing hide and seek at closing time."
+    },
+    {
+      "beat": "asleep",
+      "text": "I hid in a changing room. And I fell asleep."
+    },
+    {
+      "beat": "wake",
+      "text": "When I woke up, it was two A M. The mall was dark."
+    },
+    {
+      "beat": "escalator",
+      "text": "But the escalators were still running."
+    },
+    {
+      "beat": "window",
+      "text": "In a store window, one mannequin was facing the wrong way. Facing me."
+    },
+    {
+      "beat": "speaker",
+      "text": "Then the speakers turned on."
+    },
+    {
+      "beat": "end",
+      "text": "And every mannequin in the window turned its head. Part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "speaker",
+      "text": "Attention shoppers. The mall is closed. Please stay where you are.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    }
+  ]
+}

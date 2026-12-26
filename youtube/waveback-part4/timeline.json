@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The hand in the window wears a green ring. So does Mrs. Hale.",
+   "start": 0.35,
+   "end": 4.01,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "zoom",
+   "text": "I zoomed in. The one in the window is real. It has a crack in it.",
+   "start": 4.46,
+   "end": 8.626,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "paint",
+   "text": "Mrs. Hale's ring is painted on.",
+   "start": 9.076,
+   "end": 10.689,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "watch",
+   "text": "So I watched the hand again. Properly this time.",
+   "start": 11.139,
+   "end": 13.62,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "sos",
+   "text": "Three short. Three long. Three short.",
+   "start": 14.07,
+   "end": 15.713,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "help",
+   "text": "It was never waving hello. That's S O S.",
+   "start": 16.163,
+   "end": 18.726,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "silence",
+   "text": "I put my phone down. The whole street had gone quiet.",
+   "start": 19.176,
+   "end": 22.288,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And right behind me,",
+   "start": 22.738,
+   "end": 23.83,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "Sweetie. You stopped waving.",
+   "speaker": "hale",
+   "start": 24.28,
+   "end": 26.422,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 28.472,
+ "voice": "hq"
+}

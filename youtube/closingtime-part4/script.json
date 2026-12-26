@@ -1,0 +1,44 @@
+{
+  "title": "Closing Time (Part 4)",
+  "world": "mall",
+  "music": "horror2",
+  "out": "ClosingTime_Part4.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Behind the staff only door, there were hundreds of mannequins."
+    },
+    {
+      "beat": "tags",
+      "text": "Every one had a name tag. Real names."
+    },
+    {
+      "beat": "posters",
+      "text": "The same names from the missing posters at the entrance."
+    },
+    {
+      "beat": "leo",
+      "text": "And at the end of the row was Leo. Standing perfectly still."
+    },
+    {
+      "beat": "arm",
+      "text": "His arm was turning smooth. And white. Like plastic."
+    },
+    {
+      "beat": "lights",
+      "text": "Then the power went out."
+    },
+    {
+      "beat": "end",
+      "text": "Battery, nine percent. Part five."
+    }
+  ],
+  "voices": [
+    {
+      "after": "arm",
+      "text": "I can't feel my legs. Get me out of here.",
+      "file": "ent_00.wav",
+      "speaker": "friend2"
+    }
+  ]
+}

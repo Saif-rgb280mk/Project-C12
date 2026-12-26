@@ -1,0 +1,87 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Never cover a mirror that is watching you. I did.",
+   "start": 0.35,
+   "end": 4.255,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "sheet",
+   "text": "I threw a blanket over it, and told myself it was just a dream.",
+   "start": 4.705,
+   "end": 8.847,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "knock",
+   "text": "Then the knocking started. From inside the glass.",
+   "start": 9.297,
+   "end": 12.144,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "three",
+   "text": "Three knocks. Every night. At three oh three.",
+   "start": 14.784,
+   "end": 18.017,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "slide",
+   "text": "On the third night, the blanket slid off by itself.",
+   "start": 18.467,
+   "end": 20.88,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "empty",
+   "text": "My room was in the mirror. My bed was in the mirror.",
+   "start": 21.33,
+   "end": 24.435,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "gone",
+   "text": "But I wasn't.",
+   "start": 24.885,
+   "end": 25.664,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "behind",
+   "text": "Something tall was standing right where I should have been.",
+   "start": 26.114,
+   "end": 28.643,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Part three. Don't look behind you.",
+   "start": 31.482,
+   "end": 34.03,
+   "file": "line_08.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "knock",
+   "text": "Let me out.",
+   "speaker": "it",
+   "start": 12.594,
+   "end": 14.334,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "behind",
+   "text": "Your turn.",
+   "speaker": "it",
+   "start": 29.093,
+   "end": 31.032,
+   "file": "ent_01.wav"
+  }
+ ],
+ "total": 36.08,
+ "voice": "hq"
+}

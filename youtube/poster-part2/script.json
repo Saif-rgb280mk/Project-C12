@@ -1,0 +1,110 @@
+{
+ "title": "I Have Two Moms and Only One of Them Eats",
+ "out": "MissingTomorrow_Part2.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "q": "mom, on the phone",
+  "f": "mom, in the kitchen",
+  "w": "mom, behind the door"
+ },
+ "low": [
+  "clock",
+  "who"
+ ],
+ "high": [
+  "eat",
+  "gift",
+  "red"
+ ],
+ "tag": {
+  "year": "MOM, on the phone",
+  "who": "MOM, on the phone"
+ },
+ "key": [
+  "moms",
+  "phone",
+  "kitchen",
+  "morning",
+  "clock",
+  "twelve",
+  "day",
+  "eat",
+  "red"
+ ],
+ "say": [
+  1.02,
+  1,
+  0.94,
+  0.98,
+  0.94,
+  0.92,
+  1,
+  1,
+  0.9,
+  1
+ ],
+ "lines": [
+  [
+   "two",
+   "n",
+   "I have two moms. One is on the phone. One is in my kitchen."
+  ],
+  [
+   "year",
+   "q",
+   "Baby? You've been gone for a year."
+  ],
+  [
+   "saw",
+   "n",
+   "I saw her this morning."
+  ],
+  [
+   "clock",
+   "n",
+   "Then I looked at the clock. Four twelve."
+  ],
+  [
+   "all",
+   "n",
+   "It's been four twelve all day."
+  ],
+  [
+   "eat",
+   "n",
+   "And I have never seen my mom eat."
+  ],
+  [
+   "who",
+   "q",
+   "Baby? Who is in there with you?"
+  ],
+  [
+   "gift",
+   "f",
+   "I got you something, sweetie."
+  ],
+  [
+   "red",
+   "n",
+   "It was a red hoodie."
+  ],
+  [
+   "last",
+   "f",
+   "Put it on. It's almost tomorrow."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.75,
+  5.94,
+  7.88,
+  10.49,
+  12.86,
+  15.43,
+  17.54,
+  19.5,
+  22.19
+ ]
+}

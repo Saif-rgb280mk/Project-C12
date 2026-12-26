@@ -1,0 +1,40 @@
+{
+  "title": "The Receipt From Tomorrow (Part 3)",
+  "world": "store",
+  "music": "horror2",
+  "out": "Receipt_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I had to find the old man from the receipt."
+    },
+    {
+      "beat": "footage",
+      "text": "I checked the security footage. He walked in at seven fifteen."
+    },
+    {
+      "beat": "hand",
+      "text": "I zoomed in. He had a scar on his left hand. Just like mine."
+    },
+    {
+      "beat": "tag",
+      "text": "And on his coat, an old faded name tag. It said, Sam. My name."
+    },
+    {
+      "beat": "back",
+      "text": "On the back of the receipt, one more line. In my handwriting."
+    },
+    {
+      "beat": "end",
+      "text": "You'll understand when you're old. Did you catch the clue in part one? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "back",
+      "text": "Keep the receipt.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

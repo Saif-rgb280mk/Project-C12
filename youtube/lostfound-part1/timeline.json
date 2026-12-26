@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "My shoe was in the lost and found. But I was still wearing it.",
+   "start": 0.35,
+   "end": 3.989,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "label",
+   "text": "Same scuff. Same purple lace. And someone had sewn a tiny red S inside.",
+   "start": 4.439,
+   "end": 8.633,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "bus",
+   "text": "I put it back. At three, I ran for the bus, and my foot went cold. Shoe gone.",
+   "start": 9.083,
+   "end": 14.218,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "key",
+   "text": "Next day, I looked again. My house key was in there.",
+   "start": 14.668,
+   "end": 17.748,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "pocket",
+   "text": "I checked my pocket. Still had it.",
+   "start": 18.198,
+   "end": 20.028,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "bell",
+   "text": "Ms. Bell at the desk didn't even look up.",
+   "start": 20.478,
+   "end": 23.032,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "So, obviously, I took it early.",
+   "start": 26.453,
+   "end": 28.023,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "bell",
+   "text": "Never take it early. It hates that.",
+   "speaker": "bell",
+   "start": 23.482,
+   "end": 26.003,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.073,
+ "voice": "hq"
+}

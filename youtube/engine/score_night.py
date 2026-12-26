@@ -1,0 +1,126 @@
+"""Night-horror soundtrack: sampled orchestra (FluidR3 GM soundfont, MIT) + CC0 recordings (Sonic Pi set) + designed wind, breath and bones.
+Usage: python3 score_night.py EPISODE   (reads script.json "starts" and score.json; writes mix.wav)"""
+import sys, json, subprocess, tempfile, numpy as np, soundfile as sf, mido
+from pathlib import Path
+from scipy.signal import butter, sosfilt, fftconvolve, resample_poly, resample
+ep = Path(sys.argv[1]); sc = json.loads((ep/'script.json').read_text()); q = json.loads((ep/'score.json').read_text()); SR = 48000; T = q['end']; N = int(T*SR); rng = np.random.default_rng(7); SP = '/usr/share/sonic-pi/samples/'
+def filt(x, f, kind, o=2): return sosfilt(butter(o, f, kind, fs=SR, output='sos'), x, axis=0)
+def bus(): return np.zeros((N+SR*6, 2), 'f4')
+def put(b, x, t, g=1, pan=0):
+    x = np.asarray(x, 'f4'); x = np.stack([x, x], 1) if x.ndim == 1 else x; i = int(t*SR); 
+    if i < 0: x = x[-i:]; i = 0
+    n = min(len(x), len(b)-i); b[i:i+n] += x[:n]*g*np.array([min(1, 1-pan), min(1, 1+pan)], 'f4')
+def smp(name, rate=1, rev=False, dur=None):
+    x, sr = sf.read(SP+name+'.flac', dtype='float32'); x = x if x.ndim > 1 else np.stack([x, x], 1); x = resample(x, int(len(x)*SR/sr/rate)); x = x[::-1] if rev else x; x = x[:int(dur*SR)] if dur else x; k = min(len(x)//4, 2400); x = x.copy(); x[-k:] *= np.linspace(1, 0, k)[:, None]; return x/np.abs(x).max()
+def env(n, pts): t, v = zip(*pts); return np.interp(np.arange(n)/SR, t, v)[:, None]
+def hall(sec, lp, seed): n = int(sec*SR); r = np.random.default_rng(seed).normal(size=(n, 2))*np.exp(-6.9*np.arange(n)/n)[:, None]; r = filt(filt(r, lp, 'low', 1), 140, 'high', 1); return r/np.sqrt((r**2).sum(0))
+def wet(x, sec, lp, seed=1): h = hall(sec, lp, seed); return np.stack([fftconvolve(x[:, c], h[:, c])[:len(x)] for c in (0, 1)], 1)
+# ---------- orchestra: notes are [program, start, length, midi note, velocity, pan 0-127]
+def orch(notes, gain=.5):
+    m = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); m.tracks.append(tr); ev = []; ch = {}
+    for p, t, d, n, v, pan in notes:
+        k = (p, pan)
+        if k not in ch: c = len(ch); c += c >= 9; ch[k] = c; ev += [(0, mido.Message('program_change', channel=c, program=p)), (0, mido.Message('control_change', channel=c, control=10, value=pan))]
+        ev += [(t+.01, mido.Message('note_on', channel=ch[k], note=n, velocity=v)), (t+d, mido.Message('note_off', channel=ch[k], note=n, velocity=0))]
+    ev.sort(key=lambda e: e[0]); last = 0
+    for t, msg in ev: k = int(round(t*960)); tr.append(msg.copy(time=k-last)); last = k
+    d = tempfile.mkdtemp(); m.save(d+'/a.mid'); subprocess.run(['fluidsynth', '-ni', '-R', '0', '-C', '0', '-g', str(gain), '-r', str(SR), '-F', d+'/a.wav', '/usr/share/sounds/sf2/FluidR3_GM.sf2', d+'/a.mid'], check=True, capture_output=True)
+    x, _ = sf.read(d+'/a.wav', dtype='float32'); o = bus(); n = min(len(o), len(x)); o[:n] = x[:n]; return o
+TREM, PIZZ, BASS, STR, CHOIR, PIANO, TIMP, HORN, TBN, VLN, CEL = 44, 45, 43, 48, 52, 0, 47, 60, 57, 40, 42
+bt = 60/q['bpm']; notes = []; stop = q['stop']
+prog = [38, 38, 39, 38, 36, 37, 38, 39]       # D D Eb D C C# D Eb: a creeping half-step bass
+def bar_root(t): return prog[int(t/(bt*4)) % len(prog)]
+t = 0; i = 0
+while t < stop-.05:      # the engine: a low spiccato pulse that never settles, thicker as it goes
+    r = bar_root(t); quiet = any(a <= t < b for a, b in q['holds']); lvl = np.interp(t, [0, 8, 16, 28], [70, 78, 86, 104]); pat = [0, 0, 12, 0, 1, 0, 12, 6]; n = r+12+pat[i % 8]
+    if not quiet:
+        notes += [(CEL, t, bt*.30, n, int(lvl*(1 if i % 4 == 0 else .72)), 45), (PIZZ, t, bt*.4, n+12, int(lvl*.62*(1 if i % 2 == 0 else .6)), 82)]
+        if i % 8 == 0: notes += [(BASS, t, bt*3.6, r, 100, 64), (TIMP, t, 1.5, r, int(lvl*.85), 64)]
+        if t > 16 and i % 2: notes += [(CEL, t+bt/4, bt*.2, n, int(lvl*.55), 50)]
+    t += bt/2; i += 1
+for a, b, ns, v in q['choir']: notes += [(CHOIR, a, b-a, n, v, 40+20*k) for k, n in enumerate(ns)]
+for a, b, ns, v in q['tremolo']: notes += [(TREM, a, b-a, n, v, 30+16*k) for k, n in enumerate(ns)]
+for a, n, v in q['piano']: notes += [(PIANO, a, 3.2, n, v, 72), (PIANO, a+.02, 3.2, n+13, int(v*.55), 50)]     # a clashing note a hair late
+music = orch(notes)
+hit = orch([(p, q['scare'], 1.6, n, 127, pan) for p, ns, pan in ((STR, (50, 51, 56, 57, 62, 63, 68), 40), (TREM, (74, 75, 80, 81, 86, 87), 88), (TBN, (38, 39, 44, 45), 60), (HORN, (50, 51, 57), 76), (TIMP, (38, 39), 64)) for n in ns], .9)
+# ---------- place and body sounds
+fx = bus(); amb = bus(); n = N+SR*6
+w = rng.normal(size=(n, 2)); tt = np.arange(n)/SR; sw = (.55+.3*np.sin(tt*.55)+.15*np.sin(tt*1.7+1))[:, None]
+amb += (filt(w, [160, 620], 'band')*1.7*sw+filt(w, [900, 1500], 'band', 3)*.30*sw**3+filt(w, 90, 'low')*2.2).astype('f4')*.10
+dr = smp('ambi_haunted_hum', .5); [put(amb, dr*env(len(dr), [(0, 0), (1.5, 1), (len(dr)/SR-1.5, 1), (len(dr)/SR, 0)]), k*(len(dr)/SR-1.5), .30) for k in range(5) if k*(len(dr)/SR-1.5) < T]
+if q.get('back'):      # the shop itself: freezer hum, a buzzing tube, something settling far off
+    hz = sum(np.sin(2*np.pi*60*h*tt+h)*a for h, a in ((1, .5), (2, 1), (3, .25), (4, .45), (6, .2))); bz = filt(np.sign(np.sin(2*np.pi*120*tt))*(.5+.5*(np.sin(2*np.pi*.37*tt)*np.sin(2*np.pi*7.3*tt) > .55)), [1800, 5200], 'band'); amb += np.stack([hz*.012+bz*.010, hz*.012+bz*.006], 1).astype('f4')
+    [put(fx, smp('perc_impact1', .40, dur=1.6), t, .16, p) for t, p in ((4.3, -.6), (11.7, .7), (19.1, -.4)) if t < q['stop']]
+for t in q['crow']: put(fx, smp('misc_crow', .82), t, .20, -.6)
+def heart(t, g):
+    for d, a in ((0, 1), (.21, .7)): m = int(.22*SR); x = np.arange(m)/SR; put(fx, np.sin(2*np.pi*(46*x+1.6*(1-np.exp(-x*32))))*np.exp(-x*17), t+d, g*a)
+for a, b, per, g in q['heart']:
+    t = a
+    while t < b: heart(t, g); t += per
+for t, g, p in q['tap']: put(fx, filt(smp('perc_snap2', 1.5+.3*rng.random()), 1200, 'high'), t, g, p); put(fx, smp('elec_wood', 1.8), t, g*.35, p)                # long nails on wood
+for t, r, g in q['door']: put(fx, smp('perc_door', r), t, g)
+for t, g in q['boom']: bm = smp('misc_cineboom', .8, dur=3.2); put(fx, filt(bm, 1800, 'low')*np.exp(-np.arange(len(bm))/SR*1.1)[:, None], t, g); put(fx, smp('bd_boom', .55), t, g*.8)
+for t, d, g in q['riser']: x = smp('ambi_dark_woosh', 1, True); x = resample(x, int(d*SR)); put(fx, x*np.linspace(0, 1, len(x))[:, None]**2, t, g); s = rng.normal(size=(len(x), 2)); put(fx, filt(s, [500, 3800], 'band')*np.linspace(0, 1, len(x))[:, None]**3*.22, t, g)
+for t, g in q['crack']:
+    for k in range(7): put(fx, filt(smp(['perc_snap', 'elec_wood', 'perc_impact2'][k % 3], .55+.7*rng.random(), dur=.25), 180, 'high'), t+k*.05*rng.uniform(.4, 2.6), g*rng.uniform(.4, 1), rng.uniform(-.5, .5))
+def breath(t, d, g):
+    m = int(d*SR); x = rng.normal(size=m); e = np.sin(np.linspace(0, np.pi, m))**1.4; y = sum(filt(x, [f*.82, f*1.2], 'band')*a for f, a in ((420, 1), (950, .6), (2300, .30))); rat = .65+.35*np.sign(np.sin(2*np.pi*np.cumsum(27+9*np.sin(np.arange(m)/SR*3))/SR)); put(fx, y*e*rat*1.6, t, g)
+for t, d, g in q['breath']: breath(t, d, g)
+for t, g in q['cry']:      # the thing's voice: a crow slowed until it sounds like a throat, plus a low growl
+    for r, a in ((.24, 1), (.31, .7), (.155, .9)): x = smp('misc_crow', r); put(fx, np.tanh(x*3)*.6, t, g*a)
+    put(fx, np.tanh(filt(smp('misc_crow', .5), 400, 'high')*4)*.4, t+.03, g*.6)
+for t in q.get('beep', []):      # a shop scanner
+    m = int(.13*SR); x = np.arange(m)/SR; y = np.tanh(2.2*np.sin(2*np.pi*2093*x))*.75+.25*np.sin(2*np.pi*4186*x); put(fx, y*np.minimum(1, np.minimum(x/.003, (.13-x)/.006)), t, .42)
+for t in q.get('thud', []): put(fx, smp('perc_impact1', .55, dur=.9), t, .9); put(fx, smp('bd_boom', .8), t, .8); put(fx, filt(smp('elec_tick', .6), 900, 'high'), t, .5)      # a breaker going over
+for t in q.get('print', []):
+    for k in range(26): m = int(.028*SR); put(fx, filt(rng.normal(size=m), [1400, 5200], 'band')*np.hanning(m), t+k*.036, .20+.08*(k % 3 == 0), .15)
+for t in q.get('paper', []):
+    for k in range(16): m = int(rng.uniform(.006, .03)*SR); put(fx, filt(rng.normal(size=m+200), [900, 7000], 'band')[:m]*np.hanning(m), t+rng.uniform(0, .5), rng.uniform(.15, .55), rng.uniform(-.3, .3))
+rms = lambda x, a, b: np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
+# ---------- voices: dry and close, tiny room, a cold tail behind the lady
+vo = bus(); vr = bus()
+for i, (b, who, _) in enumerate(sc['lines']):
+    x, sr = sf.read(ep/'voice'/f'{i:02d}.wav', dtype='float32'); x = resample_poly(x, SR, sr); x = filt(x, 75, 'high'); x = x+.35*filt(x, 160, 'low')+.30*filt(x, 3500, 'high'); a = np.abs(x); k = int(.012*SR); lv = np.sqrt(fftconvolve(x*x, np.ones(k)/k, 'same').clip(1e-9)); x = x*np.minimum(1, (lv/.09)**-.55*1.0); x = x/np.sqrt((x[a > .02]**2).mean())*.13
+    if who in 'mo': x = x+.6*filt(x, 1300, 'high'); x = x/np.sqrt((x[np.abs(x) > .02]**2).mean())*.215      # a monster has to be understood over everything
+    if b == 'sub': k = int(.35*SR); lv = np.sqrt(fftconvolve(x*x, np.ones(k)/k, 'same').clip(1e-9)); x = x*np.clip(.15/lv, .5, 5)*np.clip(lv/.012, 0, 1)      # even level for the closing line
+    put(vo, x, sc['starts'][i]); put(vr, x, sc['starts'][i], .45 if who == 'h' else .28)
+    if who == 'h': y = x[::-1]; r = wet(np.stack([y, y], 1), 1.4, 3000)[::-1]; put(vr, r, sc['starts'][i], .16)       # reversed whisper swelling into her words
+sp = np.sqrt(fftconvolve(vo[:, 0]**2, np.ones(9600)/9600, 'same').clip(0)); duck = 1-.60*np.clip(sp/.07, 0, 1)
+dread = q.get('dread', 1.0); dr_ = bus()
+def slide(a, b, f0, f1, g, pan, k=5, to=None):      # a cluster of strings sliding slowly out of tune
+    m = int((b-a)*SR); tq = np.linspace(0, 1, m); y = np.zeros(m)
+    for j in range(k): f = f0*2**(.055*j)*(f1/f0)**(tq**1.5)*(1+.004*np.sin(2*np.pi*(4.6+.5*j)*tq*(b-a)+j)); ph = 2*np.pi*np.cumsum(f)/SR; y += sum(np.sin(h*ph+j*h)/h**1.25 for h in range(1, 9))
+    e_ = np.sin(np.pi*tq**1.3)**.8*(.75+.25*np.sign(np.sin(2*np.pi*11*tq*(b-a)))); put(dr_ if to is None else to, filt(y*e_, [180, 5200], 'band')/k, a, g, pan)
+def metal(t0, d, g, f=170, pan=0):         # a bowed sheet of metal: partials that do not belong together
+    m = int(d*SR); tq = np.arange(m)/SR; y = sum(np.sin(2*np.pi*f*r_*tq*(1+.003*np.sin(2*np.pi*.7*tq*(1+.2*k)))+k)*np.sin(np.pi*np.clip(tq/d, 0, 1)**(.6+.12*k))**2/(1+.35*k) for k, r_ in enumerate((1, 1.483, 2.137, 2.91, 4.07, 5.43, 7.19))); put(dr_, y/3, t0, g, pan)
+def groan(t0, d, g, f=48):                  # something huge, far below
+    m = int(d*SR); tq = np.arange(m)/SR; ph = 2*np.pi*np.cumsum(f*(1-.14*tq/d+.02*np.sin(2*np.pi*3.1*tq)))/SR; y = np.tanh(2.6*(np.sin(ph)+.6*np.sin(2.01*ph)+.35*np.sin(3.02*ph)))*np.sin(np.pi*tq/d)**1.2; put(dr_, filt(y, 420, 'low'), t0, g)
+if q.get('back'):
+    a_, b_ = q['back']; groan(a_, b_-a_, .34, 44); metal(a_+.6, max(.8, b_-a_-.8), .20, 157, .3); slide(a_+.3, b_-.05, 480, 900, .14, -.2)
+k_ = 0; t_ = 0.0
+while t_ < stop-1.2:
+    d_ = min(4.2, stop-t_); groan(t_, d_, .30, (49, 46, 52, 44)[k_ % 4]); metal(t_+.8, min(3.4, stop-t_-.8), .16, (170, 151, 190, 143)[k_ % 4], (-.4, .4)[k_ % 2])
+    if k_ % 2: slide(t_+.4, t_+d_, 520+60*k_, 760+70*k_, .15, (.5, -.5)[k_//2 % 2])
+    t_ += d_-.25; k_ += 1
+if q['scare']-stop > .8: slide(stop, q['scare']-.12, 900, 2100, .06, 0, to=fx)       # one thin thread of sound in the silence before the scare
+music = music+(dr_+wet(dr_, 3.0, 3400, 8)*.6)*dread*rms(music, 1, stop)/max(1e-6, rms(dr_, 1, stop))*.75
+cutm = np.ones(n); cutm[int(stop*SR):] = 0; cutm = np.convolve(cutm, np.ones(1200)/1200, 'same')
+if q.get('back'): bk_ = np.interp(tt, [q['back'][0], q['back'][0]+1.2, q['back'][1]-.12, q['back'][1]-.05], [0, .85, 1, 0]); cutm = np.maximum(cutm, bk_)      # the story goes on after the scare, so the dread comes back under it
+am = np.interp(tt, [p[0] for p in q['amb']], [p[1] for p in q['amb']])
+music *= .138/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
+mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftconvolve((mu**2).mean(1), np.ones(24000)/24000, 'same').clip(1e-9)); mu *= np.minimum(1, (e/.115)**-.7)[:, None]; mu *= q.get('bed', 1.0); F = fx+wet(fx, 2.2, 4200, 3)*.45; F *= np.interp(tt, [q['scare']-.4, q['scare']-.1, q['scare']+1.2, q['scare']+1.6], [q.get('bed', 1.0)**.8, 1, 1, q.get('bed', 1.0)**.8])[:, None]; A = amb*(am*(.6+.4*duck))[:, None]
+# roughness: screams and alarms flutter 30-150 times a second, which the brain's fear centre picks up (Arnal et al. 2015), so the scare does too
+r0 = int((q['scare']-.03)*SR); r1 = min(n, r0+int(1.3*SR)); am_ = (1+.85*np.sign(np.sin(2*np.pi*np.cumsum(62+14*np.sin(np.arange(r1-r0)/SR*9))/SR)))[:, None]/1.4; am_ = filt(am_, 900, 'low', 1); F[r0:r1] *= am_; hit[r0:r1] *= (.45+.55*am_)
+tail = np.ones(n)[:, None]
+if 'card' in sc: tail = np.interp(tt, [sc['card']['from']+.05, sc['card']['from']+.40], [1, .16])[:, None]      # the scream gets out of the way of the closing line
+if q.get('back'):      # the scream steps aside for the first line after it, which is always the one that matters
+    nx = [t for t in sc['starts'] if t > q['scare']]
+    if nx: tail = tail*np.interp(tt, [nx[0]-.45, nx[0]-.08, nx[0]+2.2, nx[0]+3.0], [1, .16, .16, 1])[:, None]
+mix = vo+wet(vr, .9, 5200, 4)*.42+mu+F*tail*(.35+.65*duck)[:, None]*.62+A*.5+(hit+wet(hit, 2.4, 5200, 5)*.35)*tail; mix = mix[:N]; mix[-int(.12*SR):] *= np.linspace(1, 0, int(.12*SR))[:, None]
+def lufs(f): return float([l for l in subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.splitlines() if l.strip().startswith('I:')][-1].split()[1])
+G = 1.0        # plain volume + soft limiter only, so the silences stay silent
+for _ in range(5):
+    y = mix*G; k = .62; a = np.abs(y); C_ = q.get('ceil', .86); y = np.where(a > k, np.sign(y)*(k+(C_-k)*np.tanh((a-k)/(C_-k))), y); sf.write(ep/'mix.wav', y, SR); L = lufs(str(ep/'mix.wav')); G *= 10**((-14.2-L)/20)
+print('loudness', L)
+m, _ = sf.read(ep/'mix.wav'); g = lambda x: [round(20*np.log10(rms(x, a, a+1)+1e-6)) for a in range(int(T))]
+print('mix  ', *g(m)); print('music', *g(mu)); print('fx   ', *g(F*.62)); print('voice', *g(vo))

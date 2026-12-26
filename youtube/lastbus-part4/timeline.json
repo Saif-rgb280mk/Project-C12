@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I was still holding Maya's hand. But Maya wasn't there.",
+   "start": 0.35,
+   "end": 3.616,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "phone",
+   "text": "Her phone was on her seat. Still recording.",
+   "start": 4.066,
+   "end": 6.948,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "video",
+   "text": "In the video, she was walking toward the back of the bus. Alone.",
+   "start": 7.398,
+   "end": 11.112,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "aisle",
+   "text": "So I followed her. But the aisle didn't end.",
+   "start": 11.562,
+   "end": 14.162,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "rows",
+   "text": "Row forty. Row eighty. Row one hundred and twenty.",
+   "start": 14.612,
+   "end": 17.273,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "voice",
+   "text": "Then I heard her. Somewhere far behind the seats.",
+   "start": 17.723,
+   "end": 20.543,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "At the end of the aisle was another driver's seat. And someone was sitting in it. Part five.",
+   "start": 23.925,
+   "end": 30.25,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "voice",
+   "text": "Don't come back here! Go drive the bus!",
+   "speaker": "friend",
+   "start": 20.993,
+   "end": 23.475,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 32.3,
+ "voice": "hq"
+}

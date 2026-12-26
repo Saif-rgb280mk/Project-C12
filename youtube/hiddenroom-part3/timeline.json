@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The notebook in the hidden room was in my handwriting.",
+   "start": 0.35,
+   "end": 2.876,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "read",
+   "text": "It was a diary. Every page, a day of my life. Even days that haven't happened.",
+   "start": 3.326,
+   "end": 9.985,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "tomorrow",
+   "text": "Tomorrow's page said. I find the room. I read this. I close the door.",
+   "start": 10.435,
+   "end": 15.79,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "choice",
+   "text": "So I did the opposite. I took the notebook, and nailed the door shut.",
+   "start": 16.24,
+   "end": 20.336,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "blank",
+   "text": "In the morning, every page in the notebook was blank.",
+   "start": 24.093,
+   "end": 27.429,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And behind my closet, I could hear someone writing. Fast. What's in there? Comment your theory.",
+   "start": 27.879,
+   "end": 34.021,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "choice",
+   "text": "That's what you always do.",
+   "speaker": "her",
+   "start": 20.786,
+   "end": 23.643,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 36.071,
+ "voice": "hq"
+}

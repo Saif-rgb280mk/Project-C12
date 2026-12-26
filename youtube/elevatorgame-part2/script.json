@@ -1,0 +1,40 @@
+{
+  "title": "The Elevator Game (Part 2)",
+  "world": "elevator",
+  "music": "horror2",
+  "out": "ElevatorGame_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Never look at the woman from floor five. I looked."
+    },
+    {
+      "beat": "face",
+      "text": "She had no face. Just smooth skin, where her face should be."
+    },
+    {
+      "beat": "down",
+      "text": "I pressed one. The elevator should go down. It went up."
+    },
+    {
+      "beat": "ten",
+      "text": "Floor ten. The doors opened. The hallway was red, and empty."
+    },
+    {
+      "beat": "doors",
+      "text": "No people. No sound. And every door in the hallway was open."
+    },
+    {
+      "beat": "end",
+      "text": "Behind me, the woman whispered. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "Wrong floor.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    }
+  ]
+}

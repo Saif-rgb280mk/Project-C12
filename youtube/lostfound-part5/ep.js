@@ -1,0 +1,44 @@
+"use strict";
+// LOST AND FOUND, part 5: say his name.
+const M = LF.mix, X = {}, I = LF.IN, OF = LF.OFF;
+window.EP = {
+  title: "Lost and Found", clean: true, capWords: 2, highlight: "#ffe14a", voiceColor: "#ffb3cb", vignette: 0.22, sunOffset: [1.5, 7, 3.5], captionY: (b, t) => b === "end" ? 0.8 : 0.7,
+  build() {
+    LF.init(); LF.hall(); LF.office(); LF.inside(); X.K = LF.keeper(); X.K.g.position.set(I, 0, -2.2); X.kid = K2.person({ top: "#2f9fa8", trim: "#1f7f88", pants: "#3d5a8f", hair: "#4a2c18", shoes: "#3a66c8", lace: "#ffffff" }); X.mia = LF.mia(); X.rab = LF.rabbit("M"); X.N = LF.letter("N", 0.1, X.K.up); X.N.position.set(0, 1.93, 0.215); X.N.rotation.x = -0.25; X.ph = LF.phone(); X.seat = new THREE.Group(); scene.add(X.seat); LF.heap(X.seat, [[0, 0, 0, "#9a5a8a", "knit"]]); X.seat.scale.set(2.6, 3.2, 3); X.mp = V(I + 0.62, -0.42, -1.75); X.hand = LF.arm();
+    X.fall = X.K.coats.concat([X.K.yellow]);
+    const c = (n, a, b, l0, l1, fov, h) => [n, (u) => ({ pos: M(a, b, ease(u)), look: M(l0, l1 || l0, ease(u)), fov, hand: h })]; X.h2 = 1.85; X.m2 = 7.35; X.l2 = at("lean", 0.52); X.d2 = at("desk", 0.42); X.d3 = at("desk", 0.7); X.e2 = at("end", 0.45);
+    X.cuts = [c(0, V(I + 0.2, 1.2, 2.6), V(I + 0.15, 1.2, 2.2), V(I, 1.12, 0.9), null, 44), c(X.h2, V(I - 0.4, 0.9, 3.2), V(I - 0.4, 2.0, 6.2), V(I, 1.4, -1), V(I, 2.8, -3), 62),
+      c(at("mia"), V(I + 0.1, 1.15, 1.2), V(I + 0.15, 1.12, 0.8), V(I + 0.3, 1.2, -2), null, 58), [X.m2, (u) => ({ pos: X.mp.clone().add(V(-0.12, 1.05, 1.75 - 0.2 * ease(u))), look: X.mp.clone().add(V(-0.12, 0.88, 0)), fov: 46 })],
+      c(at("lean"), V(I - 0.1, 0.75, 0.3), V(I - 0.05, 0.85, 0.05), V(I, 1.75, -2.1), null, 56), [X.l2, (u) => { const n = X.N.getWorldPosition(V(0, 0, 0)); return { pos: n.clone().add(V(0.04, 0.1, 1.15 - 0.45 * ease(u))), look: n.add(V(0, 0.1 - 0.06 * ease(u), 0)), fov: 38 }; }],
+      c(at("claim"), V(I - 0.3, 1.35, 1.75), V(I - 0.2, 1.33, 1.45), V(I - 0.15, 1.28, 0.2), null, 42), c(at("name"), V(I - 0.12, 1.3, 1.05), V(I - 0.13, 1.3, 0.9), V(I - 0.15, 1.3, 0.2), null, 40), c(at("fall"), V(I - 0.2, 1.1, 0.8), V(I - 0.1, 0.95, 0.5), V(I, 1.2, -2.2), V(I, 0.75, -2.2), 58),
+      c(at("desk"), V(OF + 0.1, 1.5, 3.4), V(OF + 0.05, 1.45, 3.1), V(OF, 0.95, 0), null, 50), c(X.d2, V(OF + 0.04, 1.1, 0.72), V(OF + 0.02, 1.1, 0.62), V(OF, 1.17, -0.2), null, 38), c(X.d3, V(OF + 0.28, 1.0, 0.72), V(OF + 0.3, 0.95, 0.52), V(OF + 0.31, 0.9, 0.2), null, 38),
+      c(at("end"), V(-0.55, 1.3, -0.35), V(-0.68, 1.0, -0.75), V(-0.75, 0.6, -1.13), null, 42), c(X.e2, V(-0.75, 1.0, -0.72), V(-0.75, 0.877, -0.911), V(-0.75, 0.605, -1.13), null, 40)];
+  },
+  route() { ev(0.02, "sting_small"); ev(X.h2, "whoosh"); ev(at("lean"), "hanger"); ev(X.l2, "sting_small"); ev(at("fall"), "cloth"); ev(at("fall", 0.25), "hush"); for (const q of [0.3, 0.42, 0.55]) ev(at("fall", q), "coin"); ev(at("end", 0.3), "buzz"); ev(X.e2 + 0.2, "sting_small"); },
+  update(t, name, f) {
+    const { K, kid, mia, rab, ph } = X, b = S.bell, inside = t < at("desk"); LF.night(0); let focus = V(I, 1, -0.6); setSky(inside ? "#7a4a26" : "#4a9be8", inside ? "#b98246" : "#cfe8f7", inside ? 6 : 30, inside ? 34 : 140); renderer.toneMappingExposure = inside ? 0.78 : 0.94; S.sun.color.set(inside ? "#ffd9a0" : "#fff3dc");
+    kid.g.visible = inside; mia.g.visible = rab.visible = inside; ph.visible = X.hand.visible = false; K.sway(t, 0.5); K.g.visible = inside;
+    kid.g.position.set(I - 0.15, 0, name === "hook" ? 0.9 : 0.2); kid.walk(0, 0); kid.g.rotation.y = name === "hook" ? 0 : 0;
+    if (name === "hook") { kid.head.rotation.set(-0.2 + 0.1 * Math.sin(t * 2), Math.sin(t * 1.7) * 0.5, 0); kid.face({ wide: 0.9, open: 0.35, brow: 0.5, ly: 0.5 }); K.g.visible = mia.g.visible = rab.visible = t > X.h2; if (t > X.h2) kid.g.rotation.y = Math.PI; }
+    if (name === "mia" || name === "lean" || name === "fall") kid.g.visible = false;
+    // Mia sits beside it, holding its glove
+    mia.g.position.copy(X.mp); mia.walk(0, 0); mia.leg.forEach(l => { l.a.rotation.x = -1.45; l.b.rotation.x = 1.0; }); mia.face({ smile: 0.8, open: t > 7.46 && t < 9.8 ? 0.45 * Math.abs(Math.sin(t * 11) * Math.cos(t * 3.3)) : 0, blink: mia.idle(t), lx: t > 9 ? -0.8 : 0 }); mia.head.rotation.set(-0.05, t > 8.9 ? -0.35 * ease((t - 8.9) / 0.4) : 0, 0.05); mia.arm[0].a.rotation.set(-0.5, 0, -0.55); mia.arm[0].b.rotation.set(-0.4, 0, 0); mia.arm[0].h.curl(0.5); mia.arm[1].a.rotation.set(-0.5, 0, -0.1); mia.arm[1].b.rotation.set(-1.3, 0, -0.5); mia.g.rotation.y = -0.1; rab.position.set(I + 0.68, 0.4, -1.5); rab.rotation.set(-0.1, -0.1, 0);
+    K.g.position.set(I, 0, -2.2); const ln = ease((t - 10.4) / 1.1) * (t < at("claim") ? 1 : 0.6); K.up.rotation.x += 0.42 * ln; K.head.rotation.set(0.12 * ln, 0.25 * (1 - ln), 0.12 + 0.1 * Math.sin(t)); K.eyes(0.2 * (1 - ln), -0.25 * ln, ease((t - 11.3) / 0.4) * 1.2); K.arm.forEach(q => { q.a.rotation.set(-0.15, 0, 0.12 * q.s); q.b.rotation.set(-0.3, 0, 0); }); K.arm[1].a.rotation.set(-0.42, 0, 0.12); K.arm[1].b.rotation.set(-0.25, 0, 0.1); K.arm[1].h.curl(0.5);
+    if (inside && name !== "fall") { LF.touch(mia.g, mia.arm[0].h, V(0, -0.07, 0), K.arm[1].h, V(0, -0.1, 0.02)); if (name !== "lean") X.mp.copy(mia.g.position); } X.seat.visible = inside; X.seat.position.copy(X.mp).add(V(0, 0.42, 0.05)); rab.position.copy(X.mp).add(V(0.09, 0.76, 0.26));
+    if (name === "claim") { kid.face({ brow: 0.6, ly: 0.7, blink: kid.idle(t), smile: -0.2 }); kid.head.rotation.set(-0.12, 0, 0); mia.g.visible = rab.visible = K.g.visible = false; }
+    if (name === "name") { kid.face({ brow: 0.5, ly: 0.6, smile: 0.35, open: 0.4 * Math.abs(Math.sin(t * 11) * Math.cos(t * 3)) }); kid.head.rotation.set(-0.1, 0, 0); mia.g.visible = rab.visible = K.g.visible = false; }
+    if (name === "fall") {   // everything lets go at once. Real gravity, then only the rack is left
+      const s = t - at("fall") - 0.22; mia.face({ wide: 0.6, open: 0.3, lx: -0.7 }); mia.head.rotation.y = -0.5; K.up.rotation.x = 0; K.rack(s > 0.02); K.shoe.visible = K.boot.visible = true;
+      X.fall.forEach((c, i) => { const q = Math.max(0, s - i * 0.035), y0 = c.userData.p.y, fl = 0.36 + i * 0.05, y = Math.max(fl, y0 - 4.9 * q * q), k = clamp((y0 - y) / (y0 - fl), 0, 1); c.position.set(c.userData.p.x + Math.sin(i * 2.4) * 0.3 * k, y, c.userData.p.z + Math.cos(i * 2.4) * 0.22 * k); c.scale.set(1 + 0.45 * k * k, 1 - 0.62 * k * k * k, 1 + 0.45 * k * k); c.rotation.set(0.3 * k * Math.sin(i * 3), c.userData.r, 0.4 * k * Math.cos(i * 5)); });
+      const q = Math.max(0, s - 0.05); K.dark.visible = q <= 0; K.head.position.y = Math.max(0.55, 2.12 - 4.9 * q * q); K.head.rotation.set(0.5 * Math.min(1, q * 2), 0, 0.5 * Math.min(1, q * 2)); X.N.visible = q <= 0;
+      K.btn.forEach((bt, i) => { if (!bt.userData.p) bt.userData.p = bt.position.clone(); const a = i * 2.4, v = 0.5 + kr(i, 6) * 1.1, fy = K.head.position.y - 0.08; const p = bt.userData.p, y = Math.max(-fy + 0.02, p.y + (1.2 + kr(i, 7)) * q - 4.9 * q * q), hit = y <= -fy + 0.021; const h = Math.min(q, 0.75); bt.position.set(p.x + Math.sin(a) * v * h, y, p.z + (0.3 + Math.abs(Math.cos(a))) * v * h); bt.rotation.set(hit ? -1.57 : q * 9 + i, 0, q * 5); if (q > 0) K.head.rotation.set(0, 0, 0); });
+    }
+    if (name === "desk") {
+      focus = V(OF, 0.8, 0); S.pen.visible = false; b.torso.rotation.x = 0.1; kid.g.visible = mia.g.visible = t < X.d2; const sob = Math.abs(Math.sin(t * 5)) * 0.03; b.head.rotation.set(0.12 + sob, 0, 0.06); b.face({ brow: 1, smile: 0.55, blink: 0.35 + 0.2 * Math.sin(t * 4), ly: -0.3 }); b.arm.forEach(({ a, b: el, h, s }) => { a.rotation.set(-0.55, 0, 0.18 * s); el.rotation.set(-1.0, 0, -0.45 * s); h.curl(0.25); }); if (!X.tears) { X.tears = [-1, 1].map(s => { const m = K2.add(new THREE.SphereGeometry(0.0085, 14, 10), K2.mat("#cfeaff", { roughness: 0.03, transparent: true, opacity: 0.85, envMapIntensity: 1.6 }), 0, 0, 0, b.head); m.scale.set(0.8, 1.35, 0.6); return m; }); } X.tears.forEach((m, i) => { const u = ((t * 0.55 + i * 0.4) % 1); m.position.set((i ? 1 : -1) * (0.07 + 0.006 * u), 0.118 - 0.085 * u, 0.146 - 0.012 * u); });
+      kid.g.position.set(OF + 0.62, 0, 0.75); kid.g.rotation.y = Math.PI + 0.35; mia.g.position.set(OF - 0.52, 0, 0.8); mia.g.rotation.y = Math.PI - 0.35; mia.leg.forEach(l => { l.a.rotation.x = l.b.rotation.x = 0; }); mia.arm.forEach(q => { q.a.rotation.set(0, 0, 0.12 * q.s); q.b.rotation.set(-0.2, 0, 0); });
+    }
+    if (name === "end") { focus = V(-0.75, 0.6, -1.2); mia.g.visible = rab.visible = false; ph.visible = true; ph.play(); const bz = Math.max(0, Math.sin((t - at("end", 0.3)) * 5)) > 0 && t < X.e2 ? Math.sin(t * 90) * 0.002 : 0; ph.position.set(-0.75 + bz, 0.61, -1.13); ph.scale.setScalar(1.5); ph.rotation.set(-1.18, 0, 0.0); }
+    return focus;
+  },
+  shot(n, f, t) { return LF.cut(X.cuts, t, TL.total); },
+};

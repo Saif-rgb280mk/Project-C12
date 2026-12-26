@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I'm inside the lost and found. And it's so much bigger in here.",
+   "start": 0.35,
+   "end": 4.018,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "mia",
+   "text": "Mia was sitting next to it. Holding its glove.",
+   "start": 4.468,
+   "end": 7.017,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "lean",
+   "text": "It leaned down. On its collar was the last letter. N.",
+   "start": 10.249,
+   "end": 13.334,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "claim",
+   "text": "To claim something, you have to say its name.",
+   "start": 13.784,
+   "end": 16.253,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "name",
+   "text": "I'm here to pick up Simon.",
+   "start": 16.703,
+   "end": 18.106,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "fall",
+   "text": "The coats just dropped. Empty.",
+   "start": 18.556,
+   "end": 20.136,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "desk",
+   "text": "We were back at the front desk. Ms. Bell was crying. Simon was her brother.",
+   "start": 20.586,
+   "end": 24.981,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "But today there's one new thing in the box. A phone. And it's playing this video.",
+   "start": 25.431,
+   "end": 30.058,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "mia",
+   "text": "He's not scary. He's just been waiting.",
+   "speaker": "mia",
+   "start": 7.467,
+   "end": 9.799,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 32.108,
+ "voice": "hq"
+}

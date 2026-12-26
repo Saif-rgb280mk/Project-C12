@@ -1,0 +1,73 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "This is the last emergency alert I ever got.",
+   "start": 0.35,
+   "end": 3.673,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "quiet",
+   "text": "At four A M, the knocking stopped. Everything went quiet.",
+   "start": 4.123,
+   "end": 8.43,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "tv3",
+   "text": "The TV came back on. One last message.",
+   "start": 8.88,
+   "end": 11.7,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "open",
+   "text": "I opened the door. The street was empty. And every house had its door open.",
+   "start": 15.526,
+   "end": 19.832,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "home",
+   "text": "My parents came home in the morning. They hugged me. Everything was normal.",
+   "start": 20.282,
+   "end": 25.098,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "kitchen",
+   "text": "But that night, I saw my mom in the kitchen. Smiling at the wall. For hours.",
+   "start": 25.548,
+   "end": 30.579,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "She hasn't blinked since. Would you have opened the door? Comment below.",
+   "start": 33.565,
+   "end": 37.561,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "tv3",
+   "text": "The event is over. You may now open your doors.",
+   "speaker": "tv",
+   "start": 12.15,
+   "end": 15.076,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "kitchen",
+   "text": "Goodnight, sweetie.",
+   "speaker": "her",
+   "start": 31.029,
+   "end": 33.115,
+   "file": "ent_01.wav"
+  }
+ ],
+ "total": 39.611,
+ "voice": "hq"
+}

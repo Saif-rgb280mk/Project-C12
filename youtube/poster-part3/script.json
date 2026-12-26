@@ -1,0 +1,94 @@
+{
+ "title": "My Real Mom Is Calling From Under My Floor",
+ "out": "MissingTomorrow_Part3.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "q": "mom, on the phone",
+  "f": "mom, in the kitchen",
+  "w": "mom, behind the door"
+ },
+ "low": [
+  "faces",
+  "last"
+ ],
+ "high": [
+  "me"
+ ],
+ "tag": {
+  "me": "BEHIND THE DOOR"
+ },
+ "key": [
+  "real",
+  "ringing",
+  "basement",
+  "door",
+  "outside",
+  "facing",
+  "faces",
+  "knocked",
+  "other",
+  "same"
+ ],
+ "say": [
+  1.0,
+  0.98,
+  1.02,
+  0.92,
+  1,
+  0.96,
+  1,
+  0.86
+ ],
+ "lines": [
+  [
+   "ring",
+   "n",
+   "I called my real mom back. And I heard it ringing under my floor."
+  ],
+  [
+   "base",
+   "n",
+   "We don't have a basement. But there was a door."
+  ],
+  [
+   "neigh",
+   "n",
+   "I looked outside for help. All my neighbors were facing my house."
+  ],
+  [
+   "faces",
+   "n",
+   "None of them had faces."
+  ],
+  [
+   "dont",
+   "f",
+   "That door isn't for you, sweetie."
+  ],
+  [
+   "knock",
+   "n",
+   "Then somebody knocked. From the other side."
+  ],
+  [
+   "me",
+   "w",
+   "It's me, baby. Open it. Before she comes back."
+  ],
+  [
+   "last",
+   "n",
+   "They had the same voice."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.93,
+  6.63,
+  10.44,
+  12.62,
+  14.84,
+  17.73,
+  21.61
+ ]
+}

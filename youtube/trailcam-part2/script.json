@@ -1,0 +1,40 @@
+{
+  "title": "Trail Cam (Part 2)",
+  "world": "woods",
+  "music": "horror2",
+  "out": "TrailCam_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I drove up to grandpa's cabin. His truck was there. He wasn't."
+    },
+    {
+      "beat": "card",
+      "text": "The memory card from his trail camera was sitting on the porch. Like someone left it for me."
+    },
+    {
+      "beat": "photos",
+      "text": "Forty photos. In each one, the thing was closer. In the last one, it was on the porch."
+    },
+    {
+      "beat": "look",
+      "text": "But that wasn't the worst part. In the last photo, it was looking right at the camera."
+    },
+    {
+      "beat": "window",
+      "text": "And behind it, in the cabin window, was grandpa. Smiling."
+    },
+    {
+      "beat": "end",
+      "text": "Then the porch light turned on behind me. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "Come inside. It's warm in here.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

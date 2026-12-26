@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "My grandpa's trail camera takes one photo every night. Last night's photo scared him.",
+   "start": 0.35,
+   "end": 5.157,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "cabin",
+   "text": "He lives alone in a cabin, deep in the woods. The camera points at the trees.",
+   "start": 5.607,
+   "end": 10.388,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "photos",
+   "text": "Night one, a deer. Night two, nothing. Night three, something standing between the trees.",
+   "start": 10.838,
+   "end": 16.852,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "closer",
+   "text": "Every night after that, it was standing a little closer to the cabin.",
+   "start": 17.302,
+   "end": 21.005,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "call",
+   "text": "Then grandpa called me at midnight. He was whispering.",
+   "start": 21.455,
+   "end": 25.587,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "The line went quiet. Then a different voice said my name. Part two is coming.",
+   "start": 30.297,
+   "end": 35.486,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "call",
+   "text": "Don't come up here. It learned my voice.",
+   "speaker": "it",
+   "start": 26.037,
+   "end": 29.847,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 37.536,
+ "voice": "hq"
+}

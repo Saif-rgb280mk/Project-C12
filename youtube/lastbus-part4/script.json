@@ -1,0 +1,44 @@
+{
+  "title": "The Last Bus (Part 4)",
+  "world": "bus",
+  "music": "horror2",
+  "out": "LastBus_Part4.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I was still holding Maya's hand. But Maya wasn't there."
+    },
+    {
+      "beat": "phone",
+      "text": "Her phone was on her seat. Still recording."
+    },
+    {
+      "beat": "video",
+      "text": "In the video, she was walking toward the back of the bus. Alone."
+    },
+    {
+      "beat": "aisle",
+      "text": "So I followed her. But the aisle didn't end."
+    },
+    {
+      "beat": "rows",
+      "text": "Row forty. Row eighty. Row one hundred and twenty."
+    },
+    {
+      "beat": "voice",
+      "text": "Then I heard her. Somewhere far behind the seats."
+    },
+    {
+      "beat": "end",
+      "text": "At the end of the aisle was another driver's seat. And someone was sitting in it. Part five."
+    }
+  ],
+  "voices": [
+    {
+      "after": "voice",
+      "text": "Don't come back here! Go drive the bus!",
+      "file": "ent_00.wav",
+      "speaker": "friend"
+    }
+  ]
+}

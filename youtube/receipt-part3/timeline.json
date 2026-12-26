@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I had to find the old man from the receipt.",
+   "start": 0.35,
+   "end": 2.734,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "footage",
+   "text": "I checked the security footage. He walked in at seven fifteen.",
+   "start": 3.184,
+   "end": 7.331,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "hand",
+   "text": "I zoomed in. He had a scar on his left hand. Just like mine.",
+   "start": 7.781,
+   "end": 12.485,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "tag",
+   "text": "And on his coat, an old faded name tag. It said, Sam. My name.",
+   "start": 12.935,
+   "end": 18.627,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "back",
+   "text": "On the back of the receipt, one more line. In my handwriting.",
+   "start": 19.077,
+   "end": 22.808,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "You'll understand when you're old. Did you catch the clue in part one? Comment below.",
+   "start": 25.932,
+   "end": 30.485,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "back",
+   "text": "Keep the receipt.",
+   "speaker": "it",
+   "start": 23.258,
+   "end": 25.482,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 32.535,
+ "voice": "hq"
+}

@@ -1,0 +1,101 @@
+{
+ "title": "We Breathed on the Window to Find the Fake Kid",
+ "out": "ItCountsUs_Part2.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "t": "teacher",
+  "g": "Maya",
+  "m": "the Counter"
+ },
+ "low": [
+  "fake",
+  "take",
+  "glass",
+  "hard",
+  "again",
+  "refl",
+  "last"
+ ],
+ "high": [],
+ "key": [
+  "real",
+  "nobody",
+  "cold",
+  "window",
+  "cloud",
+  "clouds",
+  "turn",
+  "hard",
+  "nothing",
+  "smiling"
+ ],
+ "say": [
+  1.02,
+  1,
+  1,
+  1.0,
+  0.94,
+  0.96,
+  1,
+  0.92,
+  0.82
+ ],
+ "lines": [
+  [
+   "fake",
+   "n",
+   "One kid in my class isn't real. And nobody knows which one."
+  ],
+  [
+   "take",
+   "t",
+   "Tomorrow, it takes the extra one."
+  ],
+  [
+   "maya",
+   "g",
+   "Fake things can't breathe."
+  ],
+  [
+   "glass",
+   "n",
+   "So we lined up, and breathed on the cold window. One cloud. Two clouds. Three."
+  ],
+  [
+   "turn",
+   "n",
+   "Then it was my turn."
+  ],
+  [
+   "hard",
+   "n",
+   "I breathed as hard as I could. Nothing."
+  ],
+  [
+   "again",
+   "g",
+   "Do it again."
+  ],
+  [
+   "refl",
+   "n",
+   "I looked at the glass. And my reflection was smiling."
+  ],
+  [
+   "last",
+   "n",
+   "I wasn't."
+  ]
+ ],
+ "starts": [
+  0.05,
+  4.01,
+  6.31,
+  8.2,
+  13.14,
+  15.16,
+  18.21,
+  19.73,
+  24.36
+ ]
+}

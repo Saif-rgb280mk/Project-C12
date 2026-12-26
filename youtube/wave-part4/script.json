@@ -1,0 +1,80 @@
+{
+ "title": "It Took Me Home 😭",
+ "out": "WaveBack_Night_Part4.mp4",
+ "cast": {
+  "n": "recorded",
+  "h": "lady",
+  "d": "dad",
+  "g": "girl"
+ },
+ "lines": [
+  [
+   "took",
+   "n",
+   "It took me. And everybody just waved."
+  ],
+  [
+   "bed",
+   "n",
+   "It carried me into the burned house, and put me to bed."
+  ],
+  [
+   "beds",
+   "n",
+   "There were two beds. One said, son. And the other one said, brother."
+  ],
+  [
+   "lady",
+   "h",
+   "Now he has a brother."
+  ],
+  [
+   "sleep",
+   "n",
+   "So I fell asleep. And I slept for a really long time."
+  ],
+  [
+   "woke",
+   "n",
+   "When I woke up, the whole street was outside, waving at my window."
+  ],
+  [
+   "up",
+   "n",
+   "So I waved back, from upstairs. But that house doesn't have an upstairs."
+  ],
+  [
+   "ground",
+   "n",
+   "I was standing on the ground."
+  ],
+  [
+   "kid",
+   "n",
+   "And one new kid forgot to wave."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for the next series. And go watch part one again."
+  ]
+ ],
+ "starts": [
+  0.05,
+  1.88,
+  4.49,
+  7.91,
+  9.48,
+  12.16,
+  15.39,
+  18.91,
+  20.74,
+  23.88
+ ],
+ "card": {
+  "from": 23.63,
+  "press": 1.15,
+  "big": "FOR A NEW SERIES",
+  "like": "LIKE if you got the twist"
+ }
+}

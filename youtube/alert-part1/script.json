@@ -1,0 +1,52 @@
+{
+  "title": "Emergency Alert (Part 1)",
+  "world": "alert",
+  "music": "horror2",
+  "out": "Alert_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "At two A M, every TV in my house turned on by itself."
+    },
+    {
+      "beat": "alert",
+      "text": "It was an emergency alert. The beeping was so loud."
+    },
+    {
+      "beat": "alone",
+      "text": "I was home alone. My parents were at a wedding."
+    },
+    {
+      "beat": "text",
+      "text": "Then my phone buzzed. A text from my mom."
+    },
+    {
+      "beat": "knock",
+      "text": "Then someone knocked on the front door. Three times."
+    },
+    {
+      "beat": "end",
+      "text": "And the TV said one more thing. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "alert",
+      "text": "This is not a test. Stay inside. Lock your doors. Do not open them for anyone.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    },
+    {
+      "after": "text",
+      "text": "We're home early, sweetie. Open the door.",
+      "file": "ent_01.wav",
+      "speaker": "her"
+    },
+    {
+      "after": "end",
+      "text": "If they knock, they are not your family.",
+      "file": "ent_02.wav",
+      "speaker": "tv"
+    }
+  ]
+}

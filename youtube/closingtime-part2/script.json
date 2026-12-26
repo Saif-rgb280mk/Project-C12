@@ -1,0 +1,44 @@
+{
+  "title": "Closing Time (Part 2)",
+  "world": "mall",
+  "music": "horror2",
+  "out": "ClosingTime_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The mannequins only move when you're not looking."
+    },
+    {
+      "beat": "blink",
+      "text": "I learned that when I blinked. One was a step closer."
+    },
+    {
+      "beat": "run",
+      "text": "So I ran. Through the food court. Past the fountain."
+    },
+    {
+      "beat": "call",
+      "text": "I called Leo. He picked up, whispering."
+    },
+    {
+      "beat": "office",
+      "text": "I found the security office. Every camera was on."
+    },
+    {
+      "beat": "cams",
+      "text": "Mannequins, standing in every hallway. All facing the office."
+    },
+    {
+      "beat": "end",
+      "text": "And on camera four, one was standing right behind me. Part three."
+    }
+  ],
+  "voices": [
+    {
+      "after": "call",
+      "text": "Don't look away from them. Not even for a second.",
+      "file": "ent_00.wav",
+      "speaker": "friend2"
+    }
+  ]
+}

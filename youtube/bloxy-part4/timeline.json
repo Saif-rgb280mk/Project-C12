@@ -1,0 +1,83 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "This is the last part. And the ending is not what you think.",
+   "start": 0.35,
+   "end": 3.534,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "button",
+   "text": "Bloxy had landed on a giant glowing button.",
+   "start": 3.854,
+   "end": 6.261,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "shake",
+   "text": "The whole obby started shaking.",
+   "start": 6.58,
+   "end": 8.136,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "rainbow",
+   "text": "Every platform turned back into rainbow colors.",
+   "start": 8.456,
+   "end": 11.346,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "shatter",
+   "text": "The faceless copy broke into a thousand tiny cubes.",
+   "start": 11.666,
+   "end": 14.648,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "path",
+   "text": "A path of light led all the way home.",
+   "start": 14.968,
+   "end": 16.788,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "run",
+   "text": "Bloxy ran. Past the lava. Past the spinning bar.",
+   "start": 17.108,
+   "end": 20.029,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "safe",
+   "text": "Back to the gold trophy. He was safe.",
+   "start": 20.349,
+   "end": 22.362,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "touch",
+   "text": "He touched it, one last time.",
+   "start": 22.682,
+   "end": 24.263,
+   "file": "line_08.wav"
+  },
+  {
+   "beat": "sign",
+   "text": "And the sign changed. Stage one. Welcome back.",
+   "start": 24.583,
+   "end": 27.271,
+   "file": "line_09.wav"
+  },
+  {
+   "beat": "end",
+   "text": "He was never getting out. Should there be a season two? Comment below.",
+   "start": 27.591,
+   "end": 31.42,
+   "file": "line_10.wav"
+  }
+ ],
+ "total": 33.34,
+ "voice": "hq"
+}

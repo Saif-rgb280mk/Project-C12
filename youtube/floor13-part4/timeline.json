@@ -1,0 +1,79 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "This is what happened when I went back to floor thirteen.",
+   "start": 0.35,
+   "end": 3.27,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "why",
+   "text": "I had to. My reflection was getting slower every day.",
+   "start": 3.72,
+   "end": 7.156,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "ride",
+   "text": "I got in the elevator. I didn't press anything. It knew where to go.",
+   "start": 7.606,
+   "end": 11.89,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "thirteen",
+   "text": "Floor thirteen. The doors opened. And there I was.",
+   "start": 12.341,
+   "end": 16.187,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "other",
+   "text": "Another me. Standing in the dark hallway. Smiling.",
+   "start": 16.637,
+   "end": 20.607,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "walk",
+   "text": "It walked into the elevator. And I couldn't move.",
+   "start": 23.711,
+   "end": 26.621,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "swap",
+   "text": "In the mirror, I watched us switch places.",
+   "start": 27.071,
+   "end": 29.672,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "life",
+   "text": "Now it lives in my apartment. It goes to my job. It answers my phone.",
+   "start": 30.122,
+   "end": 34.854,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And I'm still on floor thirteen. If the elevator ever stops there for you, please. Let me in.",
+   "start": 35.304,
+   "end": 41.003,
+   "file": "line_08.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "other",
+   "text": "Thanks for coming back.",
+   "speaker": "it",
+   "start": 21.057,
+   "end": 23.261,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 43.053,
+ "voice": "hq"
+}

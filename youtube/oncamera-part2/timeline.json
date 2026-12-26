@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I didn't sleep. I kept the camera pointed at the dark.",
+   "start": 0.35,
+   "end": 3.388,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "gallery",
+   "text": "In the morning, my gallery had two hundred new photos.",
+   "start": 3.838,
+   "end": 7.447,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "me",
+   "text": "All of me, sleeping. Taken from above my bed.",
+   "start": 7.897,
+   "end": 11.873,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "worse",
+   "text": "But that wasn't the worst part. The last one was a video.",
+   "start": 12.323,
+   "end": 15.826,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "video",
+   "text": "In it, something leaned down, right next to my ear.",
+   "start": 16.276,
+   "end": 19.53,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "I turned the volume all the way up. Part three is the last one.",
+   "start": 19.98,
+   "end": 24.258,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "Wake up.",
+   "speaker": "it",
+   "start": 24.708,
+   "end": 26.224,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 28.274,
+ "voice": "hq"
+}

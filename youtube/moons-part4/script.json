@@ -1,0 +1,126 @@
+{
+ "title": "there is no moon tonight. so what is on my WALL",
+ "out": "TwoMoons_Part4.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "d": "dad",
+  "s": "little sister",
+  "c": "emergency alert"
+ },
+ "low": [
+  "lights",
+  "dark",
+  "leave",
+  "cal"
+ ],
+ "high": [],
+ "key": [
+  "sister",
+  "eye",
+  "light",
+  "moon",
+  "every",
+  "lamp",
+  "town",
+  "shining",
+  "off",
+  "blind",
+  "dad",
+  "blinked",
+  "normal",
+  "not",
+  "supposed",
+  "tonight",
+  "wall",
+  "outside",
+  "no",
+  "mirror",
+  "past",
+  "me",
+  "since",
+  "first"
+ ],
+ "say": [
+  1.02,
+  1.0,
+  1.0,
+  0.98,
+  0.96,
+  0.94,
+  0.92,
+  0.9,
+  0.9,
+  0.86,
+  1
+ ],
+ "lines": [
+  [
+   "held",
+   "n",
+   "It was holding my sister up to its eye."
+  ],
+  [
+   "lights",
+   "n",
+   "And that's when I saw it. That light isn't a moon. It's every lamp in our town, shining back."
+  ],
+  [
+   "dark",
+   "n",
+   "So we turned them off. And it went blind."
+  ],
+  [
+   "leave",
+   "n",
+   "It put her down, and it left."
+  ],
+  [
+   "dad",
+   "n",
+   "My dad blinked. Everything was normal again."
+  ],
+  [
+   "cal",
+   "n",
+   "Except there's not supposed to be a moon tonight."
+  ],
+  [
+   "wall",
+   "n",
+   "So what's shining on my wall?"
+  ],
+  [
+   "mirror",
+   "n",
+   "I looked in the mirror."
+  ],
+  [
+   "why",
+   "n",
+   "That's why it reached past me."
+  ],
+  [
+   "since",
+   "n",
+   "I haven't blinked since that first night."
+  ],
+  [
+   "did",
+   "d",
+   "So you did look up."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.52,
+  7.86,
+  10.43,
+  12.53,
+  15.66,
+  18.65,
+  20.98,
+  23.97,
+  26.3,
+  29.1
+ ]
+}

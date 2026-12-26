@@ -1,0 +1,54 @@
+{
+ "title": "Lost and Found (Part 4)",
+ "world": "lost",
+ "music": "drive",
+ "out": "LostFound_Part4.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Nobody remembers my sister. Not even Mom."
+  },
+  {
+   "beat": "plates",
+   "text": "She set three plates. There are four of us."
+  },
+  {
+   "beat": "room",
+   "text": "Mia's bedroom was a closet. Just coats."
+  },
+  {
+   "beat": "bell",
+   "text": "But Ms. Bell remembered. She showed me the very first thing in that box."
+  },
+  {
+   "beat": "coat",
+   "text": "A tiny yellow raincoat. From nineteen eighty eight. Red letter O in the collar."
+  },
+  {
+   "beat": "spell",
+   "text": "S. I. M. O. It isn't stealing stuff. It's spelling its name."
+  },
+  {
+   "beat": "end",
+   "text": "One letter left. I leaned in to look. And the lid shut behind me."
+  }
+ ],
+ "voices": [
+  {
+   "after": "coat",
+   "text": "Everyone claimed their things. Nobody claimed him.",
+   "file": "ent_00.wav",
+   "speaker": "bell"
+  }
+ ],
+ "drops": [
+  [
+   17.45,
+   21.1
+  ],
+  [
+   28.75,
+   32
+  ]
+ ]
+}

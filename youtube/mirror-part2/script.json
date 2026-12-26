@@ -1,0 +1,58 @@
+{
+  "title": "The $1 Mirror (Part 2)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "Mirror_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Never cover a mirror that is watching you. I did."
+    },
+    {
+      "beat": "sheet",
+      "text": "I threw a blanket over it, and told myself it was just a dream."
+    },
+    {
+      "beat": "knock",
+      "text": "Then the knocking started. From inside the glass."
+    },
+    {
+      "beat": "three",
+      "text": "Three knocks. Every night. At three oh three."
+    },
+    {
+      "beat": "slide",
+      "text": "On the third night, the blanket slid off by itself."
+    },
+    {
+      "beat": "empty",
+      "text": "My room was in the mirror. My bed was in the mirror."
+    },
+    {
+      "beat": "gone",
+      "text": "But I wasn't."
+    },
+    {
+      "beat": "behind",
+      "text": "Something tall was standing right where I should have been."
+    },
+    {
+      "beat": "end",
+      "text": "Part three. Don't look behind you."
+    }
+  ],
+  "voices": [
+    {
+      "after": "knock",
+      "text": "Let me out.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    },
+    {
+      "after": "behind",
+      "text": "Your turn.",
+      "file": "ent_01.wav",
+      "speaker": "it"
+    }
+  ]
+}
