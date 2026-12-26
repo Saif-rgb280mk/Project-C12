@@ -1,0 +1,104 @@
+{
+ "title": "I'm the Only One Who Can See Him",
+ "out": "GoodBoy_Part1.mp4",
+ "cast": {
+  "n": "Biscuit, telling it",
+  "k": "The man in the wardrobe",
+  "y": "Dad"
+ },
+ "low": [
+  "man",
+  "mom",
+  "dad",
+  "crib",
+  "over",
+  "did"
+ ],
+ "high": [
+  "boy"
+ ],
+ "tag": {
+  "boy": "THE MAN"
+ },
+ "key": [
+  "baby",
+  "past",
+  "TV",
+  "every",
+  "stare",
+  "winter",
+  "second",
+  "standing",
+  "thing",
+  "hear"
+ ],
+ "say": [
+  0.98,
+  1.0,
+  1.0,
+  0.98,
+  0.92,
+  0.88,
+  0.98,
+  0.98,
+  0.95
+ ],
+ "lines": [
+  [
+   "man",
+   "n",
+   "There's a man in the baby's room."
+  ],
+  [
+   "mom",
+   "n",
+   "I told Mom. She walked right past me."
+  ],
+  [
+   "dad",
+   "n",
+   "I told Dad. He turned up the TV."
+  ],
+  [
+   "crib",
+   "n",
+   "So every night I sit by the crib. I stare at him. He stares at me."
+  ],
+  [
+   "winter",
+   "n",
+   "I haven't slept since winter."
+  ],
+  [
+   "eyes",
+   "n",
+   "Last night I closed my eyes. Just for a second."
+  ],
+  [
+   "over",
+   "n",
+   "And he was standing over the crib."
+  ],
+  [
+   "did",
+   "n",
+   "So I did the only thing I can do."
+  ],
+  [
+   "boy",
+   "k",
+   "They can't hear you, boy."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.05,
+  4.51,
+  6.81,
+  11.02,
+  13.11,
+  16.97,
+  18.94,
+  22.46
+ ]
+}

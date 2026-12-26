@@ -81,6 +81,20 @@ for t in q.get('engine', []):      # an old pickup pulling away
     m = int(2.6*SR); x = np.arange(m)/SR; f = 34+30*np.minimum(1, x/1.8)+3*np.sin(2*np.pi*.9*x); ph = 2*np.pi*np.cumsum(f)/SR; y = np.tanh(2.2*sum(np.sin(h*ph+h)/h**.8 for h in range(1, 9)))*np.sin(np.pi*np.clip(x/2.6, 0, 1)**.7)**.8; put(fx, filt(y, [60, 1600], 'band'), t, .30, -.2)
 for t in q.get('creak', []):       # a ship leaning: stick and slip, very low
     m = int(1.9*SR); x = np.arange(m)/SR; k_ = np.cumsum(9+16*np.sin(np.pi*x/1.9)**2+5*np.sin(x*7))/SR; y = np.exp(-((k_ % 1)*9)); y = sum(filt(y-y.mean(), [f*.9, f*1.1], 'band')*a for f, a in ((95, 1.6), (210, 1), (430, .7), (880, .35)))*np.sin(np.pi*x/1.9); put(fx, y/np.abs(y).max(), t, .55, .3)
+def own(name, rate=1, dur=None):      # CC0 recordings kept in engine/sfx
+    x, sr = sf.read(Path(__file__).parent/'sfx'/name, dtype='float32'); x = x if x.ndim > 1 else np.stack([x, x], 1); x = resample(x, int(len(x)*SR/sr/rate)); x = x[:int(dur*SR)] if dur else x; k = min(len(x)//4, 2400); x = x.copy(); x[-k:] *= np.linspace(1, 0, k)[:, None]; return x/np.abs(x).max()
+for i, t in enumerate(q.get('bark', [])): put(fx, own('bark.ogg', (1.12, 1.05, 1.18, 1.08)[i % 4]), t, .95)
+for t in q.get('growl', []): put(fx, filt(own('growl.wav', .92), 70, 'high'), t, .75); put(fx, own('growl.wav', .70), t+.25, .45, .2)
+for t in q.get('laugh', []): put(fx, own('laugh.wav', 2.45, .95), t, .34, .25)
+for t in q.get('wail', []):      # a baby crying: a bright buzzing throat, two breaths
+    for d0, dd, g0 in ((0, .85, 1), (1.0, .7, .8)):
+        m = int(dd*SR); x = np.arange(m)/SR; f = 430+130*np.sin(np.pi*np.minimum(1, x/dd*1.15))**.7+9*np.sin(2*np.pi*7*x); ph = np.cumsum(f)/SR; y = 2*(ph % 1)-1; y = sum(filt(y, [c*.86, c*1.16], 'band')*a for c, a in ((1050, 1), (1700, .6), (3300, .5), (520, .5))); put(fx, y/np.abs(y).max()*np.sin(np.pi*np.minimum(1, x/dd))**.4, t+d0, .42*g0, .2)
+for t in q.get('whistle', []):      # two short, one long
+    for d0, dd, a, b in ((0, .16, 1750, 1900), (.26, .16, 1750, 1900), (.52, .55, 1600, 2250)):
+        m = int(dd*SR); x = np.arange(m)/SR; f = a+(b-a)*(x/dd)**.8+12*np.sin(2*np.pi*6*x); y = np.sin(2*np.pi*np.cumsum(f)/SR)+.05*filt(rng.normal(size=m), [1500, 5000], 'band'); put(fx, y*np.sin(np.pi*x/dd)**.35, t+d0, .24, -.35)
+for t in q.get('clip', []): put(fx, filt(smp('elec_ping', 1.5, dur=.35), 1500, 'high'), t, .28, .2); put(fx, smp('elec_tick', 1.6), t, .22, .2)      # the brass clip
+for t in q.get('crackle', []):
+    for _k in range(70): m = int(rng.uniform(.002, .009)*SR); put(fx, filt(rng.normal(size=m+200), [900, 7000], 'band')[:m]*np.hanning(m), t+rng.uniform(0, 2.6), rng.uniform(.1, .5), rng.uniform(-.5, .5))
 if 'rain' in q:
     w2 = rng.normal(size=(n, 2)); w2 = (filt(w2, [900, 7500], 'band')*.050+filt(w2, [180, 700], 'band')*.055)*np.interp(tt, [q['rain'], q['rain']+1.0], [0, 1])[:, None]
     for _k in range(int((T-q['rain'])*26)): m = int(rng.uniform(.004, .012)*SR); put(w2, filt(rng.normal(size=m+200), [1500, 6000], 'band')[:m]*np.hanning(m), rng.uniform(q['rain'], T), rng.uniform(.04, .16), rng.uniform(-.8, .8))

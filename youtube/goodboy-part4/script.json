@@ -1,0 +1,109 @@
+{
+ "title": "He Was Never Here for the Baby",
+ "out": "GoodBoy_Part4.mp4",
+ "cast": {
+  "n": "Biscuit, telling it",
+  "k": "The man in the wardrobe",
+  "y": "Dad"
+ },
+ "low": [
+  "bowl",
+  "ball",
+  "never",
+  "best",
+  "walk"
+ ],
+ "high": [
+  "road",
+  "step",
+  "work",
+  "waved"
+ ],
+ "tag": {
+  "work": "THE MAN",
+  "walk": "THE MAN"
+ },
+ "key": [
+  "dust",
+  "ball",
+  "name",
+  "snow",
+  "road",
+  "waited",
+  "work",
+  "never",
+  "me",
+  "waved",
+  "best",
+  "walk"
+ ],
+ "say": [
+  0.94,
+  0.96,
+  0.9,
+  0.94,
+  0.92,
+  0.9,
+  0.92,
+  0.92,
+  0.95
+ ],
+ "lines": [
+  [
+   "bowl",
+   "n",
+   "My bowl has dust in it. I should have noticed."
+  ],
+  [
+   "ball",
+   "n",
+   "Nobody threw the ball all year. Nobody said my name, except to cry."
+  ],
+  [
+   "road",
+   "n",
+   "I remember the snow now. I remember the road."
+  ],
+  [
+   "step",
+   "n",
+   "The man was sitting on the step. He had waited the whole time."
+  ],
+  [
+   "work",
+   "k",
+   "You wouldn't come. You had work to do."
+  ],
+  [
+   "never",
+   "n",
+   "He never wanted the baby. He came for me."
+  ],
+  [
+   "waved",
+   "n",
+   "I looked back once. The baby waved."
+  ],
+  [
+   "best",
+   "n",
+   "Then the man said the best word there is."
+  ],
+  [
+   "walk",
+   "k",
+   "Walk?"
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.97,
+  7.39,
+  11.04,
+  14.8,
+  18.22,
+  21.11,
+  23.96,
+  26.81
+ ]
+}
