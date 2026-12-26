@@ -8,9 +8,14 @@
   "m": "the Counter"
  },
  "low": [
+  "me",
+  "stop",
+  "why",
+  "last"
+ ],
+ "high": [
   "photo"
  ],
- "high": [],
  "key": [
   "extra",
   "nobody",
