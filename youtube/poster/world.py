@@ -72,7 +72,7 @@ def kitchen(e=1, real=False): S['s'].view_settings.exposure = 1.0; light(K3, (KX
 def hall(e=1): e *= 1.6; S['s'].view_settings.exposure = 1.0; [setattr(o.location, 'z', .003 if und.default_value > .01 else -5) for o in BRD]; light(K3, (HX, .2, 2.62), (HX, .6, 0), 75*e, (1, .66, .34), 150); light(K2, (HX, -3.6, 2.4), (HX, 1.2, 1), 85*e, (1, .62, .32), 80)
 def sit(p, x, y, face): put(p, x, y, face, -.12); [setattr(p[q], 'rotation_euler', (-.62, (.10 if q == 'L' else -.10), 0)) for q in 'RL']; [setattr(p['e'+q], 'rotation_euler', (-.75, 0, 0)) for q in 'RL']
 # ------------------------------------------------ PART 1
-def a0(u, t): reset(); PO.location = (0, 0, 0); light(K1, (-1.6, -2.6, 2.6), (0, 0, 1.45), 60, (1, .78, .52), 50); shot((.75, -3.3, 1.35), (.10, -1.35, 1.46), (.12, 0, 1.50), (0, 0, 1.47), E(0, 2.3, u), 30, t, .012)
+def a0(u, t): reset(); PO.location = (0, 0, 0); light(K1, (-1.6, -2.6, 2.6), (0, 0, 1.45), 60, (1, .78, .52), 50); shot((.34, -1.75, 1.40), (.02, -1.22, 1.50), (.02, 0, 1.50), (0, 0, 1.50), E(0, 2.5, u), 30, t, .012)
 def a1(u, t): reset(); PO.location = (.62, -1.0, 0); PO.rotation_euler.z = PI; put(H, -.15, .55, 0); look(H, -.06, 0, .30); dusk(-.1, .5, 1.1, .8); shot((-.30, -1.55, 1.18), (-.22, -1.20, 1.18), (-.12, .5, 1.12), (-.12, .5, 1.16), u/1.8, 32, t, .012)
 def a2(u, t): reset(); PO.location = (0, 0, 0); PO.rotation_euler.z = 0; light(K1, (-1.2, -2.0, 2.2), (0, 0, 1.2), 42, (1, .82, .58), 50); shot((-.10, -1.30, 1.26), (.02, -.98, 1.19), (0, 0, 1.26), (0, 0, 1.17), E(0, 2.0, u), 33, t, .008)
 def a3(u, t): reset(); PO.location = (0, 0, 0); PO.rotation_euler.z = 0; light(K1, (-1.2, -2.0, 2.2), (0, 0, 1.5), 42, (1, .82, .58), 50); shot((.12, -1.15, 1.60), (.0, -.86, 1.55), (0, 0, 1.58), (0, 0, 1.53), u/1.8, 33, t, .008)
