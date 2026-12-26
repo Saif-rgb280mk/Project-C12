@@ -4,7 +4,7 @@ He looks like the boy's reflection, so nobody ever checks him.  In Parts 1 and 2
 Rules: 1 it counts at eight and hates being wrong.  2 nine real kids.  3 its own children have no breath until somebody wants them."""
 CAST = {'n': 'boy, telling it', 't': 'teacher', 'g': 'Maya', 'm': 'the Counter'}
 PARTS = {
-1: dict(title='something counts us every morning and today it counted TEN', out='ItCountsUs_Part1.mp4', hush=1.4, punch=1, bpm=102, key='every counts taps move wrong nine always today kept behind face', low=['kept', 'behind', 'last'], high=['roof', 'tap', 'me'], lines=[
+1: dict(title='Something Opens Our School Roof and Counts Us', out='ItCountsUs_Part1.mp4', hush=1.4, punch=1, bpm=102, key='every counts taps move wrong nine always today kept behind face', low=['kept', 'behind', 'last', 'rule'], high=['roof', 'tap', 'me'], lines=[
  ('roof', 'n', 'Every morning, something opens the roof of our school and counts us.', .40, [(0, 0)], {'crack': [.1], 'say': 1.02}),
  ('tap', 'n', 'It taps every head. One. Two. Three.', .35, [(1, 0)], {'tap': [1.5], 'say': 1.0}),
  ('rule', 't', "Don't move. It hates being wrong.", .35, [(2, 0)], {}),
