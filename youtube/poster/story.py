@@ -4,7 +4,7 @@ The basement door does not lead home.  It leads to the next copy, and this one l
 Clues: 4:12 on every clock, a mom who never eats, both moms with one voice, the red hoodie he does not own yet.  Part 4 ends on the last line of Part 1, said by the other mom."""
 CAST = {'n': 'boy, telling it', 'q': 'mom, on the phone', 'f': 'mom, in the kitchen', 'w': 'mom, behind the door'}
 PARTS = {
-1: dict(title='my missing poster says i disappear TOMORROW. i am literally right here', out='MissingTomorrow_Part1.mp4', hush=1.4, punch=1, bpm=96, key='missing poster face not tomorrow red hoodie own called number mom crying kitchen dinner', low=['date', 'last'], high=['poster', 'hood'], lines=[
+1: dict(title='My Missing Poster Says I Disappear Tomorrow', out='MissingTomorrow_Part1.mp4', hush=1.4, punch=1, bpm=96, key='missing poster face not tomorrow red hoodie own called number mom crying kitchen dinner', low=['date', 'last'], high=['poster', 'hood'], lines=[
  ('poster', 'n', "There's a missing poster with my face on it.", .30, [(0, 0)], {'riser': [.6], 'say': 1.02}),
  ('not', 'n', "But I'm not missing.", .35, [(1, 0)], {'say': .98}),
  ('date', 'n', 'It says I disappear tomorrow.', .40, [(2, 0)], {'say': .96}),
@@ -15,7 +15,7 @@ PARTS = {
  ('mom', 'n', 'That was my mom. And she was crying.', .50, [(5, 0, 3.0)], {'say': .92}),
  ('kitchen', 'n', 'But my mom was in the kitchen, making dinner.', 1.65, [(8, 0), (9, 3.95)], {'scare': [3.98], 'say': .94}),
  ('last', 'f', 'Who are you calling, sweetie?', .35, [], {})]),
-2: dict(title='i have two moms and only one of them EATS', out='MissingTomorrow_Part2.mp4', hush=1.4, punch=1, bpm=100, key='two moms phone kitchen morning clock four twelve day never seen eat red hoodie', low=['clock', 'who'], high=['eat', 'gift', 'red'], lines=[
+2: dict(title='I Have Two Moms and Only One of Them Eats', out='MissingTomorrow_Part2.mp4', hush=1.4, punch=1, bpm=100, key='two moms phone kitchen morning clock four twelve day never seen eat red hoodie', low=['clock', 'who'], high=['eat', 'gift', 'red'], lines=[
  ('two', 'n', 'I have two moms. One is on the phone. One is in my kitchen.', .35, [(10, 0)], {'say': 1.02}),
  ('year', 'q', "Baby? You've been gone for a year.", .40, [(11, 0)], {'breath': [.2]}),
  ('saw', 'n', 'I saw her this morning.', .45, [(12, 0)], {'say': .94}),
@@ -26,7 +26,7 @@ PARTS = {
  ('gift', 'f', 'I got you something, sweetie.', .40, [(16, 0)], {}),
  ('red', 'n', 'It was a red hoodie.', 1.75, [(17, 0), (18, 2.85)], {'paper': [.2], 'scare': [2.88], 'say': .90}),
  ('last', 'f', "Put it on. It's almost tomorrow.", .35, [], {})]),
-3: dict(title='my real mom is calling from UNDER MY FLOOR', out='MissingTomorrow_Part3.mp4', tail=1.2, hush=1.5, punch=1, bpm=104, key='real ringing under floor basement door neighbors facing house none faces knocked other side same voice', low=['faces', 'last'], high=['me'], lines=[
+3: dict(title='My Real Mom Is Calling From Under My Floor', out='MissingTomorrow_Part3.mp4', tail=1.2, hush=1.5, punch=1, bpm=104, key='real ringing under floor basement door neighbors facing house none faces knocked other side same voice', low=['faces', 'last'], high=['me'], lines=[
  ('ring', 'n', 'I called my real mom back. And I heard it ringing under my floor.', .45, [(20, 0)], {'beep': [2.0], 'say': 1.0}),
  ('base', 'n', "We don't have a basement. But there was a door.", .40, [(21, 0)], {'crack': [2.2], 'say': .98}),
  ('neigh', 'n', 'I looked outside for help. All my neighbors were facing my house.', .30, [(22, 0)], {'say': 1.02}),
@@ -35,7 +35,7 @@ PARTS = {
  ('knock', 'n', 'Then somebody knocked. From the other side.', .45, [(25, 0)], {'thud': [.9, 1.15, 1.4], 'say': .96}),
  ('me', 'w', "It's me, baby. Open it. Before she comes back.", 1.70, [(26, 0), (27, 3.45)], {'scare': [3.48]}),
  ('last', 'n', 'They had the same voice.', .60, [(28, 0)], {'say': .86})]),
-4: dict(title='ok so i WAS the missing kid. i went home. i think.', out='MissingTomorrow_Part4.mp4', tail=1.5, hush=1.5, punch=1, bpm=92, key='two moms door wrong never both last thing true real street thousand posters whole year home everything touch number again', low=['love', 'again', 'last'], high=['ate', 'hers'], lines=[
+4: dict(title='Okay, So I Was the Missing Kid', out='MissingTomorrow_Part4.mp4', tail=1.5, hush=1.5, punch=1, bpm=92, key='two moms door wrong never both last thing true real street thousand posters whole year home everything touch number again', low=['love', 'again', 'last'], high=['ate', 'hers'], lines=[
  ('choose', 'n', 'Two moms. One door. If I pick wrong, I never go home.', .30, [(30, 0)], {'say': 1.04}),
  ('ask', 'n', 'So I asked them both. What was the last thing I said to you?', .35, [(30, 0, 4.2)], {'say': 1.02}),
  ('love', 'f', 'You said you love me, sweetie.', .30, [(31, 0)], {}),
