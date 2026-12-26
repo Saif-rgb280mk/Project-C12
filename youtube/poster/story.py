@@ -4,16 +4,16 @@ The basement door does not lead home.  It leads to the next copy, and this one l
 Clues: 4:12 on every clock, a mom who never eats, both moms with one voice, the red hoodie he does not own yet.  Part 4 ends on the last line of Part 1, said by the other mom."""
 CAST = {'n': 'boy, telling it', 'q': 'mom, on the phone', 'f': 'mom, in the kitchen', 'w': 'mom, behind the door'}
 PARTS = {
-1: dict(title='My Missing Poster Says I Disappear Tomorrow', out='MissingTomorrow_Part1.mp4', hush=1.4, punch=1, bpm=96, key='missing poster face not tomorrow red hoodie own called number mom crying kitchen dinner', low=['date'], high=['poster', 'hood', 'last'], at={'hello': 1110}, lines=[
+1: dict(title='My Missing Poster Says I Disappear Tomorrow', out='MissingTomorrow_Part1.mp4', hush=.85, punch=1, bpm=96, tail=.22, tag={'q': 'MOM, on the phone'}, key='missing face tomorrow red own number once him ten mom crying kitchen dinner', low=['date', 'mom'], high=['poster', 'hood', 'last'], at={'hello': 1110, 'call': 1300}, lines=[
  ('poster', 'n', "There's a missing poster with my face on it.", .30, [(0, 0)], {'riser': [.6], 'say': 1.02}),
  ('not', 'n', "But I'm not missing.", .35, [(1, 0)], {'say': .98}),
  ('date', 'n', 'It says I disappear tomorrow.', .40, [(2, 0)], {'say': .96}),
  ('hood', 'n', "And I'm wearing a red hoodie. I don't own a red hoodie.", .40, [(3, 0), (4, .50)], {'say': 1.0}),
- ('call', 'n', 'So I called the number at the bottom. It rang once.', .45, [(5, 0)], {'beep': [1.9], 'say': 1.0}),
+ ('call', 'n', 'So I called the number at the bottom. It rang once.', .25, [(5, 0), (50, .27), (52, 2.02)], {'beep': [1.9], 'say': 1.0}),
  ('hello', 'q', 'Hello? Did you find him?', .40, [(6, 0)], {'breath': [1.4]}),
  ('plea', 'q', "Please. He's only ten.", .45, [(7, 0)], {'breath': [.2]}),
- ('mom', 'n', 'That was my mom. And she was crying.', .50, [(5, 0, 3.0)], {'say': .92}),
- ('kitchen', 'n', 'But my mom was in the kitchen, making dinner.', 1.65, [(8, 0), (9, 3.95)], {'scare': [3.98], 'say': .94}),
+ ('mom', 'n', 'That was my mom. And she was crying.', .30, [(5, 0, 3.0)], {'say': .92}),
+ ('kitchen', 'n', 'But my mom was in the kitchen, making dinner.', 1.05, [(8, 0), (51, 2.62), (9, 3.42)], {'scare': [3.45], 'say': .94}),
  ('last', 'f', 'Who are you calling, sweetie?', .35, [], {})]),
 2: dict(title='I Have Two Moms and Only One of Them Eats', out='MissingTomorrow_Part2.mp4', hush=1.4, punch=1, bpm=100, key='two moms phone kitchen morning clock four twelve day never seen eat red hoodie', low=['clock', 'who'], high=['eat', 'gift', 'red'], lines=[
  ('two', 'n', 'I have two moms. One is on the phone. One is in my kitchen.', .35, [(10, 0)], {'say': 1.02}),
