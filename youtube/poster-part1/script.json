@@ -21,7 +21,8 @@
   "call": 1300
  },
  "tag": {
-  "q": "MOM, on the phone"
+  "hello": "MOM, on the phone",
+  "plea": "MOM, on the phone"
  },
  "key": [
   "missing",

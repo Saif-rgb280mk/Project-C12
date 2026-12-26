@@ -45,7 +45,13 @@ SHOTS = {
 38: ('w', 'Her plate is full.'+W_, 'Tilts from the plate to her smile', 'Hard cut'),
 39: ('H', 'He puts the phone to his ear and looks back at her.'+W_, 'Close, slow push', 'Hard cut to silence'),
 40: ('', 'The clock. 4:12.'+W_, 'Snap push, then still', 'The one loud hit'),
-41: ('w', 'The exact picture that ended Part 1, with the other mom. Her smile keeps going.'+W_, 'Very slow push', 'Hard cut, then cut to black')}
+41: ('w', 'The exact picture that ended Part 1, with the other mom. Her smile keeps going.'+W_, 'Very slow push', 'Hard cut, then cut to black'),
+50: ('p', 'Close on the bottom of the poster: CALL MOM 555-0142.'+W_, 'Short push to the number', 'He says "the number"'),
+51: ('f', 'Mom from behind, close. She stops cooking and her head tilts. The clock says 4:12.'+W_, 'Slow push to the back of her head', 'Music drops out'),
+52: ('p', 'The phone screen: 555-0142, calling.'+W_, 'Small push, the phone shakes', 'It rings once'),
+53: ('f', 'Mom in the kitchen, close, smiling. Her head tips over.'+W_, 'Slow push', 'He says "my kitchen"'),
+54: ('H', 'The boy holds the phone in the hall. The gaps in the floor light up with every ring.'+W_, 'Low, slow push', 'Cold open'),
+55: ('w', 'One pole covered in the same poster, from the bottom to the top.'+W_, 'Slow tilt up', 'He says "a thousand posters"')}
 VOICE = {1: 'Dry and a little annoyed, like it must be a prank. The joke dies on "tomorrow". Soft on "That was my mom". Put the weight on "making dinner". The kitchen mom is sweet and slightly too slow.', 2: 'Whispered, but with full voice. He is hiding a phone call. Numbers are plain: "Four twelve". "And I have never seen my mom eat" is him realising it while he says it.', 3: 'Fast thinking, short breaths. Cold on "None of them had faces". The voice behind the door is tired and real. The last line is slow, all five words the same weight.', 4: 'Steady, making a decision. The voice behind the door breaks a little on "hated me". Everything after the street is warm and safe. From "She didn\'t touch hers" the warmth leaves, word by word.'}
 MUSIC = {1: 'An old, happy kitchen tune, too slow, under low strings. It stops before he looks at the stove.', 2: 'A ticking clock that never changes speed. The strings move around it.', 3: 'Low pulse, ringing from below, then nothing at all for the knocks.', 4: 'The only warm chords of the series for the street and the hug. The slow kitchen tune from Part 1 comes back at dinner.'}
 CLIFF = {1: ('"Who are you calling, sweetie?"', 'If she is in the kitchen, who was crying on the phone?'), 2: ('"Put it on. It\'s almost tomorrow."', 'It is the hoodie from the poster.'), 3: ('"They had the same voice."', 'Which one is his mom?'), 4: ('"Who are you calling, sweetie?"', 'The last line of Part 1, said by the mom he chose. The clock says 4:12. He is still not home.')}

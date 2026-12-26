@@ -1,5 +1,5 @@
 {
- "title": "ok so i WAS the missing kid. i went home. i think.",
+ "title": "Okay, So I Was the Missing Kid",
  "out": "MissingTomorrow_Part4.mp4",
  "cast": {
   "n": "boy, telling it",
@@ -7,28 +7,31 @@
   "f": "mom, in the kitchen",
   "w": "mom, behind the door"
  },
- "low": [],
- "high": [],
+ "low": [
+  "love",
+  "again",
+  "last"
+ ],
+ "high": [
+  "ate",
+  "hers"
+ ],
+ "tag": {
+  "hate": "BEHIND THE DOOR"
+ },
  "key": [
-  "two",
   "moms",
   "door",
   "wrong",
-  "never",
   "both",
   "last",
-  "thing",
   "true",
   "real",
-  "street",
   "thousand",
-  "posters",
-  "whole",
   "year",
   "home",
   "everything",
   "touch",
-  "number",
   "again"
  ],
  "say": [
@@ -109,16 +112,16 @@
  ],
  "starts": [
   0.05,
-  3.42,
-  7.03,
-  8.73,
-  12.0,
-  14.37,
-  18.23,
-  19.36,
-  22.9,
-  25.45,
-  27.45,
-  30.73
+  3.32,
+  6.88,
+  8.58,
+  11.6,
+  13.97,
+  17.68,
+  18.81,
+  22.07,
+  24.62,
+  26.62,
+  29.4
  ]
 }

@@ -19,10 +19,10 @@ def phrases():
         ws = text.split(); tm = W[i:i+len(ws)]; i += len(ws); cur = []
         for j, w in enumerate(ws):
             cur.append((w, tm[j])); left = next((k for k, x in enumerate(ws[j+1:], 1) if x[-1] in '.,?!'), len(ws)-j-1); long = sum(len(x[0])+1 for x in cur)
-            if w[-1] in '.,?!' or j == len(ws)-1 or (long >= 19 and left > 1) or (len(cur) >= 4 and left > 1): P_.append([[x[0] for x in cur], cur[0][1][1]-.03, cur[-1][1][2]+.12, who, sc.get('at', {}).get(b) or 'high' if b in sc.get('high', []) or b in sc.get('at', {}) else b in sc.get('low', [])]); cur = []
+            if w[-1] in '.,?!' or j == len(ws)-1 or (long >= 19 and left > 1) or (len(cur) >= 4 and left > 1): P_.append([[x[0] for x in cur], cur[0][1][1]-.03, cur[-1][1][2]+.12, who, sc.get('at', {}).get(b) or 'high' if b in sc.get('high', []) or b in sc.get('at', {}) else b in sc.get('low', []), sc.get('tag', {}).get(b)]); cur = []
     for a, b in zip(P_, P_[1:]): a[2] = min(b[1], max(a[2], a[1]+.45)) if b[1]-a[2] < .25 or a[2] > b[1] else a[2]
 def pimg(p, fade):
-    k = (tuple(p[0]), p[3], p[4], fade)
+    k = (tuple(p[0]), p[3], p[4], fade, p[5])
     if k in cache: return cache[k]
     im = Image.new('RGBA', (1080, 1920)); f = F2; words = p[0]; sp = 24; wd = lambda w: ImageDraw.Draw(im).textlength(w, f); rows = [[]]
     for w in words:
@@ -41,7 +41,7 @@ def pimg(p, fade):
                 else: dr.text((x, yy), w, font=f, anchor='lm', fill=((255, 214, 64) if hot else base)+(255,), stroke_width=4, stroke_fill=(0, 0, 0, 255))
                 x += wd(w)+sp
             yy += 104
-        lab = sc.get('tag', {}).get(p[3])      # who is talking, for people watching without sound
+        lab = p[5]      # who is talking, for people watching without sound
         if lab: dr.text((540, y-78), lab, font=F2.font_variant(size=40), anchor='mm', fill=(0, 0, 0, 235) if layer == 0 else (255, 214, 64, 255), stroke_width=7 if layer == 0 else 3, stroke_fill=(0, 0, 0, 255))
         if layer == 0: im = im.filter(ImageFilter.GaussianBlur(5))
     if fade == 0: im.putalpha(im.getchannel('A').point(lambda v: int(v*.55)))
