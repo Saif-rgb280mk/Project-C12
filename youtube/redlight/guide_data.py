@@ -1,0 +1,51 @@
+"""The Longest Red Light guide: who is in each shot, what it shows, how the camera moves, how it is cut in.  Times come from the edit itself."""
+NAME = 'The Longest Red Light'; PRE = 'redlight'
+WHO = {'n': 'Narrator (Cole)', 'r': 'Ruth, whispering', 'a': 'Mrs. Ade'}
+FX = (('click', 'relay click / button'), ('engine', 'old engine pulling away'), ('creak', 'deep creak, like a ship'), ('thud', 'soft fall'), ('breath', 'shaky breath'), ('riser', 'rising swell')); AMB = 'open night air, a low hum; steady rain from Part 2'
+STYLE = 'Vertical 9:16, 24 fps, stylized 3D block-character animation with cinematic horror lighting, wet asphalt, thin haze, light film grain, no logos, no captions.'
+N_ = ' Night, blue-black, one strong red light.'; R_ = ' Heavy rain at night, red light on wet asphalt.'; G_ = ' Heavy rain, everything lit green.'
+WHOIS = {'c': 'Cole: 28, square block head, short dark hair, orange courier jacket with grey sleeves, dark jeans.', 'r': 'Ruth: about 50, brown bob, round glasses, green cardigan.', 'a': 'Mrs. Ade: about 75, small, grey curls, long bright yellow raincoat, white gloves, clear umbrella.', 'd': 'The pickup driver: blue cap, checked shirt.', 't': 'The Tall Ones: huge invisible animals, seen only where rain runs over them. Six thin jointed legs, a long low body, taller than the traffic light.'}
+SHOTS = {
+0: ('a', 'A line of cars waits at a red light on an empty road. A small yellow coat stands at the pole.'+N_, 'High, gliding toward the light', 'Cold open'),
+1: ('c', 'Cole at the wheel, eyes going sideways.'+N_, 'Close, slow push', 'Hard cut'),
+2: ('', 'Car after car after car. Nobody moves.'+N_, 'Fast side track', 'Hard cut'),
+3: ('r', 'Ruth stares ahead with wide eyes.'+N_, 'Close from the side', 'Hard cut'),
+4: ('r', 'Her eyes and head slowly follow something across the empty road.'+N_, 'Straight on, slow push', 'Cut on her turn'),
+5: ('d', 'A blue pickup swings out of the line.'+N_, 'Low, tracking as it passes', 'Hard cut, engine'),
+6: ('', 'The pickup stops dead in the middle of the crossroads.'+N_, 'Between the cars, almost still', 'Hard cut, then silence'),
+7: ('', 'The pickup rises into the air, perfectly level.'+N_, 'From the ground, tilting up', 'The one loud moment'),
+8: ('r', 'Ruth whispers while the headlights behind her go out one by one.'+N_, 'Close, slow push', 'Hard cut to quiet'),
+10: ('', 'The pickup hangs in the night sky.'+N_, 'From the ground, slow tilt', 'Cold open'),
+11: ('d', 'The driver sits frozen behind his moving wipers.'+N_, 'At his height, slow push', 'Hard cut'),
+12: ('', 'The headlights of the whole line go out, back to front.'+N_, 'High, drifting', 'Hard cut'),
+13: ('c', 'The first drops land on the glass. Cole looks up.'+N_, 'Through the windscreen, slow push', 'Hard cut'),
+14: ('t', 'Rain runs down something. A leg. The camera climbs it and keeps climbing.'+R_, 'From the ground, fast tilt up', 'The big reveal'),
+15: ('t', 'The whole animal steps over the road, longer than two trucks.'+R_, 'Low and wide', 'Hard cut'),
+16: ('t', 'More of them, one behind another.'+R_, 'Very wide, down the line of cars', 'Hard cut'),
+17: ('t', 'The pickup is set down on the far side like an egg.'+R_, 'Low, slow push', 'Hard cut'),
+18: ('c', 'Cole understands. His eyes come down from the sky.'+N_, 'Close, slow push', 'Hard cut'),
+19: ('a', 'A white glove on the crossing button. A yellow sleeve.'+R_, 'Macro, sliding down from the sign', 'Hard cut'),
+20: ('a', 'Mrs. Ade at the pole under a clear umbrella, pressing the button.'+R_, 'Medium, slow push', 'Cold open'),
+21: ('a', 'Her knees give way. The umbrella tumbles.'+R_, 'Follows her down', 'Hard cut'),
+22: ('t', 'The light turns green and floods the road while they are still crossing.'+G_, 'Down the line of cars', 'Cut on the click'),
+23: ('', 'The milk truck starts to roll.'+G_, 'Low, in front of it', 'Hard cut, engine'),
+24: ('t', 'A leg comes down right in front of the truck.'+G_, 'From the ground', 'Hard cut'),
+25: ('ct', 'Cole runs past the truck to the light.'+G_, 'Handheld, behind him', 'Hard cut'),
+26: ('c', 'His hand hits the button. Everything goes red.'+R_, 'Fast pull back from the hand', 'The one loud moment'),
+27: ('a', 'Mrs. Ade sits against the pole and smiles up at him.'+R_, 'Low, slow push', 'Hard cut to quiet'),
+28: ('c', 'Cole looks up at the lit sign.'+R_, 'Medium, rising', 'Hard cut'),
+29: ('t', 'The sign. The little white figure has six legs.'+R_, 'Straight on, slow push until it fills the frame', 'Match on his look'),
+30: ('ct', 'Cole holds the button. Giant legs pass behind him.'+R_, 'Low, slow slide', 'Cold open'),
+31: ('a', 'Mrs. Ade talks under her umbrella.'+R_, 'Low, slow push', 'Hard cut'),
+41: ('at', 'Over her shoulder: they pass, one after another.'+R_, 'Low, tilting up', 'Hard cut'),
+32: ('t', 'Far behind the last giant comes a small one.'+R_, 'Wide, settling on the small one', 'Hard cut'),
+33: ('ct', 'It stops beside Cole, shivering, and lowers its head.'+R_, 'Behind him, slow push', 'Hard cut'),
+34: ('c', 'In the van. His hand goes to the switch.'+N_, 'Close', 'Hard cut'),
+42: ('ct', 'Cole runs back along the road to his van.'+R_, 'Handheld, in front of him', 'Hard cut'),
+35: ('t', 'The headlights come on behind it. It bolts.'+R_, 'Low, from across the road', 'The one loud moment'),
+36: ('t', 'The big one bends down to meet it.'+R_, 'Low and wide, slow push', 'Hard cut'),
+37: ('a', 'Mrs. Ade lets go. The light turns green and she closes her eyes.'+R_, 'Medium, slow pull back', 'Hard cut'),
+38: ('c', 'One year later. Her yellow coat hangs on the pole. Cole pulls on a white glove.', 'Medium, slow push', 'Hard cut, the rain stops'),
+39: ('c', 'Through a windscreen: an empty road, a red light, and a small yellow figure at the pole.', 'Driver view, rolling', 'Hard cut'),
+40: ('c', 'He lifts a hand to you.', 'Slow push, hold', 'Hard cut'),
+}

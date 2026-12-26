@@ -1,0 +1,100 @@
+{
+ "title": "This Light Has Been Red for an Hour and Nobody Will Drive",
+ "out": "LongestRedLight_Part1.mp4",
+ "cast": {
+  "n": "Cole, telling it",
+  "r": "Ruth",
+  "a": "Mrs. Ade"
+ },
+ "low": [
+  "red",
+  "half",
+  "crash"
+ ],
+ "high": [
+  "up"
+ ],
+ "tag": {
+  "off": "RUTH, next car"
+ },
+ "key": [
+  "hour",
+  "nobody",
+  "police",
+  "staring",
+  "road",
+  "behind",
+  "halfway",
+  "crash",
+  "up"
+ ],
+ "say": [
+  1.02,
+  0.98,
+  1.0,
+  1.0,
+  1.04,
+  0.94,
+  0.9,
+  0.86,
+  1
+ ],
+ "lines": [
+  [
+   "red",
+   "n",
+   "This light has been red for an hour."
+  ],
+  [
+   "drive",
+   "n",
+   "And nobody will drive."
+  ],
+  [
+   "honk",
+   "n",
+   "No traffic. No police. Nobody even honks."
+  ],
+  [
+   "stare",
+   "n",
+   "I thought they were asleep. They were all staring at the road."
+  ],
+  [
+   "guy",
+   "n",
+   "Then the guy behind me had enough."
+  ],
+  [
+   "half",
+   "n",
+   "He got halfway."
+  ],
+  [
+   "crash",
+   "n",
+   "He didn't crash."
+  ],
+  [
+   "up",
+   "n",
+   "Then his car went up."
+  ],
+  [
+   "off",
+   "r",
+   "Lights off. They hate the lights."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.3,
+  4.16,
+  7.37,
+  10.48,
+  12.56,
+  14.17,
+  16.4,
+  18.54
+ ]
+}

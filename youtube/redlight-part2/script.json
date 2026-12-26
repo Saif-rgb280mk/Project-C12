@@ -1,0 +1,95 @@
+{
+ "title": "It Started Raining and Now I Can See Them",
+ "out": "LongestRedLight_Part2.mp4",
+ "cast": {
+  "n": "Cole, telling it",
+  "r": "Ruth",
+  "a": "Mrs. Ade"
+ },
+ "low": [
+  "sky",
+  "dark",
+  "six",
+  "cross"
+ ],
+ "high": [
+  "press",
+  "put"
+ ],
+ "key": [
+  "sky",
+  "wipers",
+  "eleven",
+  "practiced",
+  "rain",
+  "something",
+  "six",
+  "next",
+  "gently",
+  "broken",
+  "crossing",
+  "button"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  0.96,
+  0.92,
+  0.92,
+  0.94,
+  0.94,
+  0.9
+ ],
+ "lines": [
+  [
+   "sky",
+   "n",
+   "There's a truck in the sky. And his wipers are still going."
+  ],
+  [
+   "dark",
+   "n",
+   "Eleven cars went dark at once. Like they'd practiced."
+  ],
+  [
+   "rain",
+   "n",
+   "Then it started to rain."
+  ],
+  [
+   "land",
+   "n",
+   "And the rain was landing on something."
+  ],
+  [
+   "six",
+   "n",
+   "I counted six legs. Then I counted the next one."
+  ],
+  [
+   "put",
+   "n",
+   "It put the truck down on the other side. So gently."
+  ],
+  [
+   "cross",
+   "n",
+   "The light wasn't broken. They were still crossing."
+  ],
+  [
+   "press",
+   "n",
+   "And somebody was pressing the button."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.59,
+  7.19,
+  9.09,
+  12.65,
+  16.02,
+  19.31,
+  22.26
+ ]
+}

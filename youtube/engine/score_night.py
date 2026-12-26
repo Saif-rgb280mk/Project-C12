@@ -76,6 +76,17 @@ for t in q.get('print', []):
     for k in range(26): m = int(.028*SR); put(fx, filt(rng.normal(size=m), [1400, 5200], 'band')*np.hanning(m), t+k*.036, .20+.08*(k % 3 == 0), .15)
 for t in q.get('paper', []):
     for k in range(16): m = int(rng.uniform(.006, .03)*SR); put(fx, filt(rng.normal(size=m+200), [900, 7000], 'band')[:m]*np.hanning(m), t+rng.uniform(0, .5), rng.uniform(.15, .55), rng.uniform(-.3, .3))
+for t in q.get('click', []): put(fx, filt(smp('elec_tick', .8), 500, 'high'), t, .55); put(fx, smp('perc_snap2', .7, dur=.12), t+.012, .30)      # a relay, or the button
+for t in q.get('engine', []):      # an old pickup pulling away
+    m = int(2.6*SR); x = np.arange(m)/SR; f = 34+30*np.minimum(1, x/1.8)+3*np.sin(2*np.pi*.9*x); ph = 2*np.pi*np.cumsum(f)/SR; y = np.tanh(2.2*sum(np.sin(h*ph+h)/h**.8 for h in range(1, 9)))*np.sin(np.pi*np.clip(x/2.6, 0, 1)**.7)**.8; put(fx, filt(y, [60, 1600], 'band'), t, .30, -.2)
+for t in q.get('creak', []):       # a ship leaning: stick and slip, very low
+    m = int(1.9*SR); x = np.arange(m)/SR; k_ = np.cumsum(9+16*np.sin(np.pi*x/1.9)**2+5*np.sin(x*7))/SR; y = np.exp(-((k_ % 1)*9)); y = sum(filt(y-y.mean(), [f*.9, f*1.1], 'band')*a for f, a in ((95, 1.6), (210, 1), (430, .7), (880, .35)))*np.sin(np.pi*x/1.9); put(fx, y/np.abs(y).max(), t, .55, .3)
+if 'rain' in q:
+    w2 = rng.normal(size=(n, 2)); w2 = (filt(w2, [900, 7500], 'band')*.050+filt(w2, [180, 700], 'band')*.055)*np.interp(tt, [q['rain'], q['rain']+1.0], [0, 1])[:, None]
+    for _k in range(int((T-q['rain'])*26)): m = int(rng.uniform(.004, .012)*SR); put(w2, filt(rng.normal(size=m+200), [1500, 6000], 'band')[:m]*np.hanning(m), rng.uniform(q['rain'], T), rng.uniform(.04, .16), rng.uniform(-.8, .8))
+    if q.get('dry'): cut_ = [t for (b, _w, _x), t in zip(sc['lines'], sc['starts']) if b == 'year'][0]; w2 *= np.interp(tt, [cut_-.5, cut_], [1, 0])[:, None]
+    rain_ = w2.astype('f4')
+else: rain_ = None
 rms = lambda x, a, b: np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
 # ---------- voices: dry and close, tiny room, a cold tail behind the lady
 vo = bus(); vr = bus()
@@ -107,7 +118,7 @@ music = music+(dr_+wet(dr_, 3.0, 3400, 8)*.6)*dread*rms(music, 1, stop)/max(1e-6
 cutm = np.ones(n); cutm[int(stop*SR):] = 0; cutm = np.convolve(cutm, np.ones(1200)/1200, 'same')
 if q.get('back'): bk_ = np.interp(tt, [q['back'][0], q['back'][0]+1.2, q['back'][1]-.12, q['back'][1]-.05], [0, .85, 1, 0]); cutm = np.maximum(cutm, bk_)      # the story goes on after the scare, so the dread comes back under it
 am = np.interp(tt, [p[0] for p in q['amb']], [p[1] for p in q['amb']])
-music *= .138/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
+music *= .138/rms(music, 1, stop); hit *= .42*q.get('hit', 1)/rms(hit, q['scare'], q['scare']+.6)
 mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftconvolve((mu**2).mean(1), np.ones(24000)/24000, 'same').clip(1e-9)); mu *= np.minimum(1, (e/.115)**-.7)[:, None]; mu *= q.get('bed', 1.0); F = fx+wet(fx, 2.2, 4200, 3)*.45; F *= np.interp(tt, [q['scare']-.4, q['scare']-.1, q['scare']+1.2, q['scare']+1.6], [q.get('bed', 1.0)**.8, 1, 1, q.get('bed', 1.0)**.8])[:, None]; A = amb*(am*(.6+.4*duck))[:, None]
 # roughness: screams and alarms flutter 30-150 times a second, which the brain's fear centre picks up (Arnal et al. 2015), so the scare does too
 r0 = int((q['scare']-.03)*SR); r1 = min(n, r0+int(1.3*SR)); am_ = (1+.85*np.sign(np.sin(2*np.pi*np.cumsum(62+14*np.sin(np.arange(r1-r0)/SR*9))/SR)))[:, None]/1.4; am_ = filt(am_, 900, 'low', 1); F[r0:r1] *= am_; hit[r0:r1] *= (.45+.55*am_)
@@ -116,7 +127,7 @@ if 'card' in sc: tail = np.interp(tt, [sc['card']['from']+.05, sc['card']['from'
 if q.get('back'):      # the scream steps aside for the first line after it, which is always the one that matters
     nx = [t for t in sc['starts'] if t > q['scare']]
     if nx: tail = tail*np.interp(tt, [nx[0]-.45, nx[0]-.08, nx[0]+2.2, nx[0]+3.0], [1, .16, .16, 1])[:, None]
-mix = vo+wet(vr, .9, 5200, 4)*.42+mu+F*tail*(.35+.65*duck)[:, None]*.62+A*.5+(hit+wet(hit, 2.4, 5200, 5)*.35)*tail; mix = mix[:N]; mix[-int(.12*SR):] *= np.linspace(1, 0, int(.12*SR))[:, None]
+mix = vo+wet(vr, .9, 5200, 4)*.42+mu+F*tail*(.35+.65*duck)[:, None]*.62+A*.5+(0 if rain_ is None else rain_*(.45+.55*duck)[:, None])+(hit+wet(hit, 2.4, 5200, 5)*.35)*tail; mix = mix[:N]; mix[-int(.12*SR):] *= np.linspace(1, 0, int(.12*SR))[:, None]
 def lufs(f): return float([l for l in subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.splitlines() if l.strip().startswith('I:')][-1].split()[1])
 G = 1.0        # plain volume + soft limiter only, so the silences stay silent
 for _ in range(5):

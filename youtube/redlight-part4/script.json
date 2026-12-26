@@ -1,0 +1,108 @@
+{
+ "title": "A Small One Stopped Next to Me",
+ "out": "LongestRedLight_Part4.mp4",
+ "cast": {
+  "n": "Cole, telling it",
+  "r": "Ruth",
+  "a": "Mrs. Ade"
+ },
+ "low": [
+  "stop",
+  "forty",
+  "mother",
+  "year",
+  "just"
+ ],
+ "high": [
+  "hate",
+  "ade",
+  "never",
+  "go"
+ ],
+ "key": [
+  "never",
+  "one",
+  "bell",
+  "forty",
+  "small",
+  "scared",
+  "lights",
+  "behind",
+  "on",
+  "mother",
+  "go",
+  "green",
+  "next",
+  "wait",
+  "me"
+ ],
+ "say": [
+  0.96,
+  1,
+  0.96,
+  0.9,
+  1.02,
+  0.92,
+  0.9,
+  0.88,
+  0.92
+ ],
+ "lines": [
+  [
+   "never",
+   "n",
+   "It was never our crosswalk."
+  ],
+  [
+   "ade",
+   "a",
+   "One night a year. My mother pressed it. Her mother rang a bell."
+  ],
+  [
+   "forty",
+   "n",
+   "I counted forty. Then came a small one."
+  ],
+  [
+   "stop",
+   "n",
+   "And it stopped. It was scared."
+  ],
+  [
+   "hate",
+   "n",
+   "They hate the lights. So I ran behind it. And I turned mine on."
+  ],
+  [
+   "mother",
+   "n",
+   "It ran to its mother."
+  ],
+  [
+   "go",
+   "n",
+   "She let go. And it went green."
+  ],
+  [
+   "year",
+   "n",
+   "Next year came. She didn't."
+  ],
+  [
+   "just",
+   "n",
+   "So if you're ever stuck at a red light, and nobody's there. Just wait. That's me."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.04,
+  6.06,
+  8.9,
+  11.35,
+  16.77,
+  18.85,
+  21.35,
+  23.75
+ ]
+}
