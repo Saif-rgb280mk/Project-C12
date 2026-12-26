@@ -1,0 +1,110 @@
+{
+ "title": "The Scream My Grandma Waited 30 Years For",
+ "out": "OurEcho_Part4.mp4",
+ "cast": {
+  "n": "Tavi",
+  "e": "The echo",
+  "s": "Nico",
+  "a": "Grandma Sol"
+ },
+ "low": [
+  "mouth",
+  "voice",
+  "step",
+  "ready",
+  "quiet",
+  "leave",
+  "edge"
+ ],
+ "high": [
+  "warn",
+  "gran"
+ ],
+ "tag": {
+  "warn": "TAVI"
+ },
+ "key": [
+  "mouth",
+  "mine",
+  "nico",
+  "bells",
+  "backwards",
+  "mornings",
+  "back",
+  "screamed",
+  "edge",
+  "ready",
+  "nothing",
+  "tonight",
+  "leave"
+ ],
+ "say": [
+  0.94,
+  1.02,
+  0.96,
+  0.92,
+  0.98,
+  0.98,
+  0.94,
+  0.92,
+  0.92
+ ],
+ "lines": [
+  [
+   "mouth",
+   "n",
+   "An echo needs a mouth. So I gave it mine."
+  ],
+  [
+   "warn",
+   "n",
+   "Nico! Don't follow the bells!"
+  ],
+  [
+   "voice",
+   "n",
+   "I heard my voice leave. Backwards. To this morning."
+  ],
+  [
+   "step",
+   "n",
+   "But Nico stepped back."
+  ],
+  [
+   "gran",
+   "n",
+   "And down in the valley, my grandma screamed."
+  ],
+  [
+   "edge",
+   "n",
+   "He looked down. He saw the edge. He froze."
+  ],
+  [
+   "ready",
+   "n",
+   "Thirty years. She was never afraid of it. She was ready."
+  ],
+  [
+   "quiet",
+   "n",
+   "This morning, I listened for tomorrow. Nothing."
+  ],
+  [
+   "leave",
+   "n",
+   "Not one voice in the whole valley. So tonight, we leave."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.17,
+  5.26,
+  8.53,
+  10.43,
+  13.86,
+  16.46,
+  19.77,
+  23.19
+ ]
+}

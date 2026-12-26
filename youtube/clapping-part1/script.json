@@ -1,0 +1,100 @@
+{
+ "title": "Never Be the First One to Stop Clapping",
+ "out": "NeverStopClapping_Part1.mp4",
+ "cast": {
+  "n": "Juno",
+  "s": "Pip",
+  "u": "The audience"
+ },
+ "low": [
+  "bell",
+  "six",
+  "gap",
+  "shop"
+ ],
+ "high": [
+  "hill",
+  "sit"
+ ],
+ "key": [
+  "claps",
+  "nothing",
+  "minute",
+  "babies",
+  "stop",
+  "first",
+  "sneezed",
+  "gap",
+  "warm",
+  "sitting"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  1.0,
+  0.98,
+  0.92,
+  0.98,
+  0.88,
+  0.98,
+  0.92
+ ],
+ "lines": [
+  [
+   "six",
+   "n",
+   "Every day at six, my whole town claps."
+  ],
+  [
+   "hill",
+   "n",
+   "We clap at the hill. There's nothing on the hill."
+  ],
+  [
+   "minute",
+   "n",
+   "One minute. Babies too. Nobody tells you why."
+  ],
+  [
+   "bell",
+   "n",
+   "Then the bell rings, and we all stop together."
+  ],
+  [
+   "first",
+   "n",
+   "Because you never want to be first."
+  ],
+  [
+   "sneeze",
+   "n",
+   "Yesterday, the baker sneezed."
+  ],
+  [
+   "gap",
+   "n",
+   "And everybody heard the gap."
+  ],
+  [
+   "shop",
+   "n",
+   "This morning, his shop was open. The bread was still warm."
+  ],
+  [
+   "sit",
+   "n",
+   "And up on the hill, somebody was sitting down."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.64,
+  5.11,
+  8.12,
+  10.76,
+  13.26,
+  16.33,
+  18.58,
+  22.06
+ ]
+}

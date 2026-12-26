@@ -9,7 +9,8 @@
  "low": [
   "red",
   "half",
-  "crash"
+  "crash",
+  "off"
  ],
  "high": [
   "up"

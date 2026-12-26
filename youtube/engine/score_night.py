@@ -165,6 +165,33 @@ for t in q.get('clink', []):
     for _k in range(11): put(fx, filt(smp('elec_ping', rng.uniform(1.6, 2.6), dur=.12), 1800, 'high'), t+_k*.12+rng.uniform(0, .06), rng.uniform(.05, .16), rng.uniform(-.7, .7))
 for t in q.get('splash', []): m = int(.9*SR); x = np.arange(m)/SR; put(fx, filt(rng.normal(size=m), [350, 3800], 'band')*np.interp(x, [0, .05, .25, .9], [0, 1, .35, 0]), t, .30, rng.uniform(-.3, .3))
 for t in q.get('beat', []): m = int(1.1*SR); x = np.arange(m)/SR; y = np.tanh(2.2*np.sin(2*np.pi*np.cumsum(44+30*np.exp(-x*14))/SR))*np.exp(-x*3.4)*np.minimum(1, x/.01); put(fx, y, t, .8); put(fx, filt(y*np.sin(2*np.pi*150*x), 700, 'low'), t, .35)
+if q.get('claps'):      # many pairs of hands: [start, seconds, claps a second, people, loudness, how much out of time, how dull]
+    KN = []
+    for k_ in range(14):
+        m = int(.075*SR); x = np.arange(m)/SR; f_ = rng.uniform(950, 2100); e_ = np.exp(-x*rng.uniform(75, 130))+.7*np.exp(-np.maximum(0, x-.009)*110)*(x > .009)*.6; y = filt(rng.normal(size=m), [f_*.55, f_*1.9], 'band')*e_; KN.append(y/np.abs(y).max())
+    cl = bus()
+    for t0, d, rate, np_, g, loose, dull in q['claps']:
+        tr = np.zeros((14, len(cl), 2), 'f4')
+        for p_ in range(int(np_)):
+            r_ = rate*rng.uniform(1-.16*loose, 1+.16*loose); tt_ = t0+rng.uniform(0, loose)/rate; pan_ = rng.uniform(-.85, .85) if np_ > 2 else 0; vol = rng.uniform(.25, 1) if np_ > 2 else 1; kk = rng.integers(14)
+            while tt_ < t0+d: i_ = int(tt_*SR); a_ = vol*rng.uniform(.7, 1); tr[kk, i_, 0] += a_*(1-pan_)**.5; tr[kk, i_, 1] += a_*(1+pan_)**.5; tt_ += 1/r_*rng.uniform(1-.07*loose, 1+.07*loose)
+        y = sum(np.stack([fftconvolve(tr[k_][:, c], KN[k_])[:len(cl)] for c in (0, 1)], 1) for k_ in range(14)); y = filt(y, 5200/(1+3*dull), 'low'); cl += (y/(np.sqrt((y**2).mean()*len(y)/(d*SR))+1e-9)*.10*g).astype('f4')
+    amb[:len(cl)] += (cl+.35*wet(cl, .7, 3800, 4)).astype('f4')[:len(amb)]
+for t0, d, rate, g, far in q.get('belfry', []):      # small bells, one or hundreds, near or under the ground
+    b_ = bus(); tt_ = t0
+    while tt_ < t0+d: put(b_, smp('perc_bell', rng.choice([1.5, 1.7, 1.9, 2.1, 2.4]), dur=1.6), tt_, rng.uniform(.3, 1), rng.uniform(-.8, .8)); tt_ += rng.exponential(1/rate) if rate > 1.5 else 1/rate
+    b_ = filt(b_, 6500/(1+3*far), 'low'); n_ = min(len(b_), len(fx)); fx[:n_] += ((1-.5*min(1, far))*b_+.9*far*wet(b_, 2.2, 2600, 6))[:n_].astype('f4')*g
+for t in q.get('shriek', []):      # an old woman screams with her whole body, a long way down
+    m = int(1.5*SR); x = np.arange(m)/SR; f = np.interp(x, [0, .12, .55, 1.1, 1.5], [420, 760, 820, 690, 480])*(1+.022*np.sin(2*np.pi*6.5*x)); ph = 2*np.pi*np.cumsum(f)/SR; y = sum(np.sin(k_*ph+.3*k_)*a_ for k_, a_ in ((1, 1), (2, .8), (3, .75), (4, .5), (5, .32), (6, .2))); y = np.tanh(1.8*y*(1+.35*filt(rng.normal(size=m), 90, 'low')*6)); y = filt(y, [420, 4300], 'band')+.25*filt(rng.normal(size=m), [1500, 5000], 'band'); y *= np.interp(x, [0, .06, .9, 1.5], [0, 1, .75, 0]); z_ = bus(); put(z_, y/np.abs(y).max(), t, .55); n_ = min(len(z_), len(fx)); fx[:n_] += (z_+.9*wet(z_, 2.4, 3000, 9))[:n_].astype('f4')
+for t in q.get('stones', []): [put(fx, own('wood.ogg', rng.uniform(1.0, 1.9), .12), t+_k*.11*rng.uniform(.6, 1.4), .34*.86**_k, rng.uniform(-.4, .4)) for _k in range(12)]
+for t in q.get('fire', []):
+    m = int(3.6*SR); x = np.arange(m)/SR; put(amb, filt(rng.normal(size=m), [90, 700], 'band')*np.interp(x, [0, .3, 3.2, 3.6], [0, 1, 1, 0])*(.6+.4*np.sin(x*7.3)*np.sin(x*3.1)), t, .035); [put(fx, filt(smp('elec_tick', rng.uniform(.7, 1.6)), 700, 'high'), t+rng.uniform(0, 3.4), rng.uniform(.05, .22), rng.uniform(-.4, .4)) for _ in range(16)]
+for t in q.get('toll', []): put(fx, smp('perc_bell', .82, dur=4), t, .55); put(fx, smp('elec_bell', .5, dur=3.5), t, .20)
+for t in q.get('sneeze', []):
+    m = int(.42*SR); x = np.arange(m)/SR; y = filt(rng.normal(size=m), [1500, 6500], 'band')*np.interp(x, [0, .02, .10, .42], [0, 1, .55, 0]); v_ = np.sin(2*np.pi*np.cumsum(np.interp(x, [0, .42], [330, 150]))/SR); v_ = np.tanh(v_*3)*np.interp(x, [0, .03, .09, .30, .42], [0, 1, .7, .2, 0]); put(fx, y+.8*filt(v_, 1600, 'low'), t, .85); w_ = filt(rng.normal(size=int(.5*SR)), [700, 2600], 'band')*np.linspace(0, 1, int(.5*SR))**2; put(fx, w_, t-.52, .22)
+for t in q.get('giant', []):      # two hands as large as the hill
+    m = int(3.5*SR); x = np.arange(m)/SR; y = filt(rng.normal(size=m), 260, 'low')*np.exp(-x*2.2)*4+np.sin(2*np.pi*np.cumsum(62*np.exp(-x*2)+24)/SR)*np.exp(-x*1.5); put(fx, np.tanh(1.6*y)*np.minimum(1, x/.004), t, .9); put(fx, filt(rng.normal(size=int(.2*SR)), [300, 1500], 'band')*np.exp(-np.arange(int(.2*SR))/SR*28), t, .8)
+for t in q.get('steps', []): [put(fx, filt(smp('perc_impact1', rng.uniform(.9, 1.5), dur=.18), 900, 'low'), t+rng.uniform(0, .45), rng.uniform(.06, .16), rng.uniform(-.8, .8)) for _ in range(26)]
 if q.get('pulse'):      # the island asleep: one long low note, eleven times a minute; [seconds between, from, to, loudness, second value for a faster end]
     per, a_, b_, g_, *fast = q['pulse']; t = a_
     while t < min(b_, T):

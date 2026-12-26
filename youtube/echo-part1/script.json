@@ -1,0 +1,114 @@
+{
+ "title": "In My Valley the Echo Comes First",
+ "out": "OurEcho_Part1.mp4",
+ "cast": {
+  "n": "Tavi",
+  "e": "The echo",
+  "s": "Nico",
+  "a": "Grandma Sol"
+ },
+ "low": [
+  "hi1",
+  "hi2",
+  "rule",
+  "wait",
+  "bells"
+ ],
+ "high": [
+  "warn"
+ ],
+ "tag": {
+  "hi1": "THE ECHO",
+  "hi2": "TAVI",
+  "warn": "THE ECHO"
+ },
+ "key": [
+  "hello",
+  "echo",
+  "first",
+  "rule",
+  "scream",
+  "thirty",
+  "waiting",
+  "own",
+  "nico",
+  "bells",
+  "brother"
+ ],
+ "say": [
+  0.95,
+  1.0,
+  0.96,
+  0.98,
+  0.94,
+  0.94,
+  0.96,
+  0.96,
+  0.96,
+  0.9
+ ],
+ "lines": [
+  [
+   "hi1",
+   "e",
+   "Hello!"
+  ],
+  [
+   "hi2",
+   "n",
+   "Hello!"
+  ],
+  [
+   "first",
+   "n",
+   "In my valley, the echo comes first."
+  ],
+  [
+   "rule",
+   "n",
+   "You hear it. Then you have to say it. That's the rule."
+  ],
+  [
+   "gran",
+   "n",
+   "Once, my grandma heard herself scream."
+  ],
+  [
+   "wait",
+   "n",
+   "That was thirty years ago. She's still waiting."
+  ],
+  [
+   "again",
+   "n",
+   "And this morning, I heard my own voice again."
+  ],
+  [
+   "warn",
+   "e",
+   "Nico! Don't follow the bells!"
+  ],
+  [
+   "nico",
+   "n",
+   "Nico is my little brother."
+  ],
+  [
+   "bells",
+   "n",
+   "And we don't have any bells."
+  ]
+ ],
+ "starts": [
+  0.05,
+  1.34,
+  2.36,
+  4.73,
+  7.57,
+  10.07,
+  12.76,
+  15.79,
+  18.66,
+  20.63
+ ]
+}

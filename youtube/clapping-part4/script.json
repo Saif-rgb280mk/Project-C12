@@ -1,0 +1,108 @@
+{
+ "title": "The Day Nobody Clapped",
+ "out": "NeverStopClapping_Part4.mp4",
+ "cast": {
+  "n": "Juno",
+  "s": "Pip",
+  "u": "The audience"
+ },
+ "low": [
+  "six",
+  "ends",
+  "bow",
+  "all",
+  "stood",
+  "came",
+  "over"
+ ],
+ "high": [
+  "clap",
+  "encore"
+ ],
+ "tag": {
+  "encore": "BEHIND THE HILL"
+ },
+ "key": [
+  "six",
+  "down",
+  "ends",
+  "ending",
+  "bow",
+  "all",
+  "one",
+  "clap",
+  "stood",
+  "curtain",
+  "over",
+  "encore"
+ ],
+ "say": [
+  0.98,
+  0.98,
+  0.88,
+  0.9,
+  0.92,
+  0.96,
+  0.98,
+  0.9,
+  1.18
+ ],
+ "lines": [
+  [
+   "six",
+   "n",
+   "Six o'clock. And I told everyone, keep your hands down."
+  ],
+  [
+   "ends",
+   "n",
+   "A show can't let you go until it ends. And ours never had an ending."
+  ],
+  [
+   "bow",
+   "n",
+   "So I took a bow."
+  ],
+  [
+   "all",
+   "n",
+   "Then Mrs. Oke. Then all of them."
+  ],
+  [
+   "clap",
+   "n",
+   "And from behind the hill, one clap."
+  ],
+  [
+   "stood",
+   "n",
+   "And everyone in the seats stood up."
+  ],
+  [
+   "came",
+   "n",
+   "They came down for the curtain call."
+  ],
+  [
+   "over",
+   "n",
+   "The sun went down. It was finally over."
+  ],
+  [
+   "encore",
+   "u",
+   "Encore."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.38,
+  7.34,
+  9.32,
+  12.4,
+  15.3,
+  17.29,
+  19.45,
+  22.83
+ ]
+}
