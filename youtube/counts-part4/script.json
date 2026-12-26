@@ -1,5 +1,5 @@
 {
- "title": "it came to pick me up from school. i do not have a parent that TALL",
+ "title": "That Is NOT My Parent Picking Me Up",
  "out": "ItCountsUs_Part4.mp4",
  "cast": {
   "n": "boy, telling it",
@@ -7,8 +7,15 @@
   "g": "Maya",
   "m": "the Counter"
  },
- "low": [],
- "high": [],
+ "low": [
+  "ours",
+  "grab"
+ ],
+ "high": [
+  "cloud",
+  "eleven",
+  "out"
+ ],
  "key": [
   "take",
   "home",

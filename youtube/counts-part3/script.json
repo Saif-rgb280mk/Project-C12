@@ -12,7 +12,9 @@
   "stop",
   "pat",
   "why",
-  "last"
+  "last",
+  "early",
+  "count"
  ],
  "high": [
   "photo"

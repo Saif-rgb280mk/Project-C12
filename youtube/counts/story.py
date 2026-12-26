@@ -24,7 +24,7 @@ PARTS = {
  ('again', 'g', 'Do it again.', .55, [], {}),
  ('refl', 'n', 'I looked at the glass. And my reflection was smiling.', 1.60, [(16, 0), (17, 4.05)], {'scare': [4.08], 'say': .92}),
  ('last', 'n', "I wasn't.", .30, [], {'say': .82})]),
-3: dict(title="Great News. I'm the Extra Kid", out='ItCountsUs_Part3.mp4', hush=1.5, punch=1, bpm=98, key='extra nobody photo empty chair mom face early roof stopped take patted never counting looking kid', low=['me', 'stop', 'pat', 'why', 'last'], high=['photo'], lines=[
+3: dict(title="Great News. I'm the Extra Kid", out='ItCountsUs_Part3.mp4', hush=1.5, punch=1, bpm=98, key='extra nobody photo empty chair mom face early roof stopped take patted never counting looking kid', low=['me', 'stop', 'pat', 'why', 'last', 'early', 'count'], high=['photo'], lines=[
  ('me', 'n', "It's me. I'm the extra kid. And I can't tell anybody.", .40, [(20, 0)], {'breath': [1.2], 'say': 1.0}),
  ('photo', 'n', "I'm not in our class photo. There's just an empty chair.", .40, [(21, 0)], {'tap': [1.8], 'say': .98}),
  ('mom', 'n', "I tried to picture my mom. She doesn't have a face.", .50, [(22, 0)], {'riser': [1.4], 'say': .94}),
