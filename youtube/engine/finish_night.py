@@ -28,6 +28,7 @@ def pimg(p, fade):
     for w in words:
         if rows[-1] and sum(wd(x)+sp for x in rows[-1])+wd(w) > 900: rows.append([])
         rows[-1].append(w)
+    while len(rows) == 2 and len(rows[0]) > 2 and sum(map(len, rows[0])) > sum(map(len, rows[1]))+len(rows[0][-1]): rows[1].insert(0, rows[0].pop())      # two even lines, never one word left alone
     base = {'n': (255, 255, 255), 'm': (255, 92, 78), 'o': (255, 168, 150), 'f': (255, 150, 130), 'd': (158, 202, 255), 'w': (255, 226, 170), 'q': (255, 226, 170), 's': (255, 221, 150), 'g': (255, 221, 150), 't': (200, 214, 255)}.get(p[3], (150, 236, 205)); y = (p[4] if type(p[4]) is int else 190 if p[4] == 'high' else 1130+90+(250 if p[4] else 0))+(6 if fade == 0 else 0)
     from PIL import ImageFilter
     for layer in (0, 1):
@@ -65,4 +66,4 @@ for i in range(n):
     t = i/fps; c = [w for w in W if w[1] <= t < w[2]]; L.append(img(c[-1][0], c[-1][3], min(2, int((t-c[-1][1])*fps)) if (t-c[-1][1])*fps < 3 and int((t-c[-1][1])*fps) in (1, 2) else 0, 250 if any(a-.02 <= c[-1][1] < b-.02 for a, b in LOW) else 0) if c else d/'none.png')
 (d/'l.txt').write_text('\n'.join(f"file '{p}'\nduration {1/fps:.6f}" for p in L)+f"\nfile '{L[-1]}'\n")
 out = ep/sc['out']; fc = ("[0]scale=1080:1920:flags=lanczos,unsharp=5:5:.55,curves=all='0/0 .06/.075 .14/.185 .5/.575 1/1',vignette=PI/6.5,noise=alls=7:allf=t+u[v];[1]format=rgba[c];[v][c]overlay=0:%d:shortest=1,format=yuv420p[o]" % (0 if KEY else 1130))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', str(fr/'%05d.jpg'), '-f', 'concat', '-safe', '0', '-i', str(d/'l.txt'), '-i', str(ep/'mix.wav'), '-filter_complex', fc, '-map', '[o]', '-map', '2:a', '-r', str(fps), '-t', str(q['end']), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(out)], check=True); print(out, os.path.getsize(out)//10**6, 'MB')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', str(fr/'%05d.jpg'), '-f', 'concat', '-safe', '0', '-i', str(d/'l.txt'), '-i', str(ep/'mix.wav'), '-filter_complex', fc, '-map', '[o]', '-map', '2:a', '-r', str(fps), '-t', str(q['end']), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', str(out)], check=True); print(out, os.path.getsize(out)//10**6, 'MB')

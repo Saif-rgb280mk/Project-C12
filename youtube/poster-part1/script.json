@@ -1,5 +1,5 @@
 {
- "title": "my missing poster says i disappear TOMORROW. i am literally right here",
+ "title": "My Missing Poster Says I Disappear Tomorrow",
  "out": "MissingTomorrow_Part1.mp4",
  "cast": {
   "n": "boy, telling it",
@@ -8,9 +8,13 @@
   "w": "mom, behind the door"
  },
  "low": [
-  "date"
+  "date",
+  "last"
  ],
- "high": [],
+ "high": [
+  "poster",
+  "hood"
+ ],
  "key": [
   "missing",
   "poster",
