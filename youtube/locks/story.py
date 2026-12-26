@@ -14,7 +14,7 @@ PARTS = {
  ('relief', 'n', 'Like he was relieved.', .45, [(8, 0)], {'keys': [.6], 'say': .86}),
  ('found', 'n', 'In the morning I found the lock he put in.', .30, [(9, 0)], {'handle': [.0], 'say': .96}),
  ('out', 'n', "It's on the outside.", .5, [(19, 0)], {'lock': [.95, 1.14, 1.33, 1.52, 1.71, 1.90, 2.09, 2.28], 'say': .84})]),
-2: dict(title='So I Cut the Lock Off', out='HeChecksTheLocks_Part2.mp4', hush=1.0, tail=.9, punch=1, bpm=84, scream=0, hit=.8, tag={'which': 'THE NIGHT MAN'}, key='locked cut fourth midnight blinked morning mud daughter sitting which', low=['cut', 'fourth', 'sat', 'morn', 'feet', 'girl', 'step'], high=['which'], lines=[
+2: dict(title='So I Cut the Lock Off', out='HeChecksTheLocks_Part2.mp4', hush=1.0, tail=.9, punch=1, bpm=84, scream=0, hit=.34, tag={'which': 'THE NIGHT MAN'}, key='locked cut fourth midnight blinked morning mud daughter sitting which', low=['cut', 'fourth', 'sat', 'morn', 'feet', 'girl', 'step'], high=['which'], lines=[
  ('cut', 'n', 'A stranger locked my family in. So I cut it off.', .20, [(10, 0)], {'fall': [2.25], 'lock': [1.95], 'say': 1.02}),
  ('fourth', 'n', "Mine wasn't even new. It was the fourth one.", .20, [(11, 0)], {'say': .98}),
  ('sat', 'n', 'At midnight I sat down to catch him.', .20, [(12, 0)], {'say': 1.0}),
