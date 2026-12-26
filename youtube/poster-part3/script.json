@@ -8,7 +8,9 @@
   "w": "mom, behind the door"
  },
  "low": [
+  "base",
   "faces",
+  "dont",
   "last"
  ],
  "high": [
