@@ -1,0 +1,95 @@
+{
+ "title": "If You See Our Light, Turn Around",
+ "out": "TheLamp_Part4.mp4",
+ "cast": {
+  "n": "Wren",
+  "k": "Tobias",
+  "q": "The mother on the radio"
+ },
+ "low": [
+  "kids",
+  "off",
+  "turn",
+  "eyes",
+  "swim",
+  "away",
+  "go"
+ ],
+ "high": [
+  "follow"
+ ],
+ "key": [
+  "kids",
+  "light",
+  "off",
+  "on",
+  "down",
+  "eyes",
+  "follows",
+  "swimming",
+  "away",
+  "go"
+ ],
+ "say": [
+  1.02,
+  1.0,
+  0.98,
+  0.92,
+  0.94,
+  1.0,
+  0.94,
+  0.84
+ ],
+ "lines": [
+  [
+   "kids",
+   "n",
+   "There are kids on that boat. And they're following my light."
+  ],
+  [
+   "off",
+   "n",
+   "Light off, it eats us. Light on, it eats them."
+  ],
+  [
+   "turn",
+   "n",
+   "So I didn't turn it off. I turned it down."
+  ],
+  [
+   "eyes",
+   "n",
+   "Right in front of its own eyes."
+  ],
+  [
+   "follow",
+   "n",
+   "And it did what everything does. It followed the light."
+  ],
+  [
+   "swim",
+   "n",
+   "That was nine days ago. It's still swimming."
+  ],
+  [
+   "away",
+   "n",
+   "So if you see a light out at sea, and it's moving away from you."
+  ],
+  [
+   "go",
+   "n",
+   "Let it go."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.29,
+  6.27,
+  8.82,
+  11.47,
+  14.77,
+  17.36,
+  21.15
+ ]
+}

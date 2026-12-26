@@ -1,0 +1,98 @@
+{
+ "title": "This Lighthouse Has Never Saved a Single Ship",
+ "out": "TheLamp_Part1.mp4",
+ "cast": {
+  "n": "Wren",
+  "k": "Tobias",
+  "q": "The mother on the radio"
+ },
+ "low": [
+  "ship",
+  "log",
+  "wave",
+  "out",
+  "gulp"
+ ],
+ "high": [
+  "rule",
+  "fed",
+  "dont"
+ ],
+ "tag": {
+  "rule": "TOBIAS",
+  "dont": "TOBIAS"
+ },
+ "key": [
+  "never",
+  "ship",
+  "hundred",
+  "fed",
+  "boat",
+  "waving",
+  "out",
+  "island",
+  "swallowed"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  1.02,
+  0.94,
+  0.98,
+  0.92,
+  0.94,
+  0.9
+ ],
+ "lines": [
+  [
+   "ship",
+   "n",
+   "This lighthouse has never saved a single ship."
+  ],
+  [
+   "rule",
+   "k",
+   "One rule. Never let it go out."
+  ],
+  [
+   "log",
+   "n",
+   "The logbook had nine hundred ships. Every one that saw our light."
+  ],
+  [
+   "fed",
+   "n",
+   "And next to each one, the word \"fed\"."
+  ],
+  [
+   "wave",
+   "n",
+   "Then I saw a little boat. They were waving."
+  ],
+  [
+   "dont",
+   "k",
+   "Don't wave back."
+  ],
+  [
+   "out",
+   "n",
+   "Their lantern went out. No crash. No shout."
+  ],
+  [
+   "gulp",
+   "n",
+   "And the whole island moved. Like it swallowed."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.81,
+  5.72,
+  9.46,
+  11.83,
+  14.15,
+  16.25,
+  19.5
+ ]
+}

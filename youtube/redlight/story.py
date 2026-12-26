@@ -4,7 +4,7 @@ Rules: 1 the sign has six legs in every shot, nobody says so before the end of P
 3 a yellow coat stands at the pole from the first frame.  4 rain from Part 2 on.  5 all car lights stay off from the end of Part 1 until Cole's in Part 4."""
 CAST = {'n': 'Cole, telling it', 'r': 'Ruth', 'a': 'Mrs. Ade'}
 PARTS = {
-1: dict(title='This Light Has Been Red for an Hour and Nobody Will Drive', out='LongestRedLight_Part1.mp4', hush=.95, tail=.30, punch=1, bpm=84, tag={'off': 'RUTH, next car'}, key='hour nobody police staring road behind halfway crash up', low=['red', 'half', 'crash'], high=['up'], lines=[
+1: dict(title='This Light Has Been Red for an Hour and Nobody Will Drive', out='LongestRedLight_Part1.mp4', hush=.95, tail=.30, punch=1, bpm=84, tag={'off': 'RUTH, next car'}, key='hour nobody police staring road behind halfway crash up', low=['red', 'half', 'crash', 'off'], high=['up'], lines=[
  ('red', 'n', 'This light has been red for an hour.', .15, [(0, 0)], {'click': [.05], 'say': 1.02}),
  ('drive', 'n', 'And nobody will drive.', .20, [(1, 0)], {'say': .98}),
  ('honk', 'n', 'No traffic. No police. Nobody even honks.', .25, [(2, 0)], {'say': 1.0}),

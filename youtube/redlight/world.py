@@ -19,7 +19,7 @@ PX, PY = 4.75, -4.35; tube([(PX, PY, 0), (PX, PY, 5.5)], .085, pole); tube([(PX,
 def dimb(m, c):
     b = [x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0].inputs['Base Color']; [m.node_tree.links.remove(l) for l in list(b.links)]; b.default_value = (c[0]*.05, c[1]*.05, c[2]*.05, 1); return m
 def lampm(n, c): m = mat(n, c, .3, emit=1, fog=False); return dimb(m, c), [x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0].inputs['Emission Strength']
-RDm, RDe = lampm('lred', (1, .035, .02)); GRm, GRe = lampm('lgreen', (.03, 1, .30)); YLm = mat('lyel', (.10, .06, .01), .3)
+RDm, RDe = lampm('lred', (1, .003, .002)); GRm, GRe = lampm('lgreen', (.03, 1, .30)); [x.inputs['Base Color'].__setattr__('default_value', (*c_, 1)) for m_, c_ in ((RDm, (.12, .004, .003)), (GRm, (.002, .030, .010))) for x in m_.node_tree.nodes if x.type == 'BSDF_PRINCIPLED']; YLm = mat('lyel', (.10, .06, .01), .3)
 for x, z, r in ((2.2, 5.0, .155), (PX, 3.35, .135)): [ball(r, (x, PY-.165, z+d*1.32), m, None, (1, .35, 1)) for d, m in ((.28, RDm), (0, YLm), (-.28, GRm))]
 SG = empty((PX, PY-.10, 1.98)); box((.50, .10, .58), (0, 0, 0), dk, SG, .03); SGp = mat('signb', (.012, .05, .16), .4, emit=.9, fog=False); box((.44, .012, .52), (0, -.054, 0), SGp, SG, .01); sw = mat('signw', (1, 1, 1), emit=2.6, fog=False)      # the walking figure: six thin legs, always
 def fig(par, k=1, y=-.066): ball(.034*k, (.095*k, y, .185*k), sw, par, (1, .3, 1)); tube([(.075*k, y, .135*k), (-.055*k, y, .060*k)], .021*k, sw, par); [tube([(a*k, y, b*k), (c*k, y, d*k), (e*k, y, -.215*k)], .0085*k, sw, par) for a, b, c, d, e in ((.070, .125, .135, .02, .115), (.050, .115, .085, -.02, .060), (.020, .100, .040, -.04, .005), (-.005, .085, -.030, -.03, -.050), (-.030, .070, -.085, -.02, -.100), (-.055, .055, -.140, .00, -.155))]
@@ -100,7 +100,7 @@ DG = empty(FAR); S['hide'].append(DG); dm = mat('drop', (.55, .62, .72), .05, sp
 # ---- lights
 RL, RL2, SL, K1, K2, RM, HB, HB2 = lamp((1, .06, .03), .25), lamp((1, .06, .03), .25), lamp((1, .68, .38), .4), lamp(), lamp(), lamp(), lamp((1, .86, .62), .1, .5), lamp((1, .86, .62), .1, .5)
 def night(sig='red', e=1, st=1, wr=1):
-    s.world = W1; home(); lights(False); press(0); wipers(0); RDe.default_value = 3.2 if sig == 'red' else .02; GRe.default_value = 4 if sig == 'green' else .02; c = (1, .06, .03) if sig == 'red' else (.05, 1, .32); AD['root'].scale = (.90,)*3; CO['root'].scale = (1,)*3; UM.rotation_euler = (0, 0, 0)
+    s.world = W1; home(); lights(False); press(0); wipers(0); RDe.default_value = .35 if sig == 'red' else .02; GRe.default_value = .45 if sig == 'green' else .003; c = (1, .06, .03) if sig == 'red' else (.05, 1, .32); AD['root'].scale = (.90,)*3; CO['root'].scale = (1,)*3; UM.rotation_euler = (0, 0, 0)
     if sig: light(RL, (2.2, PY-.35, 5.2), (0, -13, .4), 1500*e, c, 88); light(RL2, (PX, PY-.3, 3.6), (3.6, -9, 1.0), 330*e, c, 110)
     light(SL, (-7.4, 6.8, 7.1), (-4.0, 1.5, 0), 900*st, (1, .66, .36), 95)
     light(RM, (-14, 24, 13), (0, -8, 1), 5200*wr, (.42, .56, 1), 60)      # cold rim from the far side of the road

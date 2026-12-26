@@ -32,7 +32,15 @@ prog = [38, 38, 39, 38, 36, 37, 38, 39]       # D D Eb D C C# D Eb: a creeping h
 def bar_root(t): return prog[int(t/(bt*4)) % len(prog)]
 BOX = [(0, 74), (1, 78), (1.5, 81), (3, 79), (4, 78), (4.5, 76), (6, 74), (7, 73), (8, 71), (9, 74), (9.5, 78), (11, 76), (12, 74), (13, 73), (14, 76)]      # an own lullaby in D; its last note (74) only ever comes in Part 4
 def boxtune(a, b, step, v=92, notes_=None, slow=.0, full=False):
-    t_ = a; out = []; tn = q['box'].get('tune')
+    t_ = a; out = []; tn = q['box'].get('tune'); ml = q['box'].get('mel')
+    if ml:      # a melody of its own on one instrument: [beat, note, length]
+        L_ = q['box'].get('len', 24); pg = q['box'].get('prog', 23)
+        while t_ < b-.1:
+            for k, nt, ln in ml:
+                x = t_+k*step*(1+slow*(t_+k*step-a)/max(1, b-a))
+                if x < b-.12: out += [(pg, x, min(ln*step*1.02, b-x), nt, v, 60)]+([(BASS, x, min(ln*step*2, b-x), 38 if int(k) % 12 else 33, int(v*.7), 64)] if int(k) % 6 == 0 else [])
+            t_ += L_*step*(1+slow)
+        return out
     if tn:      # a tune of its own: one piano note per step of the stairs, with a soft low fifth under every fourth one
         while t_ < b-.1:
             for k, nt in enumerate(tn):
@@ -128,10 +136,10 @@ for t in q.get('rattle', []):
     for k_ in range(13): put(fx, own('wood.ogg', .85+.3*rng.random(), .16), t+k_*.095+rng.uniform(0, .02), rng.uniform(.18, .42), rng.uniform(-.8, .8)); put(fx, filt(smp('elec_tick', .7), 500, 'high'), t+k_*.095+.03, .22, rng.uniform(-.8, .8))
 for t in q.get('dig', []): m = int(.30*SR); put(fx, filt(rng.normal(size=m), [250, 2600], 'band')*np.exp(-np.arange(m)/SR*13)*np.minimum(1, np.arange(m)/SR/.02), t, .34, rng.uniform(-.3, .3)); put(fx, smp('bd_soft' if False else 'perc_impact1', .8, dur=.2), t, .12)
 for t in q.get('knock', []): put(fx, own('wood.ogg', .55), t, .8); put(fx, smp('bd_boom', .62), t, .8)
-def orch1(m_):      # one single piano note on its own
-    d = tempfile.mkdtemp(); mf = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); mf.tracks.append(tr); tr += [mido.Message('program_change', program=0), mido.Message('note_on', note=int(m_), velocity=112), mido.Message('note_off', note=int(m_), velocity=0, time=1500)]; mf.save(d+'/a.mid'); subprocess.run(['fluidsynth', '-ni', '-R', '0', '-C', '0', '-g', '.9', '-r', str(SR), '-F', d+'/a.wav', '/usr/share/sounds/sf2/FluidR3_GM.sf2', d+'/a.mid'], check=True, capture_output=True); x, _ = sf.read(d+'/a.wav', dtype='float32'); return x[:int(2.6*SR)]/np.abs(x).max()
+def orch1(m_, pg=0, sec=2.6):      # one single piano note on its own
+    d = tempfile.mkdtemp(); mf = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); mf.tracks.append(tr); tr += [mido.Message('program_change', program=int(pg)), mido.Message('note_on', note=int(m_), velocity=112), mido.Message('note_off', note=int(m_), velocity=0, time=int(max(1.5, sec)*1000))]; mf.save(d+'/a.mid'); subprocess.run(['fluidsynth', '-ni', '-R', '0', '-C', '0', '-g', '.9', '-r', str(SR), '-F', d+'/a.wav', '/usr/share/sounds/sf2/FluidR3_GM.sf2', d+'/a.mid'], check=True, capture_output=True); x, _ = sf.read(d+'/a.wav', dtype='float32'); return x[:int((sec if pg == 0 else sec+.8)*SR)]/np.abs(x).max()
 for t in q.get('bell', []): put(fx, smp('perc_bell2' if False else 'perc_bell', 2.1, dur=3), t, .42, .15); put(fx, smp('elec_bell', 1.0, dur=2.5), t, .10)      # the seller's little brass bell: one ring for one sale
-for t, m_ in q.get('notes', []): put(fx, orch1(m_), t, .50)
+for t, m_, *o_ in q.get('notes', []): put(fx, orch1(m_, *o_), t, .50)
 for t in q.get('drip', []): m = int(.16*SR); x = np.arange(m)/SR; put(fx, np.sin(2*np.pi*np.cumsum(620+1500*np.exp(-x*38)*(x > .012)+900*np.minimum(1, x/.10))/SR)*np.exp(-x*32)*np.minimum(1, x/.002), t, .55, .1)
 for t in q.get('brush', []):
     for _k in range(5): m = int(.11*SR); put(fx, filt(rng.normal(size=m), [2200, 8000], 'band')*np.hanning(m), t+_k*.17, .11+.04*(_k % 2))
@@ -146,6 +154,23 @@ if 'sing' in q:      # Mom sings the tune of the music box: a warm open vowel wi
     for a_, d_, n_ in seq: f[int(a_*SR):] = 440*2**((n_-69)/12); g[int(a_*SR):int((a_+d_)*SR)] = np.interp(np.arange(int((a_+d_)*SR)-int(a_*SR))/SR, [0, .07, d_-.05, d_], [.35, 1, .85, .45])
     ks = int(.05*SR); f = np.convolve(np.pad(f, (ks, ks), 'edge'), np.ones(ks)/ks, 'same')[ks:-ks]; f *= 1+.010*np.sin(2*np.pi*5.3*x)*np.clip(x*2, 0, 1); ph = np.cumsum(f)/SR; y = 2*(ph % 1)-1; y = sum(filt(filt(y, [c-w_, c+w_], 'band'), [c-w_, c+w_], 'band')*a_ for c, w_, a_ in ((620, 160, 1), (1080, 180, .55), (2700, 300, .16), (330, 120, .8)))+.02*filt(rng.normal(size=m), [1500, 6000], 'band'); y = y*np.convolve(g, np.ones(2000)/2000, 'same'); y = np.stack([y, y], 1)/np.abs(y).max(); sing_ = bus(); put(sing_, y, t, .25); sing_ = sing_+wet(sing_, 1.6, 5200, 9)*.45
 else: sing_ = 0
+for t in q.get('gulp', []):      # something as big as an island swallows
+    m = int(2.2*SR); x = np.arange(m)/SR; f = 95*np.exp(-x*1.1)+26; y = np.tanh(3*np.sin(2*np.pi*np.cumsum(f)/SR))*np.interp(x, [0, .12, .5, 2.2], [0, 1, .7, 0]); put(fx, filt(y, 900, 'low'), t, .42); w_ = rng.normal(size=m); g_ = np.interp(x, [0, .25, .45, .62, .9, 2.0, 2.2], [0, .5, 1, .1, .7, .1, 0]); put(fx, filt(w_, [180, 950], 'band')*g_*(1+.7*np.sin(2*np.pi*9*x)), t, .36)
+for t in q.get('motor', []):      # a small boat engine that stops in the middle of a sound
+    m = int(q.get('_mlen', 3.2)*SR); x = np.arange(m)/SR; y = np.exp(-((x*8.5) % 1)*7)*np.sin(2*np.pi*88*x)+.4*filt(rng.normal(size=m), [200, 900], 'band')*np.exp(-((x*8.5) % 1)*9); put(fx, y*np.interp(x, [0, 1.0, m/SR-.01, m/SR], [.2, 1, 1, 0]), t, .30, -.2)
+for t in q.get('radio', []): m = int(5.6*SR); x = np.arange(m)/SR; y = filt(rng.normal(size=m), [900, 4200], 'band')*(.35+.65*(rng.random(m//600+1).repeat(600)[:m] > .82))+.25*np.sin(2*np.pi*(1500+260*np.sin(x*1.7))*x)*(rng.random(m//9000+1).repeat(9000)[:m] > .7); put(fx, y*np.interp(x, [0, .05, .5, 5.2, 5.6], [0, 1, .30, .28, 0]), t, .13)
+for t in q.get('grind', []):      # iron that has not moved for two hundred years
+    m = int(1.9*SR); x = np.arange(m)/SR; j_ = np.cumsum(rng.normal(size=m))/900; y = sum(np.sin(2*np.pi*f_*x*(1+.02*np.sin(5*x))+j_*(.5+k_*.3))/(1+k_*.5) for k_, f_ in enumerate((233, 377, 612, 921, 1480))); y = y*(.55+.45*np.sign(np.sin(2*np.pi*(17+9*x)*x)))*np.sin(np.pi*x/1.9)**.5; put(fx, filt(y, [180, 4200], 'band'), t, .20); put(fx, own('fall.ogg', .55), t+1.55, .6)
+for t in q.get('clink', []):
+    for _k in range(11): put(fx, filt(smp('elec_ping', rng.uniform(1.6, 2.6), dur=.12), 1800, 'high'), t+_k*.12+rng.uniform(0, .06), rng.uniform(.05, .16), rng.uniform(-.7, .7))
+for t in q.get('splash', []): m = int(.9*SR); x = np.arange(m)/SR; put(fx, filt(rng.normal(size=m), [350, 3800], 'band')*np.interp(x, [0, .05, .25, .9], [0, 1, .35, 0]), t, .30, rng.uniform(-.3, .3))
+for t in q.get('beat', []): m = int(1.1*SR); x = np.arange(m)/SR; y = np.tanh(2.2*np.sin(2*np.pi*np.cumsum(44+30*np.exp(-x*14))/SR))*np.exp(-x*3.4)*np.minimum(1, x/.01); put(fx, y, t, .8); put(fx, filt(y*np.sin(2*np.pi*150*x), 700, 'low'), t, .35)
+if q.get('pulse'):      # the island asleep: one long low note, eleven times a minute; [seconds between, from, to, loudness, second value for a faster end]
+    per, a_, b_, g_, *fast = q['pulse']; t = a_
+    while t < min(b_, T):
+        m = int(3.0*SR); x = np.arange(m)/SR; f = 73.4*(1-.05*x/3); ph = 2*np.pi*np.cumsum(f*np.ones(m))/SR; y = np.tanh(1.7*(np.sin(ph)+.55*np.sin(2*ph+.4)+.35*np.sin(3*ph)+.18*np.sin(5*ph))); y = y*np.interp(x, [0, .55, 1.5, 3.0], [0, 1, .75, 0]); put(fx, filt(y, 780, 'low'), t, g_); t += per+((fast[0]-per)*(t-a_)/max(1, b_-a_) if fast else 0)
+if q.get('sea') or q.get('wind'):
+    w3 = rng.normal(size=(n, 2)); sw_ = (.55+.45*np.sin(2*np.pi*tt/6.3+.6)**2)[:, None]; amb += (filt(w3, [140, 900], 'band')*sw_*.10+filt(w3, [1200, 5200], 'band')*sw_**3*.030).astype('f4')*q.get('sea', 0); amb += (filt(w3, [280, 1100], 'band')*(.5+.5*np.sin(tt*1.9))[:, None]*.12).astype('f4')*q.get('wind', 0)
 if q.get('day'):      # a warm afternoon: a few birds
     for _k in range(int(T*.8)):
         t0_ = rng.uniform(0, T); f0_ = rng.uniform(2600, 4200)

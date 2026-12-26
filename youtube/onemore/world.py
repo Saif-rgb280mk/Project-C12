@@ -184,7 +184,7 @@ def base(f):
     def g(u, t):
         s.world = W1; WG.location = (0, yT+2.40, zT+.010); DR.rotation_euler = (0, 0, 0); GAP.location = (0, -.03, .009)
         for o in S['hide']: o.scale = (1, 1, 1); o.rotation_euler = (0, 0, 0)
-        f(u, t); b = max(.05, 1-max(0, 1-abs(t % 3.1-1.6)/.11)); [setattr(e, 'scale', (e.scale[0], e.scale[1], e.scale[2]*b)) for p in (NE, MO, DA, TH) for e in p['eyes']]; bpy.context.view_layer.update()
+        fogk(1); f(u, t); b = max(.05, 1-max(0, 1-abs(t % 3.1-1.6)/.11)); [setattr(e, 'scale', (e.scale[0], e.scale[1], e.scale[2]*b)) for p in (NE, MO, DA, TH) for e in p['eyes']]; bpy.context.view_layer.update()
     return g
 SH = {i: base(f) for i, f in enumerate((a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, b11, b12, b13, b14, b15, b16, b17, b18, b19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c29, d30, d31, j_(13, 2), j_(12, 3), j_(11, 4), j_(10, 5), d36, d37, d38, d39, d40, d41, d42))}
 if os.environ.get('BAKE', '1') == '1': bake(dynamic=[DR, GAP, WG]+list(DR.children)+AT)
