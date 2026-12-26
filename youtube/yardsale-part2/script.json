@@ -1,0 +1,97 @@
+{
+ "title": "What Would You Pay for Your Mom",
+ "out": "TheYardSale_Part2.mp4",
+ "cast": {
+  "n": "Ivy",
+  "r": "Mom",
+  "v": "The Seller"
+ },
+ "low": [
+  "buy",
+  "mine",
+  "sold",
+  "light",
+  "hand"
+ ],
+ "high": [
+  "offer",
+  "no",
+  "tags"
+ ],
+ "tag": {
+  "offer": "THE SELLER",
+  "no": "THE SELLER"
+ },
+ "key": [
+  "mom",
+  "room",
+  "birthday",
+  "red",
+  "light",
+  "tags",
+  "dozens",
+  "handwriting"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  1.0,
+  0.96,
+  0.9,
+  0.96,
+  0.98,
+  0.9
+ ],
+ "lines": [
+  [
+   "buy",
+   "n",
+   "Somebody is about to buy my mom."
+  ],
+  [
+   "offer",
+   "v",
+   "He's offering his whole childhood, sweetheart."
+  ],
+  [
+   "mine",
+   "n",
+   "I offered my room. My birthday. She shook her head."
+  ],
+  [
+   "no",
+   "v",
+   "No. Something you'd miss."
+  ],
+  [
+   "sold",
+   "n",
+   "So I sold her the color red."
+  ],
+  [
+   "light",
+   "n",
+   "She gave me the box. It was much too light."
+  ],
+  [
+   "tags",
+   "n",
+   "Mom wasn't in it. Just old tags. Dozens of them."
+  ],
+  [
+   "hand",
+   "n",
+   "And every one was in her handwriting."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.38,
+  5.16,
+  8.15,
+  10.27,
+  14.96,
+  17.54,
+  20.95
+ ]
+}

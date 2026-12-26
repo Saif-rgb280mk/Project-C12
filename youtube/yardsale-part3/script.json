@@ -1,0 +1,108 @@
+{
+ "title": "My Mom Has Been Here Before",
+ "out": "TheYardSale_Part3.mp4",
+ "cast": {
+  "n": "Ivy",
+  "r": "Mom",
+  "v": "The Seller"
+ },
+ "low": [
+  "forty",
+  "things",
+  "salt",
+  "sing",
+  "date",
+  "left",
+  "bought"
+ ],
+ "high": [
+  "gown",
+  "quiet"
+ ],
+ "tag": {
+  "gown": "THE SELLER",
+  "quiet": "THE SELLER"
+ },
+ "key": [
+  "forty-one",
+  "night",
+  "sugar",
+  "rain",
+  "name",
+  "salt",
+  "sing",
+  "never",
+  "birthday",
+  "bought",
+  "sold"
+ ],
+ "say": [
+  1.0,
+  0.98,
+  0.98,
+  0.98,
+  0.98,
+  0.96,
+  0.9,
+  0.94,
+  0.84
+ ],
+ "lines": [
+  [
+   "forty",
+   "n",
+   "My mom sold forty-one things. All in one night."
+  ],
+  [
+   "things",
+   "n",
+   "The taste of sugar. The smell of rain. Her own middle name."
+  ],
+  [
+   "salt",
+   "n",
+   "That's why she puts salt in her coffee."
+  ],
+  [
+   "sing",
+   "n",
+   "I asked her to sing something. She said she never learned."
+  ],
+  [
+   "date",
+   "n",
+   "And every tag had the same date. My birthday."
+  ],
+  [
+   "gown",
+   "v",
+   "She came in running. In her hospital gown."
+  ],
+  [
+   "quiet",
+   "v",
+   "With something very quiet in a blanket."
+  ],
+  [
+   "left",
+   "n",
+   "One tag was left. Not something she sold."
+  ],
+  [
+   "bought",
+   "n",
+   "Something she bought."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.35,
+  6.83,
+  9.15,
+  12.41,
+  15.64,
+  18.88,
+  22.24,
+  25.75
+ ]
+}
