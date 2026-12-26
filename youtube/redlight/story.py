@@ -14,7 +14,7 @@ PARTS = {
  ('crash', 'n', "He didn't crash.", 1.0, [(6, 0, 1.5), (7, 1.95)], {'scare': [1.98], 'say': .90}),
  ('up', 'n', 'Then his car went up.', .55, [], {'creak': [.1], 'say': .86}),
  ('off', 'r', 'Lights off. They hate the lights.', .30, [(8, 0)], {'click': [.9, 1.15, 1.4, 1.65]})]),
-2: dict(title='It Started Raining and Now I Can See Them', out='LongestRedLight_Part2.mp4', hush=.9, tail=.45, punch=1, bpm=80, scream=0, hit=.7, rain=5.6, key='sky wipers eleven practiced rain something six next gently broken crossing button', low=['sky', 'dark', 'six', 'cross'], high=['press', 'put'], lines=[
+2: dict(title='It Started Raining and Now I Can See Them', out='LongestRedLight_Part2.mp4', hush=.9, tail=.45, punch=1, bpm=80, scream=0, hit=.7, rain=5.6, key='sky wipers eleven practiced rain something six next gently broken crossing button', low=['sky', 'dark', 'six', 'cross'], high=['press', 'put'], at={'press': 1560}, lines=[
  ('sky', 'n', "There's a truck in the sky. And his wipers are still going.", .30, [(10, 0), (11, 1.6)], {'creak': [.2], 'say': 1.0}),
  ('dark', 'n', "Eleven cars went dark at once. Like they'd practiced.", .25, [(12, 0)], {'click': [.3, .5, .7, .9, 1.1], 'say': 1.0}),
  ('rain', 'n', 'Then it started to rain.', .30, [(13, 0)], {'say': .96}),

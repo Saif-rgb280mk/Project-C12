@@ -16,6 +16,9 @@
   "press",
   "put"
  ],
+ "at": {
+  "press": 1560
+ },
  "key": [
   "sky",
   "wipers",
