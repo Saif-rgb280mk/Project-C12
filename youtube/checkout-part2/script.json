@@ -9,7 +9,6 @@
  },
  "low": [
   "long",
-  "unexp",
   "turn",
   "ran"
  ],
@@ -18,7 +17,8 @@
   "food": 690,
   "sam": 575,
   "video": 330,
-  "first": 250
+  "first": 250,
+  "unexp": 175
  },
  "key": [
   "own",
