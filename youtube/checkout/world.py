@@ -24,6 +24,9 @@ XC = 100.0; CEN = 95; box((4.4, CEN+8, .1), (XC, CEN/2-4, -.05), flo); box((4.4,
 rack(XC-1.72, .6, CEN, 1); rack(XC+1.72, .6, CEN, -1); LP4 = glow('lp4', (.72, 1, .90), 1.6); [box((.9, .34, .05), (XC, y, 3.69), LP4) for y in np.arange(1.5, CEN, 4.0)]; S5 = sign4(None, (XC, .35, 3.05)); box((4.4, .1, .75), (XC, .5, 3.40), wal)
 IN_COR = [o for o in D.objects if o not in _b4 and o.type == 'MESH' and not o.parent]
 TX = [tag2(None, 1.42, min(3, i//4)) for i in range(15)]
+TX2 = [tag2(None, 1.42, (0, 0, 1, 0, 2)[i % 5]) for i in range(45)]
+def tags2(y0):      # a whole wall of real ones, for a camera that moves along the shelf
+    for i, g in enumerate(TX2): g.location = (XC-1.40, y0+.29*(i % 15)+.06*(i//15), .65+.45*(i//15)); g.rotation_euler = (0, 0, PI/2+.10*math.sin(i*2.3))
 def tags(y0=6.0):      # real, readable ones in front of the camera, on the left shelf
     for i, g in enumerate(TX): g.location = (XC-1.40, y0+.30*(i % 5)+.07*(i//5), 1.10+.45*(i//5)); g.rotation_euler = (0, 0, PI/2+.10*math.sin(i*2.3))
 def cor(y, e=1, ex=1.35):      # light the endless aisle around y
@@ -48,7 +51,7 @@ SN = V((-.36, .16, 1.52)); SD = V((math.sin(.12)*math.cos(.22), -math.cos(.12)*m
 def onscreen(d0, d1, k, lens, t, dx=0, sh=.004): a, b = SN+SD*d0+V((dx, 0, 0)), SN+SD*d1; shot(tuple(a), tuple(b), tuple(SN), tuple(SN), k, lens, t, sh)
 # ---- camera captions, one for each night
 HL = {}
-for n_ in ('NIGHT 1', 'NIGHT 212', 'NIGHT 399', 'NIGHT 400', 'NIGHT 401'): HL[n_] = text(n_, .034, (-.245, .47, -1), hud, S['cam'], (0, 0, 0), 'LEFT')
+for n_ in ('YESTERDAY', 'NIGHT 1', 'NIGHT 212', 'NIGHT 399', 'NIGHT 400', 'NIGHT 401'): HL[n_] = text(n_, .034, (-.245, .47, -1), hud, S['cam'], (0, 0, 0), 'LEFT')
 for n_ in ('3:00 AM', '3:07 AM', '3:08 AM'): HL[n_] = text(n_, .034, (.245, .47, -1), hud, S['cam'], (0, 0, 0), 'RIGHT')
 HD = ball(.010, (-.268, .47, -1), hr, S['cam']); HLP = {k: tuple(o.location) for k, o in HL.items()}
 def cam4(night=None, tm=None, lens=26):
@@ -81,7 +84,7 @@ GLN = [o for o in H['head'].children if o.type == 'MESH' and o.data.materials an
 def lids(shut): [setattr(o, 'scale', (.001,)*3 if shut else (1,)*3) for o in GLN]
 _s3 = shop
 def shop(*a, **k):
-    _s3(*a, **k); lids(False); aisle4(False); cam4(); screen(); inbag(False); under(False); EB.o.location = FAR; CK.location = FAR; taped(0); TB.location = FAR; R2.location = FAR; [setattr(g, 'location', FAR) for g in TX]; [setattr(o, 'location', FAR) for o in PH_]; [setattr(o, 'hide_render', False) for o in RT2]
+    _s3(*a, **k); lids(False); aisle4(False); cam4(); screen(); inbag(False); under(False); EB.o.location = FAR; CK.location = FAR; taped(0); TB.location = FAR; R2.location = FAR; [setattr(g, 'location', FAR) for g in TX+TX2]; [setattr(o, 'location', FAR) for o in PH_]; [setattr(o, 'hide_render', False) for o in RT2]
 RED4 = (1, .12, .06)
 def monster(y, x=XC, **k): cust(x, y, k.get('z', 0), k.get('face', 0), k.get('s', 1.10), k.get('lean', .05), k.get('tilt', 0), k.get('nod', .06), k.get('mouth', .12), k.get('t', 0))
 # ================================================ PART 1
@@ -106,15 +109,19 @@ def p70(u, t): cor(2, .85); w = .5+.5*math.sin(u*4.2); monster(6.6, tilt=.20*mat
 def p71(u, t): cor(2, .8); y = -1.0+1.1*u; put(H, XC, y, PI); walk(H, t); look(H, 0, 0, .25*math.sin(u*2)); light(K1, (XC+.8, y-2.8, 2.6), (XC, y, 1.2), 90, (.75, .95, 1), 50); shot((XC+.35, y-3.1, 1.10), (XC+.20, y-2.8, 1.20), (XC, 4, 2.0), (XC, 5, 2.05), E(0, 1.5, u), 26, t, .020)
 def p72(u, t): cor(9, 1.0); y = 9+1.0*u; put(H, XC, y, PI); walk(H, t); k = E(0, 2.8, u); [light(l, (XC, yy, 3.62), (XC, yy, 0), 330, (.72, 1, .90), 150) for l, yy in ((K1, 28), (K2, 40), (RM, 56))]; shot((XC, 6.6, 1.5), (XC, 2.6, 3.0), (XC, 20, 1.35), (XC, 24, 1.10), k, 22, t, .006)
 def p73(u, t): cor(6+.9*u, .95); y = 5.2+1.3*u; put(H, XC+.35, y+.6, PI/2+.35); look(H, 0, 0, .15*math.sin(u*3)); light(K1, (XC-.2, y-1.2, 2.5), (XC-1.4, y+.9, 1.2), 70, (1, .95, .85), 60); shot((XC+1.15, y-1.5, 1.50), (XC+1.15, y-1.4, 1.52), (XC-1.6, y+1.7, 1.18), (XC-1.6, y+1.8, 1.15), 0, 25, t, .010)
-def p74(u, t): cor(8, .9); y = 7+1.7*u; light(K1, (XC-.1, y, 2.4), (XC-1.5, y+.6, 1.2), 60, (1, .95, .85), 60); shot((XC-.55, y-.9, 1.05), (XC-.55, y-.9, 1.45), (XC-1.55, y+.9, 1.0), (XC-1.55, y+.9, 1.30), E(0, 2.2, u), 28, t, .008)
+def p74(u, t): cor(8, .85); tags2(6.6); y = 7.0+1.1*u; light(K1, (XC-.1, y, 2.2), (XC-1.45, y+.7, 1.0), 40, (1, .95, .86), 70); shot((XC-.72, y-.75, 1.12), (XC-.72, y-.75, 1.30), (XC-1.50, y+.55, 1.02), (XC-1.50, y+.55, 1.12), E(0, 2.2, u), 27, t, .008)
 def p75(u, t): cor(7, .75); tags(6.0); k = E(0, 2.5, u); light(K1, (XC-.2, 6.2, 1.9), (XC-1.4, 6.6, 1.5), 34, (1, .95, .86), 60); light(RD, (XC-.2, 7.6, 1.2), (XC-1.4, 6.8, 1.5), 10*k, None, 60); shot((XC+.05, 6.35, 1.42), (XC-.42, 6.72, 1.60), (XC-1.40, 6.55, 1.45), (XC-1.40, 6.70, 1.58), k, 33, t, .006)
 def p76(u, t): cor(6, .55+.35*((u*11) % 2 > .5)); put(H, XC-.15, 5.0, 0); eyes(H, 1.12, 1.12); look(H, 0, 0, .02*math.sin(t*27)); k = E(.7, 2.0, u); monster(8.8-1.6*k, XC+.42, mouth=.06, tilt=.10, nod=.14, t=t); light(K1, (XC-1.0, 2.9, 2.1), (XC-.15, 5, 1.5), 58, (1, .92, .80), 50); light(RD, (XC+.9, 3.0, 1.0), (XC-.1, 5, 1.4), 26, None, 60); light(RM, (XC+.3, 10, 3.3), (XC+.4, 7.4, 2.4), 210, (.55, 1, .8), 60); shot((XC-.05, 2.75, 1.50), (XC-.08, 3.05, 1.52), (XC-.10, 5, 1.50), (XC-.02, 5, 1.62), E(0, 2.0, u), 30, t, .010)
-def p77(u, t): cor(5, .7); r = E(.25, .95, u); put(H, XC-.10, 4.9, PI*r); (terror(H, .30*E(1.0, 1.4, u)+.02) if u > .9 else None); look(H, -.30*E(.9, 1.3, u), 0, 0); monster(7.1, mouth=.1, nod=.25, t=t); light(K1, (XC-.8, 6.6, 1.8), (XC-.1, 4.9, 1.5), 70, (1, .92, .80), 60); shot((XC+.78, 8.15, 2.95), (XC+.70, 8.00, 3.00), (XC-.10, 4.9, 1.35), (XC-.10, 4.9, 1.42), E(0, 1.8, u), 28, t, .008)
+def p77(u, t): cor(5, .55); r = E(.20, .85, u); put(H, XC-.10, 4.9, PI*r); (terror(H, max(.12, .34*E(.95, 1.35, u))) if u > .95 else eyes(H, 1+.12*r, 1+.12*r)); look(H, -.34*E(.85, 1.25, u), 0, 0); monster(8.3, mouth=.1, nod=.25, t=t); light(K1, (XC-.9, 6.7, 1.9), (XC-.1, 4.9, 1.45), 46, (1, .92, .80), 60); light(RM, (XC+.4, 9.6, 3.3), (XC-.1, 4.9, 1.2), 300, (.55, 1, .8), 50); light(RD, (XC+1.2, 6.4, .7), (XC-.1, 4.9, 1.3), 18, None, 60); shot((XC+.10, 7.25, 1.95), (XC+.02, 6.75, 1.95), (XC-.10, 4.9, 1.30), (XC-.10, 4.9, 1.42), E(0, 1.7, u), 28, t, .008)
 def p78(u, t): cor(5, .5, 1.25); k = min(1, u/.5)**.6; monster(7.2-1.6*k, lean=.40, tilt=.12*math.sin(t*29), nod=-.12, mouth=.3+1.0*k, z=-.32*k, t=t); arm(1, 1.2, .35, .5, .3, .3); arm(-1, 1.2, .35, .5, .3, .3); light(K1, (XC-1.0, 3.9, 3.0), (XC, 5.2, 2.6), 70, (.9, 1, .95), 60); light(RD, (XC+.6, 3.6, 1.0), (XC, 5.2, 2.6), 42, None, 60); shot((XC, 3.4, 1.85), (XC, 3.6, 1.95), (XC, 6, 2.6), (XC, 5.1, 2.62), k, 28, t, .05*(1-.6*k))
 def p79(u, t): cor(5, .7); a = .50*math.sin(u*3.4)*E(.9, 1.4, u)*(1-.35*E(3.2, 4.2, u)); monster(6.2, tilt=.05, nod=.20+.10*E(2.4, 3.4, u), mouth=.02, t=t, lean=.10+.08*E(2.4, 3.4, u)); CH_.rotation_euler.z = a; p = E(2.2, 3.1, u); [arm(s_, .25+.95*p, .06-.20*p, .3+1.0*p, .12, .3) for s_ in (-1, 1)]; light(K1, (XC-1.1, 3.9, 2.8), (XC, 6, 2.6), 62, (1, .95, .85), 55); light(RM, (XC+.8, 8.4, 3.4), (XC, 6.2, 2.6), 170, (.5, 1, .75), 60); shot((XC+.25, 3.6, 2.05), (XC+.05, 4.05, 2.25), (XC, 6.1, 2.55), (XC, 6.1, 2.62), E(0, 4.4, u), 30, t, .008)
 def p110(u, t): shop(.42); aisle4(True); y = 7.0-2.0*u; put(H, 6.8, y, 0); run(H, t); terror(H, .35); light(K1, (6.0, y-2.8, 2.4), (6.8, y, 1.3), 110, (1, .92, .8), 60); light(K2, (6.85, 6, 3.2), (6.6, 3, 1.0), 260, (.45, 1, .62), 90); monster(9.6, 6.9, mouth=.05, t=t); shot((6.6, y-2.6, 1.0), (6.7, y-2.3, 1.1), (6.8, y+.6, 1.50), (6.85, y+.6, 1.62), E(0, 1.4, u), 25, t, .040)
 def p111(u, t): shop(.30); screen('v307'); bags(.2, u); put(H, -.62, -1.35, PI-.10); look(H, .02, 0, .02*math.sin(t*25)); light(K1, (-.36, -.2, 1.75), (-.6, -1.4, 1.5), 16, (.6, 1, .9), 90); light(RM, (-2.4, -2.6, 2.4), (-.6, -1.3, 1.3), 42, (.45, .75, 1), 60); shot((.28, -2.75, 1.85), (.10, -2.35, 1.82), (-.40, .1, 1.50), (-.38, .1, 1.52), E(0, 1.8, u), 29, t, .010)
 def p112(u, t): shop(.16); screen('v307' if u < 1.75 else 'yest'); onscreen(.98, .72, E(0, 2.8, u), 31, t, .06)
+def p113(u, t):      # the footage itself: he walks in, stops, and looks back at the camera
+    k = E(1.15, 1.6, u); y = 2.5+1.15*min(u, 1.2); cctv4(u, t, 'YESTERDAY', '3:07 AM'); put(H, 6.55, y, PI+k*2.60); walk(H, t if u < 1.2 else 0) if u < 1.2 else None; look(H, -.42*k, 0, .10*k); light(RM, (5.2, 1.0, 3.0), (6.5, 3.9, 1.3), 120, (.85, 1, .95), 50)
+def p115(u, t):      # from behind him: it bends down and holds both hands out
+    cor(5, .7); p = E(.1, .9, u); put(H, XC-.52, 4.35, PI); look(H, -.30, 0, 0); monster(6.6, x=XC+.10, lean=.10+.30*p, nod=.12+.10*p, tilt=.10*math.sin(u*2.0), mouth=.02, t=t); CH_.rotation_euler.z = .22*math.sin(u*4.2); [arm(s_, .30+.42*p, .02-.12*p, .3+.55*p, .10, .3) for s_ in (-1, 1)]; light(K1, (XC-1.1, 4.4, 2.9), (XC+.1, 6.4, 2.2), 70, (1, .95, .85), 60); light(RM, (XC+.8, 9.0, 3.4), (XC, 6.2, 2.4), 200, (.5, 1, .75), 60); shot((XC+.55, 2.35, 1.35), (XC+.42, 2.75, 1.45), (XC+.02, 6.2, 1.95), (XC+.02, 6.0, 1.95), E(0, 2.2, u), 27, t, .008)
 def p114(u, t): shop(.12, ex_()); put(H, -.42, -1.5, 0); k = E(0, 2.4, u); (terror(H, .20) if u > 1.15 else eyes(H, 1.12, 1.12)); look(H, .04, 0, .015*math.sin(t*29)); light(K1, (-.36, -2.7, 1.45), (-.42, -1.5, 1.45), 30, (.55, 1, .88), 60); light(RM, (.9, -.2, 2.3), (-.4, -1.4, 1.5), 46, (.45, .75, 1), 60); light(K2, (-2.0, -2.2, 1.2), (-.4, -1.5, 1.4), 8, (1, .3, .2), 60); shot((-.30, -3.55, 1.48), (-.40, -2.72, 1.50), (-.42, -1.5, 1.40), (-.42, -1.5, 1.50), k, 34, t, .006)
 def ex_(): return (1, 1, 1, 1)
 # ================================================ PART 3

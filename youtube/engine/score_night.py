@@ -108,7 +108,7 @@ cutm = np.ones(n); cutm[int(stop*SR):] = 0; cutm = np.convolve(cutm, np.ones(120
 if q.get('back'): bk_ = np.interp(tt, [q['back'][0], q['back'][0]+1.2, q['back'][1]-.12, q['back'][1]-.05], [0, .85, 1, 0]); cutm = np.maximum(cutm, bk_)      # the story goes on after the scare, so the dread comes back under it
 am = np.interp(tt, [p[0] for p in q['amb']], [p[1] for p in q['amb']])
 music *= .138/rms(music, 1, stop); hit *= .42/rms(hit, q['scare'], q['scare']+.6)
-mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftconvolve((mu**2).mean(1), np.ones(24000)/24000, 'same').clip(1e-9)); mu *= np.minimum(1, (e/.115)**-.7)[:, None]; F = fx+wet(fx, 2.2, 4200, 3)*.45; A = amb*(am*(.6+.4*duck))[:, None]
+mu = (music+wet(music, 2.6, 3800, 2)*.55)*(duck*cutm)[:, None]; e = np.sqrt(fftconvolve((mu**2).mean(1), np.ones(24000)/24000, 'same').clip(1e-9)); mu *= np.minimum(1, (e/.115)**-.7)[:, None]; mu *= q.get('bed', 1.0); F = fx+wet(fx, 2.2, 4200, 3)*.45; F *= np.interp(tt, [q['scare']-.4, q['scare']-.1, q['scare']+1.2, q['scare']+1.6], [q.get('bed', 1.0)**.8, 1, 1, q.get('bed', 1.0)**.8])[:, None]; A = amb*(am*(.6+.4*duck))[:, None]
 # roughness: screams and alarms flutter 30-150 times a second, which the brain's fear centre picks up (Arnal et al. 2015), so the scare does too
 r0 = int((q['scare']-.03)*SR); r1 = min(n, r0+int(1.3*SR)); am_ = (1+.85*np.sign(np.sin(2*np.pi*np.cumsum(62+14*np.sin(np.arange(r1-r0)/SR*9))/SR)))[:, None]/1.4; am_ = filt(am_, 900, 'low', 1); F[r0:r1] *= am_; hit[r0:r1] *= (.45+.55*am_)
 tail = np.ones(n)[:, None]
@@ -120,7 +120,7 @@ mix = vo+wet(vr, .9, 5200, 4)*.42+mu+F*tail*(.35+.65*duck)[:, None]*.62+A*.5+(hi
 def lufs(f): return float([l for l in subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.splitlines() if l.strip().startswith('I:')][-1].split()[1])
 G = 1.0        # plain volume + soft limiter only, so the silences stay silent
 for _ in range(5):
-    y = mix*G; k = .62; a = np.abs(y); y = np.where(a > k, np.sign(y)*(k+(.86-k)*np.tanh((a-k)/(.86-k))), y); sf.write(ep/'mix.wav', y, SR); L = lufs(str(ep/'mix.wav')); G *= 10**((-14.2-L)/20)
+    y = mix*G; k = .62; a = np.abs(y); C_ = q.get('ceil', .86); y = np.where(a > k, np.sign(y)*(k+(C_-k)*np.tanh((a-k)/(C_-k))), y); sf.write(ep/'mix.wav', y, SR); L = lufs(str(ep/'mix.wav')); G *= 10**((-14.2-L)/20)
 print('loudness', L)
 m, _ = sf.read(ep/'mix.wav'); g = lambda x: [round(20*np.log10(rms(x, a, a+1)+1e-6)) for a in range(int(T))]
 print('mix  ', *g(m)); print('music', *g(mu)); print('fx   ', *g(F*.62)); print('voice', *g(vo))

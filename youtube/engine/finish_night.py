@@ -19,7 +19,7 @@ def phrases():
         ws = text.split(); tm = W[i:i+len(ws)]; i += len(ws); cur = []
         for j, w in enumerate(ws):
             cur.append((w, tm[j])); left = len(ws)-j-1; long = sum(len(x[0])+1 for x in cur)
-            if w[-1] in '.,?!' or left == 0 or (long >= 17 and left > 1) or (len(cur) >= 4 and left > 1): P_.append([[x[0] for x in cur], cur[0][1][1]-.03, cur[-1][1][2]+.12, who, 'high' if b in sc.get('high', []) else b in sc.get('low', [])]); cur = []
+            if w[-1] in '.,?!' or left == 0 or (long >= 17 and left > 1) or (len(cur) >= 4 and left > 1): P_.append([[x[0] for x in cur], cur[0][1][1]-.03, cur[-1][1][2]+.12, who, sc.get('at', {}).get(b) or 'high' if b in sc.get('high', []) or b in sc.get('at', {}) else b in sc.get('low', [])]); cur = []
     for a, b in zip(P_, P_[1:]): a[2] = min(b[1], max(a[2], a[1]+.45)) if b[1]-a[2] < .25 or a[2] > b[1] else a[2]
 def pimg(p, fade):
     k = (tuple(p[0]), p[3], p[4], fade)
@@ -28,7 +28,7 @@ def pimg(p, fade):
     for w in words:
         if rows[-1] and sum(wd(x)+sp for x in rows[-1])+wd(w) > 900: rows.append([])
         rows[-1].append(w)
-    base = {'n': (255, 255, 255), 'm': (255, 92, 78), 'o': (255, 168, 150), 'f': (255, 150, 130), 'd': (158, 202, 255), 'w': (255, 226, 170), 'q': (255, 226, 170), 's': (255, 221, 150), 'g': (255, 221, 150), 't': (200, 214, 255)}.get(p[3], (150, 236, 205)); y = (190 if p[4] == 'high' else 1130+90+(250 if p[4] else 0))+(6 if fade == 0 else 0)
+    base = {'n': (255, 255, 255), 'm': (255, 92, 78), 'o': (255, 168, 150), 'f': (255, 150, 130), 'd': (158, 202, 255), 'w': (255, 226, 170), 'q': (255, 226, 170), 's': (255, 221, 150), 'g': (255, 221, 150), 't': (200, 214, 255)}.get(p[3], (150, 236, 205)); y = (p[4] if type(p[4]) is int else 190 if p[4] == 'high' else 1130+90+(250 if p[4] else 0))+(6 if fade == 0 else 0)
     from PIL import ImageFilter
     for layer in (0, 1):
         dr = ImageDraw.Draw(im); yy = y

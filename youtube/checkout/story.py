@@ -17,17 +17,18 @@ PARTS = {
  ('dark', 'n', 'The lights went out.', 1.55, [(102, 0), (103, 1.75)], {'thud': [.10, .35, .60, .85], 'scare': [1.78], 'say': 1.0}),
  ('call', 'm', 'Sam? Come here.', .50, [(104, 0)], {'breath': [.1]}),
  ('voice', 'n', 'It was using my voice.', .15, [(105, 0), (106, .55)], {'say': .86, 'riser': [.2]})]),
-2: dict(high=['video'], title='my own voice called me so i followed it like an idiot', out='SelfCheckout_Part2.mp4', hush=1.3, punch=1, bpm=108, key='own voice followed longer building food name tags thousands sam unexpected turned shook begging video walking yesterday first', low=['sam'], lines=[
- ('hook', 'n', "If something calls you in your own voice, don't follow it.", .45, [(70, 0)], {'say': 1.04}),
+2: dict(at={'food': 690, 'sam': 575, 'video': 330, 'first': 250}, bed=.62, ceil=.74, title='My Own Voice Called Me Into Aisle 4', out='SelfCheckout_Part2.mp4', hush=1.3, punch=1, bpm=108, key='own voice followed longer building food name tags thousands sam unexpected turned shook begging video walking yesterday first', low=['long', 'unexp', 'turn', 'ran'], lines=[
+ ('hook', 'n', "If something calls you in your own voice, don't follow it.", .25, [(70, 0)], {'say': 1.04}),
+ ('call2', 'm', 'Sam?', .35, [], {}),
  ('went', 'n', 'I followed it.', .45, [(71, 0)], {'say': .92}),
  ('long', 'n', 'Aisle four is longer than the whole building.', .35, [(72, 0)], {'say': 1.02}),
  ('food', 'n', "There's no food on the shelves. Just name tags. Thousands of them.", .30, [(73, 0), (74, .55)], {'say': 1.04}),
  ('sam', 'n', 'And every single one says Sam.', .50, [(75, 0)], {'riser': [.5], 'say': .92}),
  ('unexp', 'c', 'Unexpected item in aisle four.', .55, [(76, -.05)], {'beep': [-.05]}),
  ('turn', 'n', 'I turned around.', 1.75, [(77, 0), (78, 1.75)], {'scare': [1.78], 'say': .92}),
- ('shook', 'n', "It didn't grab me. It just shook its head. Like it was begging me to leave.", .35, [(79, 0)], {'say': 1.0, 'breath': [.8, 2.6]}),
+ ('shook', 'n', "It didn't grab me. It just shook its head. Like it was begging me to leave.", .35, [(79, 0), (115, .60)], {'say': 1.0, 'breath': [.8, 2.6]}),
  ('ran', 'n', 'So I ran back to the register. It was playing a video.', .30, [(110, 0), (111, .52)], {'say': 1.08}),
- ('video', 'n', 'Me, walking into aisle four. Yesterday.', .50, [(112, 0)], {'riser': [.9], 'say': .94}),
+ ('video', 'n', 'Me, walking into aisle four. Yesterday.', .50, [(112, 0), (113, .22)], {'riser': [.9], 'say': .94}),
  ('first', 'n', 'But this is my first night here.', .20, [(114, 0)], {'say': .86})]),
 3: dict(title='it has 400 videos of me. this is my FIRST SHIFT', out='SelfCheckout_Part3.mp4', hush=1.5, punch=1, bpm=108, key='four hundred videos one night same seven eight something else sam customer itself six promised already inside', low=['welcome', 'own'], lines=[
  ('hook', 'n', 'This machine has four hundred videos of me.', .30, [(80, 0)], {'say': 1.04}),
