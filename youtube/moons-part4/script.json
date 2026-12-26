@@ -8,6 +8,8 @@
   "c": "emergency alert"
  },
  "low": [
+  "lights",
+  "dark",
   "leave",
   "cal"
  ],

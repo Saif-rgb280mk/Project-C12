@@ -40,7 +40,7 @@ PARTS = {
  ('paint', 'n', "Paint can't blink.", 1.45, [(40, 0), (29, 2.30)], {'say': .86, 'scare': [2.33]}),
  ('took', 'n', 'It took my sister.', .45, [(53, 0)], {'say': .90}),
  ('past', 'n', 'It reached right past me to do it.', .30, [(54, 0)], {'say': .86})]),
-4: dict(title='there is no moon tonight. so what is on my WALL', out='TwoMoons_Part4.mp4', hush=1.6, punch=1, bpm=96, key='sister eye light moon every lamp town shining off blind dad blinked normal not supposed tonight wall outside no mirror past me since first', low=['leave', 'cal'], lines=[
+4: dict(title='there is no moon tonight. so what is on my WALL', out='TwoMoons_Part4.mp4', hush=1.6, punch=1, bpm=96, key='sister eye light moon every lamp town shining off blind dad blinked normal not supposed tonight wall outside no mirror past me since first', low=['lights', 'dark', 'leave', 'cal'], lines=[
  ('held', 'n', 'It was holding my sister up to its eye.', .25, [(30, 0)], {'breath': [.3], 'say': 1.02}),
  ('lights', 'n', "And that's when I saw it. That light isn't a moon. It's every lamp in our town, shining back.", .35, [(31, 0)], {'riser': [2.2], 'say': 1.0}),
  ('dark', 'n', 'So we turned them off. And it went blind.', .35, [(33, 0), (34, .55)], {'thud': [.3, .8, 1.3], 'say': 1.0}),
