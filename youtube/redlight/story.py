@@ -38,7 +38,7 @@ PARTS = {
  ('ade', 'a', 'One night a year. My mother pressed it. Her mother rang a bell.', .30, [(31, 0), (41, 2.0)], {}),
  ('forty', 'n', 'I counted forty. Then came a small one.', .30, [(16, 0, 4.2), (32, 1.35)], {'creak': [.2], 'say': .96}),
  ('stop', 'n', 'And it stopped. It was scared.', .60, [(33, 0)], {'breath': [1.2], 'say': .90}),
- ('hate', 'n', 'They hate the lights. So I ran behind it. And I turned mine on.', 1.75, [(34, 0), (42, 1.30), (35, 3.45)], {'scare': [3.48], 'say': 1.02}),
+ ('hate', 'n', 'They hate the lights. So I ran behind it. And I turned mine on.', 1.75, [(42, 0), (34, 2.30), (35, 3.45)], {'scare': [3.48], 'say': 1.02}),
  ('mother', 'n', 'It ran to its mother.', .55, [(36, 0)], {'creak': [.6], 'say': .92}),
  ('go', 'n', 'She let go. And it went green.', .55, [(37, 0)], {'click': [1.15], 'say': .90}),
  ('year', 'n', "Next year came. She didn't.", .65, [(38, 0)], {'say': .88}),
