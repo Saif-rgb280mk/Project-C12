@@ -30,7 +30,7 @@ PARTS = {
  ('ran', 'n', 'So I ran back to the register. It was playing a video.', .30, [(110, 0), (111, .52)], {'say': 1.08}),
  ('video', 'n', 'Me, walking into aisle four. Yesterday.', .50, [(112, 0), (113, .22)], {'riser': [.9], 'say': .94}),
  ('first', 'n', 'But this is my first night here.', .20, [(114, 0)], {'say': .86})]),
-3: dict(title='it has 400 videos of me. this is my FIRST SHIFT', out='SelfCheckout_Part3.mp4', hush=1.5, punch=1, bpm=108, key='four hundred videos one night same seven eight something else sam customer itself six promised already inside', low=['welcome', 'own'], lines=[
+3: dict(title='The Machine Has 400 Videos of Me', out='SelfCheckout_Part3.mp4', hush=1.5, punch=1, bpm=108, key='four hundred videos one night same seven eight something else sam customer itself six promised already inside', low=['welcome', 'own', 'hook', 'open', 'inside'], at={'one': 250, 'same': 330, 'inout': 330, 'six': 300}, lines=[
  ('hook', 'n', 'This machine has four hundred videos of me.', .30, [(80, 0)], {'say': 1.04}),
  ('one', 'n', "I've worked here for one night.", .45, [(81, 0)], {'say': .94}),
  ('same', 'n', "They're all the same. At three oh seven, I walk into aisle four.", .40, [(82, 0), (83, .34)], {'say': 1.04}),
@@ -42,7 +42,7 @@ PARTS = {
  ('move', 'n', "So I closed my eyes. I promised myself I wouldn't move.", .55, [(121, 0)], {'say': 1.0, 'breath': [.8]}),
  ('open', 'n', 'And when I opened them...', 1.60, [(122, 0), (123, 2.35)], {'say': .92, 'scare': [2.38]}),
  ('inside', 'n', 'I was already inside.', .25, [(124, 0)], {'say': .84})]),
-4: dict(title='it took the bag off. put it back on. PUT IT BACK', out='SelfCheckout_Part4.mp4', hush=1.6, punch=1, bpm=100, key='face paper bag me stop shovel break tape close name tag warn back thank hands three new kid see one way', low=['warn', 'thanks'], lines=[
+4: dict(title="Don't Look Under the Bag", out='SelfCheckout_Part4.mp4', hush=1.6, punch=1, bpm=100, key='face paper bag me stop shovel break tape close name tag warn back thank hands three new kid see one way', low=['warn', 'thanks', 'again', 'shovel', 'one'], lines=[
  ('hook', 'n', 'The thing in aisle four is taking off its face.', .40, [(90, 0)], {'say': 1.0, 'paper': [.5, 1.2]}),
  ('paper', 'n', "It's only a paper bag. And under it...", 1.60, [(91, 0), (92, 3.55)], {'say': .96, 'scare': [3.58], 'paper': [2.2]}),
  ('me', 'n', 'was me.', .45, [], {'say': .84}),

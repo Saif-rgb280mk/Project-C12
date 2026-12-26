@@ -1,5 +1,5 @@
 {
- "title": "it has 400 videos of me. this is my FIRST SHIFT",
+ "title": "The Machine Has 400 Videos of Me",
  "out": "SelfCheckout_Part3.mp4",
  "cast": {
   "n": "Sam, telling it",
@@ -9,7 +9,10 @@
  },
  "low": [
   "welcome",
-  "own"
+  "own",
+  "hook",
+  "open",
+  "inside"
  ],
  "high": [],
  "key": [
@@ -113,5 +116,11 @@
   20.95,
   25.0,
   28.11
- ]
+ ],
+ "at": {
+  "one": 250,
+  "same": 330,
+  "inout": 330,
+  "six": 300
+ }
 }

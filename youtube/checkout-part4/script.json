@@ -1,5 +1,5 @@
 {
- "title": "it took the bag off. put it back on. PUT IT BACK",
+ "title": "Don't Look Under the Bag",
  "out": "SelfCheckout_Part4.mp4",
  "cast": {
   "n": "Sam, telling it",
@@ -9,7 +9,10 @@
  },
  "low": [
   "warn",
-  "thanks"
+  "thanks",
+  "again",
+  "shovel",
+  "one"
  ],
  "high": [],
  "key": [
@@ -124,5 +127,6 @@
   23.29,
   27.08,
   31.25
- ]
+ ],
+ "at": {}
 }
