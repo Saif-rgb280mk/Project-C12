@@ -20,6 +20,7 @@ def phrases():
         for j, w in enumerate(ws):
             cur.append((w, tm[j])); left = next((k for k, x in enumerate(ws[j+1:], 1) if x[-1] in '.,?!' and x not in ('Mrs.', 'Mr.', 'Dr.')), len(ws)-j-1); long = sum(len(x[0])+1 for x in cur)
             if (w[-1] in '.,?!' and w not in ('Mrs.', 'Mr.', 'Dr.')) or j == len(ws)-1 or (long >= 19 and left > 1) or (len(cur) >= 4 and left > 1): P_.append([[x[0] for x in cur], cur[0][1][1]-.03, cur[-1][1][2]+.12, who, sc.get('at', {}).get(b) or 'high' if b in sc.get('high', []) or b in sc.get('at', {}) else b in sc.get('low', []), sc.get('tag', {}).get(b)]); cur = []
+    if P_ and P_[0][1] < .3: P_[0][1] = -1      # the first caption is there from frame 1
     for a, b in zip(P_, P_[1:]): a[2] = min(b[1], max(a[2], a[1]+.45)) if b[1]-a[2] < .25 or a[2] > b[1] else a[2]
 def silent(): [P_.append([tx.split(), a, b, 'n', 'high' if sc.get('silent_high') else None, None]) for tx, a, b in sc.get('silent', [])]
 def pimg(p, fade):
