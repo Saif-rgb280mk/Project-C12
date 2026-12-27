@@ -3,7 +3,7 @@ Truth: Ivy was born and did not breathe.  Her mother ran, found the sale, and bo
 Rules: 1 one bell for one sale.  2 every red thing turns grey after the bell in Part 2, for good.  3 Mom salts her coffee in Part 1, explained in Part 3.  4 her pale blue scarf comes off only when she sings.  5 the music box stands on the last table from Part 1.  6 the Seller's eyes are never seen.  7 the tune never reaches its last note until Part 4."""
 CAST = {'n': 'Ivy', 'r': 'Mom', 'v': 'The Seller'}
 PARTS = {
-1: dict(title='Somebody Is Selling My Entire Room', out='TheYardSale_Part1.mp4', hush=.8, tail=1.5, punch=1, bpm=84, scream=0, hit=.45, day=1, box=dict(step=.30, slow=.25), tag={'honey': 'MOM'}, key="mine tooth dollars freckles empty dust everything last mom", low=['all', 'things', 'tags', 'home', 'back', 'box'], high=['paid', 'honey', 'said'], lines=[
+1: dict(title='Somebody Is Selling My Entire Room', out='TheYardSale_Part1.mp4', hush=.8, tail=1.5, punch=1, bpm=84, scream=0, hit=.36, day=1, box=dict(step=.30, slow=.25), tag={'honey': 'MOM'}, key="mine tooth dollars freckles empty dust everything last mom", low=['all', 'things', 'tags', 'home', 'back', 'box'], high=['paid', 'honey', 'said'], lines=[
  ('all', 'n', 'Everything at this yard sale is mine.', .20, [(0, 0)], {'say': 1.0}),
  ('things', 'n', 'My lamp. My bike. The tooth I lost in second grade.', .20, [(1, 0), (2, .183), (3, 1.30)], {'say': 1.0}),
  ('tags', 'n', "And the tags didn't say dollars.", .20, [(4, 0)], {'paper': [.6], 'say': .98}),
@@ -12,7 +12,7 @@ PARTS = {
  ('honey', 'r', "Honey, you've never had a bike.", .30, [(7, 0)], {'salt': [.1], 'say': .98}),
  ('back', 'n', 'So I ran back to buy everything.', .20, [(8, 0)], {'bell': [.3, 1.0], 'say': 1.02}),
  ('box', 'n', 'And on the very last table, there was a box.', .75, [(9, 0)], {'say': .92}),
- ('said', 'n', 'It said Mom.', .5, [(10, 0)], {'scare': [.35], 'paper': [.0], 'knock': [1.62, 2.05, 2.25], 'say': .84})]),
+ ('said', 'n', 'It said Mom.', .5, [(10, 0)], {'scare': [1.02], 'paper': [.0], 'knock': [1.62, 2.05, 2.25], 'say': .84})]),
 2: dict(title='What Would You Pay for Your Mom', out='TheYardSale_Part2.mp4', hush=.7, tail=1.2, punch=1, bpm=78, scream=0, hit=.40, day=1, box=dict(step=.34, slow=.2, n=9), tag={'offer': 'THE SELLER', 'no': 'THE SELLER'}, key="mom room birthday red light tags dozens handwriting", low=['buy', 'mine', 'sold', 'light', 'hand'], high=['offer', 'no', 'tags'], lines=[
  ('buy', 'n', 'Somebody is about to buy my mom.', .20, [(11, 0)], {'paper': [.1], 'say': 1.0}),
  ('offer', 'v', "He's offering his whole childhood, sweetheart.", .20, [(12, 0)], {'say': 1.0}),
