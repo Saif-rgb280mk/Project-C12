@@ -34,7 +34,7 @@ PARTS = {
  ('tell', 'h', 'I always filled it before they could tell me.', .35, [(26, 0)], {'say': 1.0}),
  ('hit', 'n', 'Then her hands hit something.', .55, [(27, 0)], {'dig': [.0, .5, 1.0], 'knock': [1.75], 'say': .94}),
  ('wood', 'n', 'It was wood.', .6, [(28, 0)], {'knock': [1.5], 'say': .84})]),
-4: dict(title='Tonight Nobody Checked the Doors', out='HeChecksTheLocks_Part4.mp4', hush=.8, tail=1.7, punch=1, bpm=70, scream=0, hit=.6, key="nobody closed sound door back turned breathed relieved locks both", low=['open', 'street', 'done', 'down', 'both'], high=['old', 'bottom', 'held', 'same'], lines=[
+4: dict(title='Tonight Nobody Checked the Doors', at={'done': 1000}, out='HeChecksTheLocks_Part4.mp4', hush=.8, tail=1.7, punch=1, bpm=70, scream=0, hit=.6, key="nobody closed sound door back turned breathed relieved locks both", low=['open', 'street', 'done', 'down', 'both'], high=['old', 'bottom', 'held', 'same'], lines=[
  ('open', 'n', "One o'clock. And nobody checked the doors.", .25, [(30, 0)], {'buzz': [0], 'say': .98}),
  ('old', 'n', 'The old man was already in the field. His eyes were closed.', .25, [(31, 0)], {'dig': [.1, .7, 1.4, 2.1], 'say': .98}),
  ('street', 'n', 'The whole street. And nobody made a sound.', .30, [(32, 0)], {'dig': [0, .3, .8, 1.2, 1.6], 'say': .94}),
