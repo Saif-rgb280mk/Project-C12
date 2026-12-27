@@ -116,7 +116,10 @@ def a7(u, t): stairs(14); hallway(.42, .3, .8); kneel(NE, -.22, -.62, PI-.25); N
 def scratch(u, t, e=1): stairs(14); hallway(.30, .2, .6); torch((-.30, -.62, .32), (.03, 0, .08), 5.0*e, 44)
 def a8(u, t): scratch(u, t); k = E(0, 1.7, u); HP.location = (-.24+.46*k, -.17, .30); HP.rotation_euler = (-.75, .25, 0); shot((-.10, -.66, .22), (.02, -.58, .19), (-.08, .0, .085), (.02, .0, .080), k, 38, t, .002)
 def a9(u, t): scratch(u, t, 1.25); shot((.02, -.55, .16), (.01, -.42, .13), (.0, .0, .078), (.0, .0, .076), E(0, 1.4, u), 38, t, .001)
-def a10(u, t): stairs(14); hallway(.55, .3, .8); kneel(NE, .0, -.50, 0); NE['root'].location.y = -.10; KNL.location.y = -40; put(NE, 0, .10, 0, .02); NE['root'].location = (0, .10, -.10); eyes(NE, 1.12, 1.15); look(NE, .06, .10*E(.3, .9, u), 0); torch((.1, -.75, .55), (0, -.1, .98), 7, 60); shot((.10, -1.55, .92), (.05, -1.28, .96), (0, 0, .98), (0, 0, 1.0), E(0, 2.4, u), 32, t, .002)
+def a10(u, t):      # she says nobody has that name, and he is standing behind her; after the flicker he is closer
+    blk = 1.92 < u < 2.04; stairs(14); hallway(.05 if blk else .55, .02 if blk else .3, .1 if blk else .8)
+    if u > .75: y, z = on(7 if u < 1.98 else 2); put(TH, -.44, y, 0, z-(.04 if u < 1.98 else .06)); leer(TH, .9, 'wrong'); look(TH, .10, .16 if u > 1.98 else 0, .10); light(K4, (-.9, y-1.6, z+1.7), (-.40, y, z+.9), 0 if blk else 5, (.62, .78, 1), 34)
+    kneel(NE, .0, -.50, 0); NE['root'].location.y = -.10; KNL.location.y = -40; put(NE, 0, .10, 0, .02); NE['root'].location = (0, .10, -.10); eyes(NE, 1.12, 1.15); look(NE, .06, .10*E(.3, .9, u), 0); torch((.1, -.75, .55), (0, -.1, .98), 7, 60); shot((.10, -1.55, .92), (.05, -1.28, .96), (0, 0, .98), (0, 0, 1.0), E(0, 2.4, u), 32, t, .002)
 # ================= PART 2
 def b11(u, t): upst(1.1, .8); nell(H-.05, -1.25, PI); look(NE, -.02, 0, .06*math.sin(u*2)); light(K4, (H, -.25, .10), (H, -1.4, .3), 9, WA, 120); shot((H+.30, -3.25, 1.32), (H+.16, -2.45, 1.22), (H, 0, 1.0), (H, 0, 1.0), E(0, 2.6, u), 23, t, .003)
 def b12(u, t): upst(1.0, 1.35); k = E(.10, .75, u); DR.rotation_euler = (0, 0, 1.75*k); GAP.location = (0, -.03, -40); nell(H-.42, -1.05, PI-.2); eyes(NE, 1.1, 1.15); shot((H+.10, -2.2, 1.45), (H+.05, -.55, 1.38), (H, 1.5, .95), (H-.05, 2.7, .72), E(.1, 1.3, u), 18, t, .003)
