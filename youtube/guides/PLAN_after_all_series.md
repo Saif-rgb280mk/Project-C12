@@ -20,3 +20,5 @@ Then check all four like every part (score, POST or FIX FIRST, title, descriptio
 - Done before rendering: Yard Sale seller, One More Step (Theo in frame 1, Grandpa on the stairs), Clapping audience, Echo mouth.
 - Yard Sale Part 1: re-render shot 4 after it finishes (it started with the old face).
 - Go back to the sent series too: Locks Part 3 last shot (Mrs. Finch's sleeping smile), Locks Part 4, Red Light during its re-cut, Good Boy's man. Only scary moments, keep the touching ones soft.
+## Locks: black corner squares (found 2026-12-27)
+- Window and door frames had two boxes in exactly the same plane: small black squares at the corners. Fixed in locks/world.py; re-render the affected shots of all 4 Locks parts FIRST, before the Red Light re-cut (posting starts Dec 30).

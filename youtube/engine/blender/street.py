@@ -25,7 +25,7 @@ def window(w, h, loc, parent, lit, m_fr):
     else: box((w, .04, h), loc, mat('gls', (.01, .015, .025), .12, spec=.8), parent)
     x, y, z = loc
     for a in (-1, 0, 1): box((.07, .10, h+.1), (x+a*w/2, y-.03, z), m_fr, parent)
-    for a in (-1, 0, 1): box((w+.1, .10, .07), (x, y-.03, z+a*h/2), m_fr, parent)
+    for a in (-1, 0, 1): box((w+.12, .124, .076), (x, y-.03, z+a*h/2), m_fr, parent)
 def house(loc, rotz, col, W=6, L=6, H=4.8, lit=(1, 0, 1, 1)):
     r = empty(loc); r.rotation_euler.z = rotz; wall = mat('w%.2f%.2f' % col[:2], col, .85, var=.45, vscale=2.2, coord='Object', stretch=(1, 1, 1)); fr = mat('frm', (.55, .53, .48), .7); rf = mat('roof', (.035, .032, .04), .8, bump=1, bscale=20)
     box((W, L, H), (0, 0, H/2), wall, r)
