@@ -69,6 +69,7 @@ SR_ = [(-60-2.1*i) for i in range(9)]; SEAT = lambda i, x: (x, SR_[i]-.018*x*x, 
 for i in range(9):
     for k in range(-8, 9): x, y, z = SEAT(i, k*1.12); box((1.10, .62, .20), (x, y, z-.10), stone, G, .03, rot=(0, 0, -.036*x)); box((.30, .44, 2.4), (x, y-.05, z-1.35), stone, G)
     y0, z0 = SR_[i], hz(0, SR_[i]-1.0); box((19.5, 2.3, 2.6), (0, y0-.75, z0-1.36), gr, G)
+cz = lambda x, y: hz(x, y)+1.9*min(1, hz(x, y)/2.0); COV = hid(empty(FAR)); raw('hill2', [(x, y, cz(x, y)-.12+.10*math.sin(x*.7+y*.4)) for y in YS for x in XS], [(j*50+i, j*50+i+1, (j+1)*50+i+1, (j+1)*50+i) for j in range(59) for i in range(49)], gr, COV)      # the bare hill of the first day
 ORD = sorted([(i, k) for i in range(9) for k in range(-7, 8)], key=lambda q: q[0]*1.0+abs(q[1])*.35)
 def seated(n, skip=(), t=0, up=0):
     for c, (i, k) in zip(CL, [o for o in ORD if o not in skip][:n]): x, y, z = SEAT(i, k*1.12); (sitc(c, x, y+.06, z, PI+.036*x) if not up else (cl(c, x, y+.55, z-.62+.25*abs(math.sin(t*6+c.ph))*up, PI), clapc(c, t, 4.4))); (not up) and setattr(c.u, 'rotation_euler', (.02*math.sin(t*1.1+c.ph), 0, .05*math.sin(c.ph)))
@@ -102,7 +103,7 @@ def folk(t, m='clap', r=3.6, mood=0, v=True, o=True, j=True, y=-1.35):
         if ok: put(p, x, y, 0); (clap(p, t, ph, r) if m == 'clap' else [setattr(p[q], 'rotation_euler', (.12, (.06 if q == 'L' else -.06), 0)) for q in 'RL']); mood and smile(p, mood if p is not JU else -mood)
 # ================= PART 1
 def a0(u, t): sun6(); crowd(t, skip=[(-.4, 0, .1)]); folk(t); smile(JU, 1); shot((-2.1, -5.4, 1.02), (-.6, -4.5, 1.10), (.1, 1.5, 1.45), (.1, 1.5, 1.42), E(-.6, 2.7, u), 24, t, .010)
-def a1(u, t): sun6(.8); hillsun(.75); crowd(t); [sitc(c, *p) for c, p in zip(CL[90:96], [SEAT(5, 6.2), SEAT(6, -7.0), SEAT(7, 5.0), SEAT(8, -4.2), SEAT(8, 3.0), SEAT(6, 7.4)])]; folk(t); shot((.2, 7.5, 2.35), (.0, 13.5, 3.8), (0, -50, 6.0), (0, -50, 6.2), E(-.3, 3.0, u), 34-4*E(-.3, 3, u), t, .008)
+def a1(u, t): sun6(.8); hillsun(.75); crowd(t); COV.location = (0, 0, 0); folk(t); shot((.2, 7.5, 2.35), (.0, 13.5, 3.8), (0, -50, 6.0), (0, -50, 6.2), E(-.3, 3.0, u), 34-4*E(-.3, 3, u), t, .008)
 def a2(u, t): sun6(); light(K1, (-3.4, -4.0, 2.2), (-.3, -1.3, 1.2), 130, WA, 60); crowd(t, skip=[(.70, 0, .5)]); folk(t); eyes(JU, 1, .62); look(JU, .03, .06, .10); look(PI_, .20, 0, .05); clap(PI_, t, 1.7, 3.1); cl(CL[92], .62, -.15, 0); clapc(CL[92], t*0, 0); arms(CL[92], -2.5, .05); cl(CL[93], .62, .10, 1.34); CL[93].r.scale = (.52,)*3; CL[93].g.rotation_euler = (-1.4, 0, 0); arms(CL[93], -.75, TH(t, .4, 2.6)); shot((-.95, -3.75, 1.26), (-.10, -3.55, 1.34), (-.32, -1.2, 1.15), (.18, -1.0, 1.36), E(.2, 2.7, u), 30, t, .006)
 def bellpos(a): BL.rotation_euler = (0, a, 0); RP1.location = (0, 15.5, 9.0)
 def a3(u, t): sun6(); bellpos(.62*math.sin((u-.9)*4.6+1.3)*E(.3, .9, u)); on_ = u < 1.55; k = E(1.10, 1.52, u); crowd(t if on_ else t-(u-1.55), 'clap'); folk(t if on_ else t-(u-1.55)); light(K1, (-3.2, 8, 7), (0, 15.5, 8.8), 900, WA, 50); shot((-.6, 4.6, 5.2) if k < .001 else (-.6, 4.6-9.0*k, 5.2-3.9*k), (-.6, 4.6-9.7*k, 5.2-3.9*k), (0, 15.5, 8.9), (0, 15.5-14*k, 8.9-7.65*k), 1, 30, t, .006)
@@ -114,10 +115,20 @@ def a5(u, t):
 def ring(cx, cy, k): 
     for c, (x, y) in zip(CL, SPOTS):
         x, y = x+c.j[0], y+c.j[1]-2.2; d = math.hypot(x-cx, y-cy); a = math.atan2(y-cy, x-cx); d2 = max(d, 2.35+.10*math.sin(c.ph)) if d < 2.35 else d; r_ = d+(d2-d)*k; cl(c, cx+r_*math.cos(a), cy+r_*math.sin(a), .03*abs(math.sin(k*PI*2+c.ph))*(0 < k < 1), 0, 1); still(c); c.u.rotation_euler = (0, 0, max(-1.0, min(1.0, math.atan2(cx-x, y-cy if y > cy else .5))))
-def a6(u, t): sun6(); put(VA, 0, .3, 0); ring(0, .3, E(.35, .95, u)); [setattr(VA[q], 'rotation_euler', (-.2, 0, 0)) for q in 'RL']; look(VA, .1, 0, .5*math.sin(u*2.2)); shot((.2, -4.2, 6.4), (.2, -3.4, 7.2), (0, .5, .5), (0, .5, .4), E(0, 2.2, u), 27, t, .003)
+def stares(u, t, k, kind, md, kids=True):      # what it feels like to be the one who stopped
+    crowd(3.0, 'still', md, skip=[(-.1, -.4, 1.5)], turn=(-.1, -4.2)); W_ = [(OK, -.60, -.55, .12), (JU, .52, -.45, -.14), (PI_, -.02, -.95, 0)] if kids else [(OK, -.08, -.95, 0)]
+    if not kids:
+        for c, (x, y) in zip(CL[82:90], ((-.78, -.55), (.66, -.60), (-1.5, -.2), (1.4, -.2), (-.40, .15), (.32, .1), (-1.1, .7), (1.05, .7))): cl(c, x, y, 0, .16*x, 1); arms(c, -.75, .30); c.u.rotation_euler = (.06, .10*math.sin(c.ph), 0)
+    for p, x, y, f_ in W_: put(p, x, y, 0, f_); [setattr(p[q], 'rotation_euler', (-.55, 0, (.35 if q == 'R' else -.35))) or setattr(p['e'+q], 'rotation_euler', (-.9, 0, 0)) for q in 'RL']; look(p, .04, 0, .02*math.sin(t*2+x)); smile(p, -md if p is JU else md); leer(p, k, kind)
+    light(K1, (-2.2, -3.4, .9), (0, -.6, 1.3), 120, WA, 70); shot((-.05, -3.5, 1.22), (-.05, -2.75, 1.22), (-.05, -.6, 1.16), (-.05, -.6, 1.20), min(1, u/1.4), 25, t, .004)
+def a6(u, t):
+    if u > 1.12: sun6(.8); stares(u-1.12, t, .02, 'terror', -1); return
+    sun6(); put(VA, 0, .3, 0); ring(0, .3, E(.35, .95, u)); [setattr(VA[q], 'rotation_euler', (-.2, 0, 0)) for q in 'RL']; look(VA, .1, 0, .5*math.sin(u*2.2)); shot((.2, -4.2, 6.4), (.2, -3.4, 7.2), (0, .5, .5), (0, .5, .4), E(0, 2.2, u), 27, t, .003)
 def vapor(P, t, sc=1): STM.location = (0, 0, 0); [setattr(o, 'location', (P[i % len(P)][0]+.04*math.sin(i*2.3+t*1.3), P[i % len(P)][1], P[i % len(P)][2]+((t*.30+i*.37) % 1)*.75)) or setattr(o, 'scale', (sc*(.05+.09*((t*.30+i*.37) % 1)),)*3) for i, o in enumerate(SB)]
 def a7(u, t): light(K1, (198.2, -1.8, 2.4), (200, .5, 1.0), 170, SU, 80); light(K2, (201.7, 1.2, 2.5), (200.4, .5, 1.0), 80, (.6, .75, 1), 80); light(RM, (199, 9, 5), (200, .5, 1), 2600, (1, .80, .60), 40); WE.default_value = .3; vapor([(200+x, y, 1.24) for x, y in LV_], t); shot((199.95, -2.0, 1.90), (199.92, -1.45, 1.80), (199.95, .5, 1.20), (199.95, .5, 1.18), E(0, 3.3, u), 24, t, .003)
-def a8(u, t): hillsun(1.0); seat(VA, LV, 0, 1); [setattr(VA[q], 'rotation_euler', (-.55, 0, 0)) or setattr(VA['e'+q], 'rotation_euler', (-.5, 0, 0)) for q in 'RL']; [sitc(c, *SEAT(i, k*1.12)) for c, (i, k) in zip(CL[80:86], ((5, 6), (6, -6), (7, 5), (8, -4), (8, 3), (7, -7)))]; k = E(.2, 3.4, u); shot((-.6, -30, 3.6), (.3, -36, 3.9), (.6, -62, 4.3), (1.12, -60, 3.05), k, 40+38*k, t, .004)
+def a8(u, t):
+    if u > 2.35: v = u-2.35; hillsun(.8); x, y, z = seat(VA, LV, 0, 1); [setattr(VA[q], 'rotation_euler', (-.55, 0, 0)) or setattr(VA['e'+q], 'rotation_euler', (-.5, 0, 0)) for q in 'RL']; look(VA, .04, 0, 0); leer(VA, .02, 'wrong'); light(K1, (x-2.2, y+3.0, z+.4), (x, y, z+.9), 120, WA, 60); shot((x-.25, y+4.2, z+.95), (x-.05, y+2.3, z+1.02), (x, y, z+.75), (x, y, z+.95), min(1, v/1.5), 25, t, .006); return
+    hillsun(1.0); seat(VA, LV, 0, 1); [setattr(VA[q], 'rotation_euler', (-.55, 0, 0)) or setattr(VA['e'+q], 'rotation_euler', (-.5, 0, 0)) for q in 'RL']; [sitc(c, *SEAT(i, k*1.12)) for c, (i, k) in zip(CL[80:86], ((5, 6), (6, -6), (7, 5), (8, -4), (8, 3), (7, -7)))]; k = E(.2, 3.4, u); shot((-.6, -30, 3.6), (.3, -36, 3.9), (.6, -62, 4.3), (1.12, -60, 3.05), k, 40+38*k, t, .004)
 # ================= PART 2
 def dusk(e, y=3): light(RM, (-62, y-46, 30), (0, y, 1), 330000*e, (1, .42, .20), 50); light(HL, (40, y-40, 22), (0, y, 1), 30000, (.38, .46, 1), 60); WE.default_value = .8
 def p2(t, r, mood=1, v=False, **k): crowd(t, 'clap', mood, r, skip=[(1.0, -1.35, .4)], **k); folk(t, 'clap', r, 0, v)
@@ -133,7 +144,9 @@ def hlight(): BKD.location = (400, 1.6, 1); light(K1, (399.1, -1.0, 1.7), (400, 
 def b14(u, t): hlight(); hands4((.5+.5*math.sin(2*PI*1.8*t))**.8); shot((400.10, -.95, 1.14), (400.02, -.72, 1.08), (400, 0, 1.0), (400, 0, 1.02), E(0, 3.4, u), 40, t, .004)
 def b15(u, t): hlight(); d = 1.75; k = (.5+.5*math.sin(2*PI*1.8*t))**.8 if u < d-.2 else 1-.3*E(d-.2, d, u); hands4(k, E(d-.06, d+.30, u), t); shot((400.0, -.74, 1.08), (400.0, -.66, 1.03), (400, 0, 1.0), (400, 0, .96), E(0, 2.4, u), 40, t, .003)
 def b16(u, t): dusk(.42); k = E(.75, 1.5, u); crowd(3.0, 'slump', -1 if u < 1.0 else 1, k=k, skip=[(1.0, -1.35, .4)]); put(JU, -.72, -1.35, 0, -.20); put(PI_, -.52, -1.85, 0, 0); put(OK, -1.75, -1.35, 0, -.05*k); OK['root'].rotation_euler = (.35*k, 0, 0); shot((0, -7.6, 3.6), (.3, -8.6, 5.2), (0, 1.5, 1.0), (0, 2.2, .7), E(0, 3.4, u), 27, t, .004)
-def b17(u, t): dusk(.5); put(JU, 0, .45, 0, -.18); put(PI_, .08, -.02, 0, 0); hold(JU, 'R', .9, -.25, -.7); hold(JU, 'L', .9, -.25, -.7); look(JU, -.05, 0, .6*math.sin(u*1.8)); look(PI_, -.1, 0, .2); ring(0, .3, E(.35, .95, u)); shot((.2, -4.2, 6.0), (.2, -3.2, 7.6), (0, .5, .5), (0, .5, .4), E(0, 2.6, u), 27, t, .003)
+def b17(u, t):
+    if u > 1.15: dusk(.5); stares(u-1.15, t, 1, 'terror', 1, False); return
+    dusk(.5); put(JU, 0, .45, 0, -.18); put(PI_, .08, -.02, 0, 0); hold(JU, 'R', .9, -.25, -.7); hold(JU, 'L', .9, -.25, -.7); look(JU, -.05, 0, .6*math.sin(u*1.8)); look(PI_, -.1, 0, .2); ring(0, .3, E(.35, .95, u)); shot((.2, -4.2, 6.0), (.2, -3.2, 7.6), (0, .5, .5), (0, .5, .4), E(0, 2.6, u), 27, t, .003)
 # ================= PART 3
 def bandage(): [setattr(b, 'location', (0, 0, 0)) for b in BND]
 def c18(u, t): bandage(); WE.default_value = .3; light(RM, (296, 9, 6), (300.2, .4, .5), 3000, (1, .74, .50), 40); light(K1, (298.7, -1.3, 2.3), (300.3, .8, .6), 80, (.62, .74, 1), 80); light(K2, (301.4, -.6, 2.0), (299.9, .9, .8), 60, SU, 60); put(JU, 299.62, .92, PI/2, -.42); JU['root'].rotation_euler = (.35, 0, PI/2); hold(JU, 'R', 1.35, .0, -.25); hold(JU, 'L', 1.15, .2, -.3); look(JU, .22, 0, 0); smile(JU, 1); shot((301.35, .05, 1.40), (301.15, .30, 1.30), (300.0, .85, .80), (299.95, .90, .86), E(0, 2.1, u), 27, t, .003)
