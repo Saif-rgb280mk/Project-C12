@@ -18,7 +18,7 @@ def light(l, p, q, e, col=None, ang=None):
     l.location = p; aim(l, q); l.data.energy = e
     if col: l.data.color = col
     if ang: l.data.spot_size = math.radians(ang)
-def cast(p): S['people'].append(p); p['home'] = tuple(p['root'].location); return p
+def cast(p): S['people'].append(p); p['home'] = tuple(p['root'].location); p['m0'] = (tuple(p['mouth'].scale), tuple(p['mouth'].location)); return p
 def put(p, x, y, face=0, z=0): p['root'].location = (x, y, z); p['root'].rotation_euler = (0, 0, face)      # face 0 looks along -Y, pi along +Y
 _G = {}
 def gape(p, k=1, w=1):      # a real open mouth: a dark hole in the face, with the drawn line put away
@@ -67,7 +67,10 @@ def leer(p, k=1, kind='terror'):      # a grin that does not reach the eyes: pin
     if k > .02: grin(p, k)
 def faces0():      # everybody who leered gets the ordinary face back; call it before each frame
     nogape(); [setattr(g, 'location', FAR) for g in _F.values()]
-    for p in _LR.values(): eyes(p, 1, 1); smile(p, 1)
+    for p in _LR.values():
+        eyes(p, 1, 1)
+        if 'm0' in p: p['mouth'].scale, p['mouth'].location = p['m0']
+        else: smile(p, 1)
 def smile(p, s): p['mouth'].scale = (1, 1, s); p['mouth'].location = (0, 0, .135*(1-s))                     # negative turns the smile upside down
 def run(p, t, ph=0): a = math.sin(t*13+ph); p['R'].rotation_euler = (1.1*a, -.1, 0); p['L'].rotation_euler = (-1.1*a, .1, 0); p['eR'].rotation_euler = p['eL'].rotation_euler = (-.9, 0, 0); p['root'].location.z = .10*abs(a); p['root'].rotation_euler.x = -.14
 def walk(p, t, ph=0): a = math.sin(t*7+ph); p['R'].rotation_euler = (.5*a, -.08, 0); p['L'].rotation_euler = (-.5*a, .08, 0); p['root'].location.z = .035*abs(a); p['root'].rotation_euler.y = .03*a
