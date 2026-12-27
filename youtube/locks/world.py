@@ -67,9 +67,13 @@ BLT = empty((.80, -.032, 1.68), hd); box((.20, .010, .060), (0, 0, 0), steel, BL
 def locks(a=1, c=1, b=1):      # how far each of the three is shut
     TH.rotation_euler = (0, 1.57*a, 0); BR.location = (.085*b, 0, 0); x0 = .985; x1 = .985-.215*c+.0
     for i, o in enumerate(CL): k = i/14; o.location = (x0+(x1-x0)*k, -.066-.010*math.sin(PI*k), 1.50-(.05+.10*(1-c))*math.sin(PI*k)-(1-c)*.10*k); o.rotation_euler = (0, .5+PI/2, PI/2*(i % 2))
-sil = ghost('sil', (.0006, .0008, .0012), 1, .36, 0); SIL = hid(empty(FAR))
-for k_ in range(6):
-    g_ = .028*(k_-3.5); [setattr(o, 'visible_shadow', False) for o in (box((.25+g_, .0005, .27+g_), (0, -.0011*k_, 1.50), sil, SIL, .05), box((.29+g_, .0005, .10+g_), (0, -.0011*k_, 1.635), sil, SIL, .03), box((.54+g_, .0005, .62+g_), (0, -.0011*k_, 1.04), sil, SIL, .07))]
+def shade():      # the man behind the frosted glass: one soft-edged picture, no stacked boxes
+    m = D.materials.new('sil'); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); o = T.nodes.new('ShaderNodeOutputMaterial'); mx = T.nodes.new('ShaderNodeMixShader'); tr = T.nodes.new('ShaderNodeBsdfTransparent'); em = T.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = (.0010, .0013, .0020, 1)
+    im = T.nodes.new('ShaderNodeTexImage'); im.image = D.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sil.png')); im.image.colorspace_settings.name = 'Non-Color'; im.extension = 'EXTEND'
+    T.links.new(im.outputs[0], mx.inputs[0]); T.links.new(tr.outputs[0], mx.inputs[1]); T.links.new(em.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], o.inputs[0])
+    me = D.meshes.new('sil'); me.from_pydata([(-.6, -.003, .55), (.6, -.003, .55), (.6, -.003, 1.95), (-.6, -.003, 1.95)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); [setattr(uv.data[j], 'uv', c) for j, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]
+    ob = D.objects.new('sil', me); s.collection.objects.link(ob); me.materials.append(m); ob.visible_shadow = False; return ob
+SIL = hid(empty(FAR)); shade().parent = SIL
 def shadow(x=0, nod=0, z=0): SIL.location = (100+x, 2.6085, z-.06*nod); SIL.rotation_euler = (0, .10*nod, 0)
 SCD = hid(empty(FAR)); tube([(0, 0, 0), (0, -.13, 0)], .0045, steel, SCD); tube([(0, -.13, 0), (0, -.25, 0)], .017, mat('scdh', (.60, .12, .03), .35), SCD, .014, 12); hs_ = mat('hskin', SK, .55, sss=.05)
 def fist(flat=0): h = hid(empty(FAR)); box((.105, .105 if not flat else .050, .100 if not flat else .135), (0, 0, -.05), hs_, h, .030, 4); box((.032, .035, .075), (.058, -.03, -.045), hs_, h, .014); box((.100, .110, .30), (0, .045, .15), hs_, h, .030, rot=(-.22, 0, 0)); return h
