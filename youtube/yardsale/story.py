@@ -5,14 +5,14 @@ CAST = {'n': 'Ivy', 'r': 'Mom', 'v': 'The Seller'}
 PARTS = {
 1: dict(title='Somebody Is Selling My Entire Room', out='TheYardSale_Part1.mp4', hush=.8, tail=1.5, punch=1, bpm=84, scream=0, hit=.45, day=1, box=dict(step=.30, slow=.25), tag={'honey': 'MOM'}, key="mine tooth dollars freckles empty dust everything last mom", low=['all', 'things', 'tags', 'home', 'back', 'box'], high=['paid', 'honey', 'said'], lines=[
  ('all', 'n', 'Everything at this yard sale is mine.', .20, [(0, 0)], {'say': 1.0}),
- ('things', 'n', 'My lamp. My bike. The tooth I lost in second grade.', .20, [(1, 0), (2, .75), (3, 1.55)], {'say': 1.0}),
+ ('things', 'n', 'My lamp. My bike. The tooth I lost in second grade.', .20, [(1, 0), (2, .183), (3, 1.30)], {'say': 1.0}),
  ('tags', 'n', "And the tags didn't say dollars.", .20, [(4, 0)], {'paper': [.6], 'say': .98}),
  ('paid', 'n', 'A boy bought my bike. He paid with his freckles.', .75, [(5, 0)], {'bell': [2.75], 'say': .98}),
  ('home', 'n', 'I ran home. The hook was empty. It even had dust on it.', .20, [(6, 0)], {'say': 1.02}),
  ('honey', 'r', "Honey, you've never had a bike.", .30, [(7, 0)], {'salt': [.1], 'say': .98}),
  ('back', 'n', 'So I ran back to buy everything.', .20, [(8, 0)], {'bell': [.3, 1.0], 'say': 1.02}),
  ('box', 'n', 'And on the very last table, there was a box.', .75, [(9, 0)], {'say': .92}),
- ('said', 'n', 'It said Mom.', .5, [(10, 0)], {'scare': [.35], 'paper': [.0], 'say': .84})]),
+ ('said', 'n', 'It said Mom.', .5, [(10, 0)], {'scare': [.35], 'paper': [.0], 'knock': [1.62, 2.05, 2.25], 'say': .84})]),
 2: dict(title='What Would You Pay for Your Mom', out='TheYardSale_Part2.mp4', hush=.7, tail=1.2, punch=1, bpm=78, scream=0, hit=.40, day=1, box=dict(step=.34, slow=.2, n=9), tag={'offer': 'THE SELLER', 'no': 'THE SELLER'}, key="mom room birthday red light tags dozens handwriting", low=['buy', 'mine', 'sold', 'light', 'hand'], high=['offer', 'no', 'tags'], lines=[
  ('buy', 'n', 'Somebody is about to buy my mom.', .20, [(11, 0)], {'paper': [.1], 'say': 1.0}),
  ('offer', 'v', "He's offering his whole childhood, sweetheart.", .20, [(12, 0)], {'say': 1.0}),
@@ -27,7 +27,7 @@ PARTS = {
  ('things', 'n', 'The taste of sugar. The smell of rain. Her own middle name.', .20, [(22, 0), (23, 1.30), (24, 2.45)], {'paper': [0, 1.3, 2.5], 'say': .98}),
  ('salt', 'n', "That's why she puts salt in her coffee.", .20, [(25, 0)], {'salt': [.5], 'say': .98}),
  ('sing', 'n', 'I asked her to sing something. She said she never learned.', .25, [(26, 0)], {'say': .98}),
- ('date', 'n', 'And every tag had the same date. My birthday.', .35, [(27, 0), (28, .9), (29, 1.75)], {'paper': [0, .4, .8, 1.2], 'say': .98}),
+ ('date', 'n', 'And every tag had the same date. My birthday.', .35, [(27, 0), (28, .28), (29, 1.75)], {'paper': [0, .4, .8, 1.2], 'say': .98}),
  ('gown', 'v', 'She came in running. In her hospital gown.', .25, [(30, 0)], {'crickets': [0], 'say': .96}),
  ('quiet', 'v', 'With something very quiet in a blanket.', .45, [(31, 0)], {'crickets': [0], 'say': .90}),
  ('left', 'n', 'One tag was left. Not something she sold.', .75, [(32, 0)], {'paper': [.2], 'say': .94}),
