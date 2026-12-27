@@ -25,7 +25,7 @@ PARTS = {
  ('gdown', 'n', 'At three, Grandpa came down. He was counting.', .20, [(17, 0)], {'notes': [(.3, 74), (1.0, 72), (1.7, 70), (2.4, 69)], 'say': .96}),
  ('gcount', 'k', 'Twelve. Thirteen. Fourteen.', .45, [(18, 0)], {'notes': [(.0, 67), (1.0, 65), (2.0, 62)], 'say': .90}),
  ('more', 'n', 'Then he took one more.', .5, [(19, 0)], {'scare': [1.62], 'notes': [(1.60, 50)], 'roll': [2.05], 'say': .84})]),
-3: dict(title="Who's Grandpa?", out='OneMoreStep_Part3.mp4', hush=.8, tail=1.3, punch=1, bpm=88, scream=0, hit=.45, box=dict(tune=DOWN, step=.32, v=88, slow=.1), tag={'mom': 'MOM'}, key="grandpa writing carpet name fifteen old photo year one upstairs", low=['asked', 'write', 'photo', 'one', 'up'], high=['mom', 'carpet', 'names', 'old', 'year'], lines=[
+3: dict(title="Who's Grandpa?", out='OneMoreStep_Part3.mp4', hush=.8, tail=1.3, punch=1, bpm=88, scream=0, hit=.45, box=dict(tune=DOWN, step=.32, v=88, slow=.1), tag={'mom': 'MOM'}, key="grandpa writing carpet name fifteen old photo year one upstairs", low=['asked', 'write', 'photo', 'one', 'up'], at={'write': 1560}, high=['mom', 'carpet', 'names', 'old', 'year'], lines=[
  ('asked', 'n', 'I asked where Grandpa was.', .10, [(20, 0)], {'say': 1.02}),
  ('mom', 'r', 'Whose grandpa?', .25, [(21, 0)], {'say': .96}),
  ('write', 'n', "So this time I'm writing it down.", .15, [(22, 0)], {'say': 1.0}),
