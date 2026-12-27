@@ -9,7 +9,6 @@
  "low": [
   "forty",
   "things",
-  "salt",
   "sing",
   "date",
   "left",
@@ -17,7 +16,8 @@
  ],
  "high": [
   "gown",
-  "quiet"
+  "quiet",
+  "salt"
  ],
  "tag": {
   "gown": "THE SELLER",

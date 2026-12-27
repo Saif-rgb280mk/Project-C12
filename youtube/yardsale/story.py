@@ -22,7 +22,7 @@ PARTS = {
  ('light', 'n', 'She gave me the box. It weighed nothing.', .20, [(18, 0)], {'say': .96}),
  ('tags', 'n', "Mom wasn't in it. Just old tags. Dozens of them.", .25, [(19, 0)], {'paper': [.6, 1.6], 'say': .98}),
  ('hand', 'n', "And every one was in Mom's handwriting.", .5, [(20, 0)], {'say': .90})]),
-3: dict(title='My Mom Has Been Here Before', out='TheYardSale_Part3.mp4', hush=.7, tail=1.7, punch=1, bpm=72, scream=0, hit=.35, box=dict(step=.36, slow=.15, n=13), tag={'gown': 'THE SELLER', 'quiet': 'THE SELLER'}, key="forty-one night sugar rain name salt sing never birthday bought sold", low=['forty', 'things', 'salt', 'sing', 'date', 'left', 'bought'], high=['gown', 'quiet'], lines=[
+3: dict(title='My Mom Has Been Here Before', out='TheYardSale_Part3.mp4', hush=.7, tail=1.7, punch=1, bpm=72, scream=0, hit=.35, box=dict(step=.36, slow=.15, n=13), tag={'gown': 'THE SELLER', 'quiet': 'THE SELLER'}, key="forty-one night sugar rain name salt sing never birthday bought sold", low=['forty', 'things', 'sing', 'date', 'left', 'bought'], high=['gown', 'quiet', 'salt'], lines=[
  ('forty', 'n', 'My mom sold forty-one things. All in one night.', .20, [(21, 0)], {'say': 1.0}),
  ('things', 'n', 'The taste of sugar. The smell of rain. Her own middle name.', .20, [(22, 0), (23, 1.30), (24, 2.45)], {'paper': [0, 1.3, 2.5], 'say': .98}),
  ('salt', 'n', "That's why she puts salt in her coffee.", .20, [(25, 0)], {'salt': [.5], 'say': .98}),
