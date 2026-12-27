@@ -15,3 +15,8 @@ Then check all four like every part (score, POST or FIX FIRST, title, descriptio
 - Launch order: Locks, One More Step, Red Light, Clapping, Good Boy, Lamp, Yard Sale, Echo (after Self Checkout, Two Moons, It Counts Us, Missing Tomorrow).
 - Compilation (full story + hidden clues) for a series that takes off.
 - Later series: sound rules, time loops, claustrophobia, truly hostile threats; no more kindly monsters or stay-behind sacrifices for now.
+## Scarier faces (user, 2026-12-27: "the faces or horror scenes need to be more like horror feeling")
+- Tools in stage.py: leer(p, k, kind) with kind 'terror' (pinprick eyes), 'wrong' (running black eyes), None (own eyes); faces0() resets, call it in base().
+- Done before rendering: Yard Sale seller, One More Step (Theo in frame 1, Grandpa on the stairs), Clapping audience, Echo mouth.
+- Yard Sale Part 1: re-render shot 4 after it finishes (it started with the old face).
+- Go back to the sent series too: Locks Part 3 last shot (Mrs. Finch's sleeping smile), Locks Part 4, Red Light during its re-cut, Good Boy's man. Only scary moments, keep the touching ones soft.

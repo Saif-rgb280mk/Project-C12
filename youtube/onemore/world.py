@@ -97,7 +97,7 @@ def nell(x, y, f_=0, z=0): put(NE, x, y, f_, z)
 # ================= PART 1
 def a0(u, t):
     stairs(13); hallway(1.15, 1.5); i = 3.4-min(2.2, u*1.5); k = int(i); y, z = on(k); fr = i-k; y2, z2 = on(k-1) if k else (-.14, 0); f_ = E(.35, 1, 1-fr); nell(-.26, y+(y2-y)*(1-fr), 0, z+(z2-z)*f_); walk(NE, u*.95); NE['root'].location.z = z+(z2-z)*f_; look(NE, .10); smile(NE, -1); hold(NE, 'L', .2, .25, -.3)
-    if u < 1.15: y, z = on(12); put(TH, .40, y+.05, 0, z-.30); light(K4, (.3, 1.6, 4.0), (.40, y, z+.4), 34, WA, 40); [setattr(TH[q], 'rotation_euler', (-.5, 0, 0)) for q in 'RL']; look(TH, .22)
+    if u < 1.15: y, z = on(12); put(TH, .40, y+.05, 0, z-.30); light(K4, (.3, 1.6, 4.0), (.40, y, z+.4), 34, WA, 40); [setattr(TH[q], 'rotation_euler', (-.5, 0, 0)) for q in 'RL']; look(TH, .22); leer(TH, .85, 'wrong')
     shot((0, -2.35, 1.22), (0, -1.75, 1.20), (0, 2.0, 1.62), (0, 1.8, 1.50), E(0, 2.6, u), 22, t, .002)
 def a1(u, t): stairs(14); hallway(.8, .55, 1.1); k = E(.50, .68, u); y, z = on(1); nell(-.02, y-.15-.62*k, 0, z*(1-k)+.0*k-(.14*k)); NE['root'].rotation_euler = (1.05*k, 0, 0); hold(NE, 'R', 1.5*k+.2, .2, -.2); hold(NE, 'L', 1.5*k+.2, .2, -.2); look(NE, -.75*k); eyes(NE, 1.12, 1.15); light(K4, (.5, -2.6, 1.0), (0, -.5, .7), 26, WA, 60); shot((0, -2.35, 1.22), (0, -2.05, .80), (0, 2.0, 1.62), (0, 1.0, .72), E(.35, .9, u), 22, t, .002+.03*max(0, 1-abs(u-.68)/.12))
 def a2(u, t): dine(); put(DA, 300, 1.36, 0, -.10); smile(DA, 1); NWS.location = (300, .92, 1.20-.10*E(.6, 1.1, u)); NWS.rotation_euler = (-.12, 0, 0); look(DA, .12*(1-E(.7, 1.1, u)), 0, 0); [setattr(HX[q], 'location', (300+.29*(1 if q else -1), .90, 1.20-.10*E(.6, 1.1, u))) or setattr(HX[q], 'rotation_euler', (-1.2, 0, 0)) for q in (0, 1)]; hold(DA, 'R', .9, -.1, -.5); hold(DA, 'L', .9, -.1, -.5); shot((300.1, -.95, 1.42), (300.05, -.62, 1.40), (300, 1.2, 1.22), (300, 1.2, 1.28), E(0, 2.0, u), 28, t, .003)
@@ -129,7 +129,7 @@ def fixed(k=0): return ((0, -2.35, 1.22), (0, -2.05, 1.18), (0, 2.0, 1.62), (0, 
 def b16(u, t): stairs(14); hallway(.45, .35, 1.0); sitN(u); torch((-.42, -1.15, .75), (0, 2.6, 2.0), 26, 34); TCH.location = (-.36, -.86, .58); TCH.rotation_euler = (-.3, 0, PI); shot((.55, -2.75, 1.30), (.18, -2.15, 1.12), (-.15, 1.2, 1.15), (-.02, 1.6, 1.32), E(0, 2.6, u), 22, t, .003)
 def gpstep(u, t0, dt, top): i = max(0, (u-t0)/dt); k = int(i); f_ = E(0, .45, i-k); a, b = top-k, top-k-1; pos = lambda j: on(j) if j >= 0 else (-.20-.27*(-1-j), 0); y0, z0 = pos(a); y1, z1 = pos(b); return y0+(y1-y0)*f_, z0+(z1-z0)*f_, k
 def gp(u, t, y, z): put(GP, .05, y, 0, z); eyes(GP, 1.05, .30); look(GP, .06, .05*math.sin(t*1.5)); a = .28*math.sin(t*4.5); GP['R'].rotation_euler = (.3*a, -.10, 0); hold(GP, 'L', .55, .10, -.45); STK.location = (.05+.30, y-.30, z-.02); STK.rotation_euler = (.06*math.sin(t*4.5), 0, 0)
-def b17(u, t): stairs(14); hallway(.55, .9, 1.0); y, z, k = gpstep(u, -.4, .70, 11); gp(u, t, y, z); shot((.0, -1.2, 1.25), (0, .15, 1.45), (0, 3.2, 2.35), (0, 2.4, 2.02), E(0, 3.0, u), 27, t, .003)
+def b17(u, t): stairs(14); hallway(.55, .9, 1.0); y, z, k = gpstep(u, -.4, .70, 11); gp(u, t, y, z); leer(GP, 0, 'wrong'); shot((.0, -1.2, 1.25), (0, .15, 1.45), (0, 3.2, 2.35), (0, 2.4, 2.02), E(0, 3.0, u), 27, t, .003)
 def b18(u, t): stairs(14); hallway(1.2, .4, 1.0); foot(SLP, u, (-.5, 1.0, 2.0), 4); STK.location = (.22, SLP.location.y-.20, max(0, SLP.location.z-.02)); light(K4, (.7, -1.2, .8), (0, .2, .2), 22, (1, .80, .55), 60); shot((.62, -1.02, .62), (.55, -.86, .34), (0, .52, .44), (0, .10, .16), E(.1, 2.6, u), 27, t, .002)
 SLP = hid(empty(FAR)); box((.17, .33, .10), (0, -.06, .05), slp, SLP, .045); box((.12, .12, .22), (0, .06, .18), hsG if False else mat('hskg', SKG, .55), SLP, .04); box((.24, .28, .60), (0, .05, .60), rb, SLP, .05)
 def b19(u, t):
@@ -182,7 +182,7 @@ def d41(u, t): last(u, t, u > 1.32, E(0, 6.5, u))
 def d42(u, t): last(u, t, u < 2.35, E(-3.8, 2.7, u))
 def base(f):
     def g(u, t):
-        s.world = W1; WG.location = (0, yT+2.40, zT+.010); DR.rotation_euler = (0, 0, 0); GAP.location = (0, -.03, .009)
+        faces0(); s.world = W1; WG.location = (0, yT+2.40, zT+.010); DR.rotation_euler = (0, 0, 0); GAP.location = (0, -.03, .009)
         for o in S['hide']: o.scale = (1, 1, 1); o.rotation_euler = (0, 0, 0)
         fogk(1); f(u, t); b = max(.05, 1-max(0, 1-abs(t % 3.1-1.6)/.11)); [setattr(e, 'scale', (e.scale[0], e.scale[1], e.scale[2]*b)) for p in (NE, MO, DA, TH) for e in p['eyes']]; bpy.context.view_layer.update()
     return g

@@ -60,6 +60,14 @@ def wrong(p, k=1): _face(p, 'wrong'); grin(p, k)      # hollow eyes that run, an
 def noface():
     for (n, k), g in _F.items(): g.location = FAR
     for p in S['people']: eyes(p, 1, 1)
+_LR = {}
+def leer(p, k=1, kind='terror'):      # a grin that does not reach the eyes: pinprick pupils ('terror') or running black holes ('wrong'); kind None keeps his own eyes
+    _LR[p['root'].name] = p
+    if kind: _face(p, kind)
+    if k > .02: grin(p, k)
+def faces0():      # everybody who leered gets the ordinary face back; call it before each frame
+    nogape(); [setattr(g, 'location', FAR) for g in _F.values()]
+    for p in _LR.values(): eyes(p, 1, 1); smile(p, 1)
 def smile(p, s): p['mouth'].scale = (1, 1, s); p['mouth'].location = (0, 0, .135*(1-s))                     # negative turns the smile upside down
 def run(p, t, ph=0): a = math.sin(t*13+ph); p['R'].rotation_euler = (1.1*a, -.1, 0); p['L'].rotation_euler = (-1.1*a, .1, 0); p['eR'].rotation_euler = p['eL'].rotation_euler = (-.9, 0, 0); p['root'].location.z = .10*abs(a); p['root'].rotation_euler.x = -.14
 def walk(p, t, ph=0): a = math.sin(t*7+ph); p['R'].rotation_euler = (.5*a, -.08, 0); p['L'].rotation_euler = (-.5*a, .08, 0); p['root'].location.z = .035*abs(a); p['root'].rotation_euler.y = .03*a
