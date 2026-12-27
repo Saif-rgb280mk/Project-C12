@@ -188,7 +188,15 @@ HB = fist(hs, mat('hood', (.10, .42, .16)))
 def d40(u, t): bath(1.0); put(MO, 100, .45, .1, 0); k = E(1.0, 1.9, u); smile(MO, 1-1.45*k); look(MO, .16*k, .05, .10-.25*k); eyes(MO, 1.03, 1.0); GL.location = (100.30, -.10, 1.02); SHF.location = (100, -.10, 1.02); shot((99.86, -1.08, 1.32), (99.93, -.86, 1.30), (100.02, .4, 1.24), (100.03, .4, 1.25), E(0, 2.8, u), 32, t, .002)
 def last(u, t, onk, k): s.world = W1; outs(560, .62, (.50, .62, .90)); fogk(1.5); LW.location = (560, -.04, 4.35) if onk else FAR; onk and light(K1, (560, -.35, 4.4), (560, -4, .5), 260, (1, .66, .26), 150); shot((560, -12.5, 1.9), (560, -10.4, 2.05), (560, 2, 2.6), (560, 2, 3.0), k, 25, t, .001)
 def d41(u, t): last(u, t, u > 1.32, E(0, 6.5, u))
-def d42(u, t): last(u, t, u < 2.35, E(-3.8, 2.7, u))
+NW = hid(empty(FAR)); nwt = mat('nwt', (.62, .60, .55), .6); [box((.09, .14, 1.62), (q*.62, 0, 0), nwt, NW, .012) for q in (-1, 1)]; [box((1.40, .16, .09), (0, 0, q*.80), nwt, NW, .012) for q in (-1, 1)]
+NWC = hid(empty(FAR)); box((1.38, .02, 1.80), (0, 0, 0), mat('nwc', (1, .62, .26), emit=1.0, fog=False), NWC); NWD = hid(empty(FAR)); box((1.38, .02, 1.80), (0, 0, 0), mat('nwd', (.006, .008, .012), 1), NWD)
+NEL = [o for o in NE['root'].children if o.type == 'MESH' and abs(abs(o.location.x)-.115) < .01 and o.location.z < .5]
+def d42(u, t):      # close to the window that should not be there; the light goes out, and she looks like the others now
+    s.world = W1; outs(560, .62, (.50, .62, .90)); fogk(1.5); on = u < 2.35; z = 4.6; NW.location = (560, 0, z); (NWC if on else NWD).location = (560, .66, z)
+    put(NE, 560, .30, 0, z-1.34); [setattr(o, 'scale', (.001,)*3) for o in NEL]; [setattr(NE[q], 'rotation_euler', (-1.25, 0, 0)) or setattr(NE['e'+q], 'rotation_euler', (-1.05, 0, 0)) for q in 'RL']; look(NE, .05, 0, .05*math.sin(t*1.3)); eyes(NE, 1.1, 1.15)
+    if on: light(K1, (560.9, -1.6, z+.9), (560, .3, z), 60, (1, .72, .42), 60)
+    else: leer(NE, .02, 'wrong'); light(K1, (559.2, -1.8, z+.7), (560, .3, z), 0 if u < 2.62 else 34, (.62, .78, 1), 50)
+    shot((560.02, -5.0, z-.45), (560.0, -2.25, z), (560, .2, z-.05), (560, .2, z), E(0, 2.9, u), 25, t, .003)
 def base(f):
     def g(u, t):
         faces0(); NAME14.location.z = NZ14; s.world = W1; WG.location = (0, yT+2.40, zT+.010); DR.rotation_euler = (0, 0, 0); GAP.location = (0, -.03, .009)
