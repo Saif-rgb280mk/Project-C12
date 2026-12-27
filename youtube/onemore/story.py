@@ -14,7 +14,7 @@ PARTS = {
  ('wet', 'n', 'And the little one was still wet.', .20, [(6, 0)], {'drip': [1.5], 'say': .96}),
  ('word', 'n', 'So I went back to the new step. Somebody had scratched a word in it.', .75, [(7, 0), (8, 2.0)], {'creak': [.2], 'say': .98}),
  ('theo', 'n', 'It said Theo.', .55, [(9, 0)], {'scare': [.42], 'say': .86}),
- ('dont', 'n', "I don't know a Theo.", .5, [(10, 0)], {'say': .90})]),
+ ('dont', 'n', "Nobody here is named Theo.", .5, [(10, 0)], {'say': .90})]),
 2: dict(title='There Is a Bedroom in My House Nobody Remembers', out='OneMoreStep_Part2.mp4', hush=.9, tail=2.5, punch=1, bpm=76, scream=0, hit=.5, box=dict(tune=DOWN, step=.40, v=80, slow=.1), tag={'dad': 'DAD', 'gcount': 'GRANDPA'}, key="nobody storage chart sunday theo handwriting stairs counting more", low=['door', 'chart', 'mine', 'watch', 'gdown', 'more'], high=['dad', 'note', 'gcount'], lines=[
  ('door', 'n', "There's a door in my hallway that nobody opens.", .15, [(11, 0)], {'say': 1.0}),
  ('dad', 'y', "It's just storage, Nell.", .15, [(12, 0)], {'creak': [.2], 'say': .98}),
