@@ -4,7 +4,7 @@ Rules: 1 thirteen steps in the first shot of the series, fourteen until the end 
 CAST = {'n': 'Nell', 'y': 'Dad', 'k': 'Grandpa', 'g': 'Theo', 'r': 'Mom'}
 DOWN = [86, 84, 82, 81, 79, 77, 76, 74, 72, 70, 69, 67, 65]; UP = DOWN[::-1]
 PARTS = {
-1: dict(title='Our Stairs Had 13 Steps Yesterday', out='OneMoreStep_Part1.mp4', hush=.8, tail=.75, punch=1, bpm=84, scream=0, hit=.45, box=dict(tune=DOWN, step=.34, v=88, slow=.1), tag={'dad': 'DAD'}, key="thirteen fourteen fell toothbrushes five four wet scratched theo", low=['steps', 'fell', 'brushes', 'wet', 'dont'], high=['dad', 'count', 'five', 'word', 'theo'], lines=[
+1: dict(title='Our Stairs Had 13 Steps Yesterday', out='OneMoreStep_Part1.mp4', hush=.8, tail=.75, punch=1, bpm=84, scream=0, hit=.45, box=dict(tune=DOWN, step=.34, v=88, slow=.1), tag={'dad': 'DAD'}, key="thirteen fourteen fell toothbrushes five four wet scratched theo", low=['steps', 'brushes', 'wet', 'dont'], high=['fell', 'dad', 'count', 'five', 'word', 'theo'], lines=[
  ('steps', 'n', 'Our stairs had thirteen steps yesterday.', .20, [(0, 0)], {'say': 1.0}),
  ('fell', 'n', 'Today I fell on number fourteen.', .20, [(1, 0)], {'thud': [.62], 'say': 1.0}),
  ('dad', 'y', 'Then count them again, Nell.', .15, [(2, 0)], {'paper': [.1], 'say': 1.0}),
