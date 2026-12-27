@@ -9,13 +9,13 @@
  "low": [
   "buy",
   "mine",
+  "no",
   "sold",
   "light",
   "hand"
  ],
  "high": [
   "offer",
-  "no",
   "tags"
  ],
  "tag": {
@@ -27,7 +27,7 @@
   "room",
   "birthday",
   "red",
-  "light",
+  "nothing",
   "tags",
   "dozens",
   "handwriting"
@@ -71,7 +71,7 @@
   [
    "light",
    "n",
-   "She gave me the box. It was much too light."
+   "She gave me the box. It weighed nothing."
   ],
   [
    "tags",
@@ -81,7 +81,7 @@
   [
    "hand",
    "n",
-   "And every one was in her handwriting."
+   "And every one was in Mom's handwriting."
   ]
  ],
  "starts": [
@@ -91,7 +91,7 @@
   8.15,
   10.27,
   14.96,
-  17.54,
-  20.95
+  17.48,
+  20.89
  ]
 }

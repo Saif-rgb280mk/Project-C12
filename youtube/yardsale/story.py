@@ -13,15 +13,15 @@ PARTS = {
  ('back', 'n', 'So I ran back to buy everything.', .20, [(8, 0)], {'bell': [.3, 1.0], 'say': 1.02}),
  ('box', 'n', 'And on the very last table, there was a box.', .75, [(9, 0)], {'say': .92}),
  ('said', 'n', 'It said Mom.', .5, [(10, 0)], {'scare': [1.30], 'paper': [.0], 'knock': [1.62, 2.05, 2.25], 'say': .84})]),
-2: dict(title='What Would You Pay for Your Mom', out='TheYardSale_Part2.mp4', hush=.7, tail=1.2, punch=1, bpm=78, scream=0, hit=.40, day=1, box=dict(step=.34, slow=.2, n=9), tag={'offer': 'THE SELLER', 'no': 'THE SELLER'}, key="mom room birthday red light tags dozens handwriting", low=['buy', 'mine', 'sold', 'light', 'hand'], high=['offer', 'no', 'tags'], lines=[
+2: dict(title='What Would You Pay for Your Mom', out='TheYardSale_Part2.mp4', hush=.7, tail=1.2, punch=1, bpm=78, scream=0, hit=.40, day=1, box=dict(step=.34, slow=.2, n=9), tag={'offer': 'THE SELLER', 'no': 'THE SELLER'}, key="mom room birthday red nothing tags dozens handwriting", low=['buy', 'mine', 'no', 'sold', 'light', 'hand'], high=['offer', 'tags'], lines=[
  ('buy', 'n', 'Somebody is about to buy my mom.', .20, [(11, 0)], {'paper': [.1], 'say': 1.0}),
  ('offer', 'v', "He's offering his whole childhood, sweetheart.", .20, [(12, 0)], {'say': 1.0}),
  ('mine', 'n', 'I offered my room. My birthday. She shook her head.', .20, [(13, 0)], {'say': 1.0}),
  ('no', 'v', "No. Something you'd miss.", .30, [(14, 0)], {'say': .96}),
  ('sold', 'n', 'So I sold her the color red.', 2.7, [(15, 0), (16, 2.15), (17, 3.40)], {'scare': [2.15], 'bell': [2.15], 'say': .90}),
- ('light', 'n', 'She gave me the box. It was much too light.', .20, [(18, 0)], {'say': .96}),
+ ('light', 'n', 'She gave me the box. It weighed nothing.', .20, [(18, 0)], {'say': .96}),
  ('tags', 'n', "Mom wasn't in it. Just old tags. Dozens of them.", .25, [(19, 0)], {'paper': [.6, 1.6], 'say': .98}),
- ('hand', 'n', 'And every one was in her handwriting.', .5, [(20, 0)], {'say': .90})]),
+ ('hand', 'n', "And every one was in Mom's handwriting.", .5, [(20, 0)], {'say': .90})]),
 3: dict(title='My Mom Has Been Here Before', out='TheYardSale_Part3.mp4', hush=.7, tail=1.7, punch=1, bpm=72, scream=0, hit=.35, box=dict(step=.36, slow=.15, n=13), tag={'gown': 'THE SELLER', 'quiet': 'THE SELLER'}, key="forty-one night sugar rain name salt sing never birthday bought sold", low=['forty', 'things', 'salt', 'sing', 'date', 'left', 'bought'], high=['gown', 'quiet'], lines=[
  ('forty', 'n', 'My mom sold forty-one things. All in one night.', .20, [(21, 0)], {'say': 1.0}),
  ('things', 'n', 'The taste of sugar. The smell of rain. Her own middle name.', .20, [(22, 0), (23, 1.30), (24, 2.45)], {'paper': [0, 1.3, 2.5], 'say': .98}),
