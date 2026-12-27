@@ -5,7 +5,7 @@ CAST = {'n': 'Wren', 'k': 'Tobias', 'q': 'The mother on the radio'}
 SHANTY = [(0, 62, 2), (2, 65, 1), (3, 69, 2), (5, 67, 1), (6, 65, 2), (8, 64, 1), (9, 62, 3), (12, 60, 2), (14, 64, 1), (15, 67, 2), (17, 65, 1), (18, 64, 2), (20, 61, 1), (21, 62, 3)]
 BX = lambda step=.27, v=74, slow=.12, **k: dict(mel=SHANTY, step=step, v=v, slow=slow, len=26, prog=23, **k)
 PARTS = {
-1: dict(title='This Lighthouse Has Never Saved a Single Ship', out='TheLamp_Part1.mp4', hush=.75, tail=1.9, punch=1, bpm=80, scream=0, hit=.38, sea=1.0, pulse=[5.45, .1, 99, .26], box=BX(), tag={'rule': 'TOBIAS', 'dont': 'TOBIAS'}, key="never ship hundred fed boat waving out island swallowed", low=['ship', 'log', 'wave', 'out', 'gulp'], high=['rule', 'fed', 'dont'], lines=[
+1: dict(title='This Lighthouse Has Never Saved a Single Ship', out='TheLamp_Part1.mp4', hush=.75, tail=1.9, punch=1, bpm=80, scream=0, hit=.38, sea=1.0, pulse=[5.45, .1, 99, .26], box=BX(), tag={'rule': 'TOBIAS', 'dont': 'TOBIAS'}, key="never ship hundred fed boat waving out island swallowed", low=['ship', 'log', 'wave', 'gulp'], high=['rule', 'fed', 'dont', 'out'], lines=[
  ('ship', 'n', 'This lighthouse has never saved a single ship.', .20, [(0, 0)], {'say': 1.0}),
  ('rule', 'k', 'One rule. Never let it go out.', .20, [(1, 0)], {'say': 1.0}),
  ('log', 'n', 'The logbook had nine hundred ships. Every one that saw our light.', .20, [(2, 0)], {'paper': [.1, 1.4], 'say': 1.02}),

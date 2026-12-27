@@ -10,13 +10,13 @@
   "ship",
   "log",
   "wave",
-  "out",
   "gulp"
  ],
  "high": [
   "rule",
   "fed",
-  "dont"
+  "dont",
+  "out"
  ],
  "tag": {
   "rule": "TOBIAS",
