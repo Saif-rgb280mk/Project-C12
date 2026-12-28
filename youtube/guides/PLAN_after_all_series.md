@@ -23,3 +23,4 @@ Then check all four like every part (score, POST or FIX FIRST, title, descriptio
 ## Locks: black corner squares (found 2026-12-27)
 - Window and door frames had two boxes in exactly the same plane: small black squares at the corners. Fixed in locks/world.py; re-render the affected shots of all 4 Locks parts FIRST, before the Red Light re-cut (posting starts Dec 30).
 - 2026-12-28: `$S/locksfix.sh` runs by itself after "DONE clapping 4" and re-renders the Locks shots (log: `$S/locksfix.log`, one "FIXED n" per part). If it is not running and FIXED 4 is missing, start it again. Then check and send all four Locks parts again.
+- 2026-12-28: Red Light re-cut is written (story.py, world.py: early sign, sign line at second 3-8 of Part 3, hard cut in Part 2, Part 4 ends on the opening picture of Part 1, scared faces). `$S/rlfix.sh` renders it by itself after the Locks shots (log `$S/rlfix.log`, "FIXED n"). Then check and send all four parts again.
