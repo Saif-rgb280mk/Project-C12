@@ -22,3 +22,4 @@ Then check all four like every part (score, POST or FIX FIRST, title, descriptio
 - Go back to the sent series too: Locks Part 3 last shot (Mrs. Finch's sleeping smile), Locks Part 4, Red Light during its re-cut, Good Boy's man. Only scary moments, keep the touching ones soft.
 ## Locks: black corner squares (found 2026-12-27)
 - Window and door frames had two boxes in exactly the same plane: small black squares at the corners. Fixed in locks/world.py; re-render the affected shots of all 4 Locks parts FIRST, before the Red Light re-cut (posting starts Dec 30).
+- 2026-12-28: `$S/locksfix.sh` runs by itself after "DONE clapping 4" and re-renders the Locks shots (log: `$S/locksfix.log`, one "FIXED n" per part). If it is not running and FIXED 4 is missing, start it again. Then check and send all four Locks parts again.
