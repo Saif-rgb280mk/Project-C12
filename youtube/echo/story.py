@@ -5,7 +5,7 @@ CAST = {'n': 'Tavi', 'e': 'The echo', 's': 'Nico', 'a': 'Grandma Sol'}
 FL = [(0, 57, 3), (3, 60, 1), (4, 64, 4), (9, 62, 1), (10, 60, 2), (12, 59, 4), (18, 57, 2), (20, 56, 2), (22, 57, 5)]
 BX = lambda step=.36, v=62, **k: dict(mel=FL, step=step, v=v, slow=.10, len=30, prog=73, **k)
 PARTS = {
-1: dict(title='In My Valley the Echo Comes First', out='OurEcho_Part1.mp4', hush=.55, tail=1.5, punch=1, bpm=80, scream=0, hit=.28, wind=.9, box=BX(), tag={'hi1': 'THE ECHO', 'hi2': 'TAVI', 'warn': 'THE ECHO'}, key="hello echo first rule scream thirty waiting own nico bells brother", low=['hi1', 'hi2', 'rule', 'wait', 'bells'], high=['warn'], lines=[
+1: dict(title='In My Valley the Echo Comes First', out='OurEcho_Part1.mp4', hush=.55, tail=1.5, punch=1, bpm=80, scream=0, hit=.28, wind=.9, box=BX(), tag={'hi1': 'THE ECHO', 'hi2': 'TAVI', 'warn': 'THE ECHO'}, key="hello echo first rule scream thirty waiting own nico bells brother", low=['hi1', 'hi2', 'rule', 'wait', 'bells'], high=['warn'], at={'again': 1430}, lines=[
  ('hi1', 'e', 'Hello!', -.35, [(0, 0)], {'say': .95}),
  ('hi2', 'n', 'Hello!', .30, [], {'say': 1.0}),
  ('first', 'n', 'In my valley, the echo comes first.', .15, [(1, 0)], {'say': .96}),
