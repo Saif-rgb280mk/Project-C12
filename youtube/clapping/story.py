@@ -36,7 +36,7 @@ PARTS = {
  ('doors', 'n', 'Every single front door faces us.', .35, [(24, 0)], {'claps': [ALL(d=None, g=.22, w=2.0)], 'say': .92}),
  ('show', 'n', "It was never a prayer. We're the show.", .85, [(25, 0)], {'notes': AC(1.6, 45, 52, 57, 60, d=2.0), 'say': .90}),
  ('breath', 'n', 'And then, the row behind us breathed.', .5, [(26, 0)], {'scare': [.0], 'gulp': [1.9], 'say': .86})]),
-4: dict(title='The Day Nobody Clapped', out='NeverStopClapping_Part4.mp4', hush=.95, tail=1.0, punch=1, bpm=80, scream=0, hit=.55, wind=.7, dry=1, box=Q, tag={'encore': 'BEHIND THE HILL'}, key="six down ends ending bow all one clap stood curtain over encore", low=['six', 'ends', 'bow', 'all', 'stood', 'came', 'over'], high=['clap', 'encore'], lines=[
+4: dict(title='The Day Nobody Clapped', out='NeverStopClapping_Part4.mp4', hush=.95, tail=1.7, punch=1, bpm=80, scream=0, hit=.55, wind=.7, dry=1, box=Q, tag={'encore': 'BEHIND THE HILL'}, key="six down ends ending bow all one clap stood curtain over encore", low=['six', 'ends', 'bow', 'all', 'stood', 'came', 'over'], high=['clap', 'encore'], lines=[
  ('six', 'n', "Six o'clock. And I told everyone, keep your hands down.", .20, [(27, 0)], {'say': .98}),
  ('ends', 'n', "A show can't let you go until it ends. And ours never had an ending.", .25, [(28, 0), (29, .55)], {'say': .98}),
  ('bow', 'n', 'So I took a bow.', .45, [(30, 0)], {'say': .88}),

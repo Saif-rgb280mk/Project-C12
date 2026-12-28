@@ -193,7 +193,9 @@ def d34(u, t):
 CAMN = lambda k: ((0, -25+2.0*k, 8.0), (0, 17, 6.3+.3*k))
 def night(t, e=1): s.world = W2; light(RM, (50, -60, 60), (0, 16, 3), 34000*e, (.42, .55, 1), 60)
 def d35(u, t): night(t); WE.default_value = 0; k = u/3.6; p, q = CAMN(k); shot(p, p, q, q, 1, 40, t, .001); fogk(.05)
-def d36(u, t): w = u > .80; p, q = CAMN(1+.12*u); (night(t) if not w else (setattr(s, 'world', W1), sun6(1.25, 0, 14))); WE.default_value = 0 if u < .04 else 2.0; shot(p, p, q, q, 1, 40, t, .002); fogk(.05 if not w else .6)
+def d36(u, t):
+    w = u > .80; p, q = CAMN(1+.12*u); (night(t) if not w else (setattr(s, 'world', W1), sun6(1.25, 0, 14))); WE.default_value = 0 if u < .04 else 2.0; shot(p, p, q, q, 1, 40, t, .002); fogk(.05 if not w else .6)
+    if w: stares(u-1.35, t, .9*E(1.35, 1.8, u), 'terror', 1); (shot(p, p, q, q, 1, 40, t, .002) if u < 1.35 else (sun6(.30, 0, 14), light(K1, (-2.2, -3.4, .5), (0, -.6, 1.3), 62, WA, 70)))      # the show starts again, and they are all in their places
 def base(f):
     def g(u, t):
         faces0(); s.world = W1; BL.rotation_euler = (0, 0, 0); MDB.scale = (92, 34, 38); fogk(1); [setattr(h, 'rotation_euler', (0, 0, 0)) for h in _UP.values()]
