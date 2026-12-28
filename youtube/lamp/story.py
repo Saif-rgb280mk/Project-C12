@@ -41,5 +41,5 @@ PARTS = {
  ('follow', 'n', 'And it did what everything does. It followed the light.', .30, [(31, 0), (32, 1.6)], {'notes': [(1.6, 38, 60, 1.6), (2.7, 45, 60, 1.6), (3.8, 50, 60, 2.4)], 'splash': [1.7, 2.6], 'say': .94}),
  ('swim', 'n', "That was nine days ago. It's still swimming.", .25, [(33, 0), (34, 1.6)], {'say': 1.0}),
  ('away', 'n', "So if you see a light out at sea, and it's moving away from you.", .45, [(35, 0)], {'say': .94}),
- ('go', 'n', 'Let it go.', .5, [], {'notes': [(.1, 50, 48, 2.4), (.1, 57, 48, 2.4), (.1, 65, 48, 2.4)], 'say': .84})]),
+ ('go', 'n', 'Let it go.', .5, [], {'notes': [(.1, 50, 48, 2.4), (.1, 57, 48, 2.4), (.1, 65, 48, 2.4), (1.85, 26, 95, 2.0), (1.85, 27, 90, 2.0), (1.85, 33, 80, 2.0)], 'splash': [1.62], 'grind': [1.55], 'say': .84})]),
 }
