@@ -1,0 +1,40 @@
+{
+  "title": "After Hours (Part 3)",
+  "world": "school",
+  "music": "horror2",
+  "out": "AfterHours_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "It was knocking with my knock. The one only my friends know."
+    },
+    {
+      "beat": "speaker",
+      "text": "Then the speaker on the wall crackled again."
+    },
+    {
+      "beat": "wait",
+      "text": "So I waited. Four hours. The knocking never stopped."
+    },
+    {
+      "beat": "seven",
+      "text": "At seven, the doors opened. Teachers. Students. Everyone normal."
+    },
+    {
+      "beat": "friend",
+      "text": "My best friend walked up to me, and looked really confused."
+    },
+    {
+      "beat": "end",
+      "text": "How did you get out first? You were right behind me. Comment your theory."
+    }
+  ],
+  "voices": [
+    {
+      "after": "speaker",
+      "text": "Attention. One student is still inside. Doors open at seven.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    }
+  ]
+}

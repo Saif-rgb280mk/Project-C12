@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Lap eight. I was one hallway away from exit zero.",
+   "start": 0.35,
+   "end": 4.196,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "check",
+   "text": "I checked everything. Posters. Doors. Lights. All normal.",
+   "start": 4.646,
+   "end": 8.899,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "walker",
+   "text": "Then the man in the suit walked past. Wearing my clothes.",
+   "start": 9.349,
+   "end": 12.516,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "face",
+   "text": "He had my face. And he whispered something.",
+   "start": 12.966,
+   "end": 15.564,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "exit",
+   "text": "I ran. The sign finally said exit. I pushed the door open.",
+   "start": 18.646,
+   "end": 23.252,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "outside",
+   "text": "Outside, everyone on the platform turned around. They all had my face.",
+   "start": 23.702,
+   "end": 28.72,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "There were five strange things in this series. How many did you spot? Comment below.",
+   "start": 29.17,
+   "end": 34.429,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "face",
+   "text": "You're the anomaly now.",
+   "speaker": "it",
+   "start": 16.014,
+   "end": 18.196,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 36.479,
+ "voice": "hq"
+}

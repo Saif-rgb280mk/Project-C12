@@ -1,0 +1,106 @@
+{
+ "title": "What Happens If We Turn Off the Light",
+ "out": "TheLamp_Part3.mp4",
+ "cast": {
+  "n": "Wren",
+  "k": "Tobias",
+  "q": "The mother on the radio"
+ },
+ "low": [
+  "live",
+  "one",
+  "hand",
+  "radio",
+  "forty"
+ ],
+ "high": [
+  "father",
+  "night",
+  "look",
+  "mother"
+ ],
+ "tag": {
+  "father": "TOBIAS",
+  "night": "TOBIAS",
+  "look": "TOBIAS",
+  "forty": "TOBIAS",
+  "mother": "THE RADIO"
+ },
+ "key": [
+  "living",
+  "light",
+  "eats",
+  "one",
+  "hand",
+  "radio"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  0.96,
+  1.0,
+  0.86,
+  0.86,
+  0.94,
+  0.96,
+  1.0
+ ],
+ "lines": [
+  [
+   "live",
+   "n",
+   "We live on something alive. And this light is how it eats."
+  ],
+  [
+   "father",
+   "k",
+   "My father turned it off once."
+  ],
+  [
+   "night",
+   "k",
+   "One night, without a ship."
+  ],
+  [
+   "look",
+   "k",
+   "Look down. How many streets do you see?"
+  ],
+  [
+   "one",
+   "n",
+   "One."
+  ],
+  [
+   "forty",
+   "k",
+   "There were forty."
+  ],
+  [
+   "hand",
+   "n",
+   "So I took my hand off the switch."
+  ],
+  [
+   "radio",
+   "n",
+   "And then the radio came on."
+  ],
+  [
+   "mother",
+   "q",
+   "Hello, lighthouse! We can see you! We've got the kids on board!"
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.53,
+  6.21,
+  8.84,
+  11.84,
+  13.04,
+  15.71,
+  17.91,
+  19.75
+ ]
+}

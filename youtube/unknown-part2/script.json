@@ -1,0 +1,46 @@
+{
+  "title": "Unknown Number (Part 2)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "Unknown_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The unknown number texted me again, while something knocked inside my closet."
+    },
+    {
+      "beat": "block",
+      "text": "I blocked the number. Two seconds later, a new text."
+    },
+    {
+      "beat": "photo",
+      "text": "It sent a photo. Of me. Holding my phone. Right now."
+    },
+    {
+      "beat": "angle",
+      "text": "It was taken from inside the closet. Through the gap in the door."
+    },
+    {
+      "beat": "call",
+      "text": "Then my phone started ringing. Unknown number."
+    },
+    {
+      "beat": "end",
+      "text": "I answered. And I heard my own voice. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "block",
+      "text": "blocking me won't help.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    },
+    {
+      "after": "end",
+      "text": "hi. it's me. open the closet.",
+      "file": "ent_01.wav",
+      "speaker": "it"
+    }
+  ]
+}

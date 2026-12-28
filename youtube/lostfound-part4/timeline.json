@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Nobody remembers my sister. Not even Mom.",
+   "start": 0.35,
+   "end": 2.876,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "plates",
+   "text": "She set three plates. There are four of us.",
+   "start": 3.326,
+   "end": 5.495,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "room",
+   "text": "Mia's bedroom was a closet. Just coats.",
+   "start": 5.945,
+   "end": 8.029,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "bell",
+   "text": "But Ms. Bell remembered. She showed me the very first thing in that box.",
+   "start": 8.479,
+   "end": 12.528,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "coat",
+   "text": "A tiny yellow raincoat. From nineteen eighty eight. Red letter O in the collar.",
+   "start": 12.978,
+   "end": 17.282,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "spell",
+   "text": "S. I. M. O. It isn't stealing stuff. It's spelling its name.",
+   "start": 21.338,
+   "end": 24.759,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "One letter left. I leaned in to look. And the lid shut behind me.",
+   "start": 25.209,
+   "end": 29.223,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "coat",
+   "text": "Everyone claimed their things. Nobody claimed him.",
+   "speaker": "bell",
+   "start": 17.732,
+   "end": 20.888,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.273,
+ "voice": "hq"
+}

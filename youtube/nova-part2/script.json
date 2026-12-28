@@ -1,0 +1,52 @@
+{
+  "title": "NOVA (Part 2)",
+  "world": "nova",
+  "music": "horror2",
+  "out": "Nova_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I asked Nova to play back what she heard last night."
+    },
+    {
+      "beat": "play",
+      "text": "It was me, sleeping. Breathing slow."
+    },
+    {
+      "beat": "second",
+      "text": "Then a second voice. Right next to the speaker."
+    },
+    {
+      "beat": "who",
+      "text": "I asked Nova who that was."
+    },
+    {
+      "beat": "unplug",
+      "text": "So I unplugged her. The light went dark."
+    },
+    {
+      "beat": "end",
+      "text": "Then, from the dark, Nova said good night. Stay tuned for part three."
+    }
+  ],
+  "voices": [
+    {
+      "after": "second",
+      "text": "Don't wake up.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    },
+    {
+      "after": "who",
+      "text": "She asked me not to tell you.",
+      "file": "ent_01.wav",
+      "speaker": "tv"
+    },
+    {
+      "after": "end",
+      "text": "Good night. Both of you.",
+      "file": "ent_02.wav",
+      "speaker": "tv"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+ "title": "The Bell Never Rang",
+ "out": "NeverStopClapping_Part2.mp4",
+ "cast": {
+  "n": "Juno",
+  "s": "Pip",
+  "u": "The audience"
+ },
+ "low": [
+  "ten",
+  "hour",
+  "elbows",
+  "both",
+  "slip"
+ ],
+ "high": [
+  "bell",
+  "heard",
+  "relief"
+ ],
+ "key": [
+  "bell",
+  "stop",
+  "minutes",
+  "funny",
+  "hour",
+  "laughing",
+  "elbows",
+  "six",
+  "asleep",
+  "both",
+  "slipped",
+  "relieved"
+ ],
+ "say": [
+  1.02,
+  1.0,
+  0.94,
+  0.96,
+  0.98,
+  0.94,
+  0.88,
+  0.9,
+  0.84
+ ],
+ "lines": [
+  [
+   "bell",
+   "n",
+   "The bell didn't ring. So nobody can stop clapping."
+  ],
+  [
+   "ten",
+   "n",
+   "Ten minutes. People laughed, like it was funny."
+  ],
+  [
+   "hour",
+   "n",
+   "One hour. Nobody was laughing."
+  ],
+  [
+   "elbows",
+   "n",
+   "Mrs. Oke was using her elbows."
+  ],
+  [
+   "asleep",
+   "n",
+   "And my brother is six. He was falling asleep standing up."
+  ],
+  [
+   "both",
+   "n",
+   "So I put my hands around his. And I clapped for both of us."
+  ],
+  [
+   "slip",
+   "n",
+   "And then my hand slipped."
+  ],
+  [
+   "heard",
+   "n",
+   "Everybody stopped. And I heard it. Two hundred people."
+  ],
+  [
+   "relief",
+   "n",
+   "They were relieved."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.92,
+  5.45,
+  7.59,
+  10.01,
+  13.52,
+  17.28,
+  20.04,
+  23.47
+ ]
+}

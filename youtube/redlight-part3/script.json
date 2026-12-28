@@ -1,0 +1,103 @@
+{
+ "title": "Do Not Let Go of the Button",
+ "out": "LongestRedLight_Part3.mp4",
+ "cast": {
+  "n": "Cole, telling it",
+  "r": "Ruth",
+  "a": "Mrs. Ade"
+ },
+ "low": [
+  "fell",
+  "green",
+  "ran",
+  "sign"
+ ],
+ "high": [
+  "six",
+  "milk",
+  "press",
+  "red"
+ ],
+ "key": [
+  "eight",
+  "night",
+  "fell",
+  "green",
+  "milk",
+  "see",
+  "ran",
+  "red",
+  "stop",
+  "little",
+  "six"
+ ],
+ "say": [
+  1.02,
+  0.96,
+  0.86,
+  1.0,
+  1.04,
+  1.08,
+  1.06,
+  0.92,
+  1
+ ],
+ "lines": [
+  [
+   "press",
+   "n",
+   "She presses that button every eight seconds. All night."
+  ],
+  [
+   "sign",
+   "n",
+   "You know the little walking man on the sign?"
+  ],
+  [
+   "six",
+   "n",
+   "This one has six legs."
+  ],
+  [
+   "fell",
+   "n",
+   "And then she fell."
+  ],
+  [
+   "green",
+   "n",
+   "The light went green."
+  ],
+  [
+   "milk",
+   "n",
+   "The milk truck started to roll. He couldn't see what I could see."
+  ],
+  [
+   "ran",
+   "n",
+   "So I ran."
+  ],
+  [
+   "red",
+   "n",
+   "Red."
+  ],
+  [
+   "good",
+   "a",
+   "Good. Now don't stop."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.22,
+  5.75,
+  7.92,
+  9.36,
+  10.9,
+  14.16,
+  16.37,
+  17.59
+ ]
+}

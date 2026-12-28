@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Never look at the woman from floor five. I looked.",
+   "start": 0.35,
+   "end": 3.5,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "face",
+   "text": "She had no face. Just smooth skin, where her face should be.",
+   "start": 3.95,
+   "end": 8.214,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "down",
+   "text": "I pressed one. The elevator should go down. It went up.",
+   "start": 8.664,
+   "end": 12.02,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "ten",
+   "text": "Floor ten. The doors opened. The hallway was red, and empty.",
+   "start": 12.47,
+   "end": 17.43,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "doors",
+   "text": "No people. No sound. And every door in the hallway was open.",
+   "start": 17.88,
+   "end": 22.041,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Behind me, the woman whispered. Part three is the last one.",
+   "start": 22.491,
+   "end": 26.301,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "Wrong floor.",
+   "speaker": "her",
+   "start": 26.751,
+   "end": 28.59,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.64,
+ "voice": "hq"
+}

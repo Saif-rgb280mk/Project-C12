@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Locker two one seven was full of old school stuff.",
+   "start": 0.35,
+   "end": 3.709,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "bag",
+   "text": "A backpack. A notebook. And a yearbook, from nineteen ninety nine.",
+   "start": 4.159,
+   "end": 8.535,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "photo",
+   "text": "On page thirteen was the new kid. Same face. Same shirt.",
+   "start": 8.985,
+   "end": 12.708,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "missing",
+   "text": "Under his photo, just one word. Missing.",
+   "start": 13.158,
+   "end": 16.729,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "friday",
+   "text": "But that wasn't the strangest part. He went missing on a Friday. This Friday's date.",
+   "start": 17.179,
+   "end": 22.003,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then the hallway lights went out. Part three is the last one.",
+   "start": 22.453,
+   "end": 26.596,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "You found it.",
+   "speaker": "kid",
+   "start": 27.046,
+   "end": 28.099,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.149,
+ "voice": "hq"
+}

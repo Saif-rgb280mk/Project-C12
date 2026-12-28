@@ -1,0 +1,40 @@
+{
+  "title": "The Hidden Room (Part 3)",
+  "world": "hidden",
+  "music": "horror2",
+  "out": "HiddenRoom_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The notebook in the hidden room was in my handwriting."
+    },
+    {
+      "beat": "read",
+      "text": "It was a diary. Every page, a day of my life. Even days that haven't happened."
+    },
+    {
+      "beat": "tomorrow",
+      "text": "Tomorrow's page said. I find the room. I read this. I close the door."
+    },
+    {
+      "beat": "choice",
+      "text": "So I did the opposite. I took the notebook, and nailed the door shut."
+    },
+    {
+      "beat": "blank",
+      "text": "In the morning, every page in the notebook was blank."
+    },
+    {
+      "beat": "end",
+      "text": "And behind my closet, I could hear someone writing. Fast. What's in there? Comment your theory."
+    }
+  ],
+  "voices": [
+    {
+      "after": "choice",
+      "text": "That's what you always do.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+"""The missing poster, as a picture.  python3 poster.py PORTRAIT.jpg  -> poster/poster.jpg"""
+import sys; from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops; from pathlib import Path; H = Path(__file__).resolve().parent
+F = lambda s, w='Black': ImageFont.truetype(f'/usr/share/fonts/opentype/inter/InterDisplay-{w}.otf', s); im = Image.new('RGB', (900, 1280), (232, 224, 204)); d = ImageDraw.Draw(im)
+d.rectangle((0, 0, 900, 190), fill=(176, 24, 20)); d.text((450, 98), 'MISSING', font=F(176), anchor='mm', fill=(245, 238, 222)); p = Image.open(sys.argv[1]).convert('RGB'); s = min(p.size); p = p.crop(((p.width-s)//2, (p.height-s)//2, (p.width+s)//2, (p.height+s)//2)).resize((680, 680), Image.LANCZOS); im.paste(p, (110, 225)); d.rectangle((110, 225, 790, 905), outline=(40, 34, 30), width=5)
+d.text((450, 968), 'LAST SEEN', font=F(62), anchor='mm', fill=(40, 34, 30)); d.text((450, 1062), 'TOMORROW', font=F(118), anchor='mm', fill=(176, 24, 20)); d.text((450, 1158), 'RED HOODIE. AGE 10.', font=F(46), anchor='mm', fill=(40, 34, 30)); d.text((450, 1226), 'CALL MOM 555-0142', font=F(54), anchor='mm', fill=(40, 34, 30))
+n = Image.effect_noise(im.size, 34).convert('L').filter(ImageFilter.GaussianBlur(1.4)); im = ImageChops.multiply(im, Image.merge('RGB', [n.point(lambda v: min(255, 190+v//3))]*3)); im.save(H/'poster.jpg', quality=92)

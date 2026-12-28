@@ -1,0 +1,103 @@
+{
+ "title": "bro who is buying a shovel at 3am",
+ "out": "SelfCheckout_Part1.mp4",
+ "cast": {
+  "n": "boy",
+  "c": "teacher",
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
+ },
+ "low": [
+  "alone",
+  "paper"
+ ],
+ "lines": [
+  [
+   "hook",
+   "n",
+   "It's three A.M. The store is closed. So who is using self checkout?"
+  ],
+  [
+   "alone",
+   "n",
+   "I'm Sam. I work here at night, all alone."
+  ],
+  [
+   "shovel",
+   "c",
+   "One shovel."
+  ],
+  [
+   "tape",
+   "c",
+   "One roll of tape."
+  ],
+  [
+   "nobody",
+   "n",
+   "There's nobody there. But the bags are filling up by themselves!"
+  ],
+  [
+   "call",
+   "n",
+   "So I called my boss."
+  ],
+  [
+   "rule",
+   "b",
+   "Sam, get out of there! If it scans you, it keeps you!"
+  ],
+  [
+   "tag",
+   "c",
+   "One name tag."
+  ],
+  [
+   "gone",
+   "n",
+   "Wait. That's MY name tag."
+  ],
+  [
+   "paper",
+   "n",
+   "Then the receipt printed. One item left. And it's me."
+  ],
+  [
+   "dark",
+   "n",
+   "The lights went out. And something stood up behind the register."
+  ],
+  [
+   "found",
+   "m",
+   "You are the last item."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for part two!"
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.27,
+  5.57,
+  6.63,
+  7.98,
+  11.27,
+  12.77,
+  16.11,
+  17.45,
+  19.23,
+  22.09,
+  25.31,
+  29.15
+ ],
+ "card": {
+  "from": 28.9,
+  "press": 1.15,
+  "big": "FOR PART 2",
+  "like": "LIKE if you'd run"
+ }
+}

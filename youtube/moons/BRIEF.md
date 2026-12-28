@@ -1,0 +1,11 @@
+# TWO MOONS: the owner's brief (do after Self Checkout is completely finished)
+Recreate and professionally improve the four-part series; keep the premise, original titles, descriptions and pinned comments as the starting point. One continuous story, 25-40 s each, 9:16, cinematic psychological horror.
+1. *there were two moons and then they blinked*: two moons, then they blink. Set the rules of the horror. "if you ever see two, don't look up." / "be honest, would you have looked up? 🌕"
+2. *my dad has not blinked since he got back*: dad returns, stands outside smiling at the sky, never blinks. Protective glasses matter. "he just stands outside smiling at the sky." / "your dad says take the glasses off. do you do it? 🕶️"
+3. *we painted eyes on and it kind of worked*: painted eyes protect, then it goes wrong; must become an important revelation about how the moons work. "paint can't blink. we forgot about that." / "how long can you go without blinking? go 👁️"
+4. *there is not supposed to be a moon tonight*: back to normal, then a genuinely unexpected twist that makes people rethink the earlier parts and connects to Part 1. "everything is normal again. probably." / "go look outside. how many moons do you see? 🌑"
+Moons: one consistent look, unnatural but believable, blink clear and disturbing, moonlight, subtle distortion, sky shots. No overuse of jump scares.
+Voice: real person, controlled, serious, slightly unsettling, natural pauses, changing intensity, no robotic or repeated sentence patterns, no screaming; delivery notes per important sentence; recommend VoiSpark settings.
+Edit: hook in the first second, new information often, close-ups, wides, slow moves in suspense, fast cuts when needed, strategic silence, every sound has a purpose, music under the voice. Captions: large, readable, synced, key words lit, no single giant words.
+Continuity: same boy, dad, clothes, places, moons, rules, timeline.
+Deliver per part: narration, hook, scene breakdown, exact timestamps, AI video prompt per shot, camera, characters, captions and timing, voice notes, sound and music, transitions, ending. Plus title, description, pinned comment, thumbnail, continuity guide. Real videos if possible.

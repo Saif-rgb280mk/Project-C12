@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Behind the staff only door, there were hundreds of mannequins.",
+   "start": 0.35,
+   "end": 3.957,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "tags",
+   "text": "Every one had a name tag. Real names.",
+   "start": 4.407,
+   "end": 7.679,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "posters",
+   "text": "The same names from the missing posters at the entrance.",
+   "start": 8.129,
+   "end": 10.751,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "leo",
+   "text": "And at the end of the row was Leo. Standing perfectly still.",
+   "start": 11.201,
+   "end": 14.811,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "arm",
+   "text": "His arm was turning smooth. And white. Like plastic.",
+   "start": 15.261,
+   "end": 19.529,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "lights",
+   "text": "Then the power went out.",
+   "start": 23.23,
+   "end": 24.473,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Battery, nine percent. Part five.",
+   "start": 24.923,
+   "end": 27.498,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "arm",
+   "text": "I can't feel my legs. Get me out of here.",
+   "speaker": "friend2",
+   "start": 19.979,
+   "end": 22.78,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 29.548,
+ "voice": "hq"
+}

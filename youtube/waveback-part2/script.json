@@ -1,0 +1,55 @@
+{
+ "title": "Wave Back (Part 2)",
+ "world": "street",
+ "music": "drive",
+ "out": "WaveBack_Part2.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I didn't wave at the empty house. So it waved at me from mine."
+  },
+  {
+   "beat": "room",
+   "text": "That's my window. That's my room. And Mom was at work."
+  },
+  {
+   "beat": "hale",
+   "text": "Mrs. Hale was already on my lawn."
+  },
+  {
+   "beat": "wave",
+   "text": "I waved. The hand went away. But then I noticed how she waves."
+  },
+  {
+   "beat": "order",
+   "text": "Fingers first. Then the wrist. Then the elbow. Like she learned it in the wrong order."
+  },
+  {
+   "beat": "count",
+   "text": "So I counted. Seven houses. One person outside each one."
+  },
+  {
+   "beat": "end",
+   "text": "Eight people waving."
+  }
+ ],
+ "voices": [
+  {
+   "after": "hale",
+   "text": "Quick, sweetie. Wave.",
+   "file": "ent_00.wav",
+   "speaker": "hale"
+  }
+ ],
+ "drops": [
+  [
+   10.3,
+   13.0
+  ],
+  [
+   27.3,
+   29.1
+  ]
+ ],
+ "bpm": 110
+}

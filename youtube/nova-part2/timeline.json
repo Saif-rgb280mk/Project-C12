@@ -1,0 +1,74 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I asked Nova to play back what she heard last night.",
+   "start": 0.35,
+   "end": 3.013,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "play",
+   "text": "It was me, sleeping. Breathing slow.",
+   "start": 3.463,
+   "end": 6.681,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "second",
+   "text": "Then a second voice. Right next to the speaker.",
+   "start": 7.131,
+   "end": 9.698,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "who",
+   "text": "I asked Nova who that was.",
+   "start": 12.548,
+   "end": 14.288,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "unplug",
+   "text": "So I unplugged her. The light went dark.",
+   "start": 17.206,
+   "end": 19.756,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then, from the dark, Nova said good night. Stay tuned for part three.",
+   "start": 20.206,
+   "end": 25.43,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "second",
+   "text": "Don't wake up.",
+   "speaker": "her",
+   "start": 10.148,
+   "end": 12.098,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "who",
+   "text": "She asked me not to tell you.",
+   "speaker": "tv",
+   "start": 14.738,
+   "end": 16.756,
+   "file": "ent_01.wav"
+  },
+  {
+   "after": "end",
+   "text": "Good night. Both of you.",
+   "speaker": "tv",
+   "start": 25.88,
+   "end": 27.772,
+   "file": "ent_02.wav"
+  }
+ ],
+ "total": 29.822,
+ "voice": "hq"
+}

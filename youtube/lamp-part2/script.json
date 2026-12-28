@@ -1,0 +1,94 @@
+{
+ "title": "The Ground Here Is Warm",
+ "out": "TheLamp_Part2.mp4",
+ "cast": {
+  "n": "Wren",
+  "k": "Tobias",
+  "q": "The mother on the radio"
+ },
+ "low": [
+  "warm",
+  "pulse",
+  "leave",
+  "row",
+  "see",
+  "grow"
+ ],
+ "high": [
+  "down",
+  "teeth"
+ ],
+ "key": [
+  "warm",
+  "pulse",
+  "eleven",
+  "leave",
+  "washtub",
+  "lighthouse",
+  "growing",
+  "down",
+  "teeth"
+ ],
+ "say": [
+  1.0,
+  0.98,
+  1.0,
+  1.0,
+  0.98,
+  0.9,
+  0.88,
+  0.9
+ ],
+ "lines": [
+  [
+   "warm",
+   "n",
+   "The ground on this island is warm."
+  ],
+  [
+   "pulse",
+   "n",
+   "It has a pulse. Eleven beats a minute."
+  ],
+  [
+   "leave",
+   "n",
+   "I asked the baker how you leave. He laughed."
+  ],
+  [
+   "row",
+   "n",
+   "So I took a washtub, and rowed out to look."
+  ],
+  [
+   "see",
+   "n",
+   "The lighthouse isn't standing on the rock."
+  ],
+  [
+   "grow",
+   "n",
+   "It's growing out of it."
+  ],
+  [
+   "down",
+   "n",
+   "Then I looked down."
+  ],
+  [
+   "teeth",
+   "n",
+   "And all the way around the island, I saw teeth."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.24,
+  4.74,
+  7.39,
+  9.95,
+  12.33,
+  14.13,
+  16.37
+ ]
+}

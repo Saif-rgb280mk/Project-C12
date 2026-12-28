@@ -1,0 +1,44 @@
+{
+  "title": "Night Shift Rules (Part 3)",
+  "world": "store",
+  "music": "horror2",
+  "out": "NightShift_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "There was one more rule. On the back of the paper."
+    },
+    {
+      "beat": "rule4",
+      "text": "Rule four. If you break a rule, you work here forever."
+    },
+    {
+      "beat": "clock",
+      "text": "The clock stopped at three oh three. It never moved again."
+    },
+    {
+      "beat": "black",
+      "text": "Morning never came. The windows stayed black."
+    },
+    {
+      "beat": "call",
+      "text": "Then my manager called. She said the night shift was cancelled years ago."
+    },
+    {
+      "beat": "fire",
+      "text": "The store burned down in two thousand three."
+    },
+    {
+      "beat": "end",
+      "text": "So I'm still here. And the customers keep coming. Want the full list of rules? Comment rules below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "clock",
+      "text": "Welcome to the night shift. Forever.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+ "title": "so i scanned him back",
+ "out": "SelfCheckout_Part4.mp4",
+ "cast": {
+  "n": "boy",
+  "c": "teacher",
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
+ },
+ "low": [
+  "says"
+ ],
+ "lines": [
+  [
+   "none",
+   "n",
+   "I need my receipt to get free. And the monster has it."
+  ],
+  [
+   "mine",
+   "m",
+   "You belong to me."
+  ],
+  [
+   "grab",
+   "n",
+   "It grabbed me, and started stuffing me into a bag!"
+  ],
+  [
+   "gun",
+   "n",
+   "But it dropped the scanner. So I scanned the monster!"
+  ],
+  [
+   "cust",
+   "c",
+   "One customer."
+  ],
+  [
+   "fold",
+   "n",
+   "Now I owned it. And its own bag swallowed it, until it was gone."
+  ],
+  [
+   "morn",
+   "n",
+   "In the morning, the store opened, and everything was normal."
+  ],
+  [
+   "new",
+   "n",
+   "My boss even gave me a new name tag."
+  ],
+  [
+   "says",
+   "n",
+   "But it doesn't say Sam. It says, sold."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for the next series! And check your receipt."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.99,
+  5.13,
+  7.61,
+  10.28,
+  11.56,
+  14.95,
+  17.99,
+  20.39,
+  24.1
+ ],
+ "card": {
+  "from": 23.85,
+  "press": 1.15,
+  "big": "FOR A NEW SERIES",
+  "like": "LIKE for Sam"
+ }
+}

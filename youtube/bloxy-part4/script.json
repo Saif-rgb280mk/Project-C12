@@ -1,0 +1,18 @@
+{
+  "title": "The Last Checkpoint (Part 4)",
+  "voice": {"speed": 152, "pitch": 46},
+  "music": "horror",
+  "lines": [
+    {"beat": "hook",    "text": "This is the last part. And the ending is not what you think."},
+    {"beat": "button",  "text": "Bloxy had landed on a giant glowing button."},
+    {"beat": "shake",   "text": "The whole obby started shaking."},
+    {"beat": "rainbow", "text": "Every platform turned back into rainbow colors."},
+    {"beat": "shatter", "text": "The faceless copy broke into a thousand tiny cubes."},
+    {"beat": "path",    "text": "A path of light led all the way home."},
+    {"beat": "run",     "text": "Bloxy ran. Past the lava. Past the spinning bar."},
+    {"beat": "safe",    "text": "Back to the gold trophy. He was safe."},
+    {"beat": "touch",   "text": "He touched it, one last time."},
+    {"beat": "sign",    "text": "And the sign changed. Stage one. Welcome back."},
+    {"beat": "end",     "text": "He was never getting out. Should there be a season two? Comment below."}
+  ]
+}

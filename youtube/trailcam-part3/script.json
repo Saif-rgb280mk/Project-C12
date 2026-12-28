@@ -1,0 +1,40 @@
+{
+  "title": "Trail Cam (Part 3)",
+  "world": "woods",
+  "music": "horror2",
+  "out": "TrailCam_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The voice in the cabin sounded exactly like grandpa."
+    },
+    {
+      "beat": "smile",
+      "text": "But grandpa never smiled. Not once in his whole life."
+    },
+    {
+      "beat": "run",
+      "text": "So I ran to my car. Behind me, the trail camera flashed."
+    },
+    {
+      "beat": "drive",
+      "text": "I drove until the sun came up. I never looked back."
+    },
+    {
+      "beat": "photo",
+      "text": "A week later, grandpa's camera sent one more photo to my phone."
+    },
+    {
+      "beat": "end",
+      "text": "It was taken from my back seat. Would you check yours? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "run",
+      "text": "Leaving so soon?",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+ "title": "The Most Beautiful Thing I Have Ever Seen",
+ "out": "TheYardSale_Part4.mp4",
+ "cast": {
+  "n": "Ivy",
+  "r": "Mom",
+  "v": "The Seller"
+ },
+ "low": [
+  "born",
+  "sold",
+  "still",
+  "listen",
+  "hands"
+ ],
+ "high": [
+  "price"
+ ],
+ "tag": {
+  "price": "THE SELLER"
+ },
+ "key": [
+  "breathe",
+  "everything",
+  "voice",
+  "nobody",
+  "listened",
+  "hands",
+  "hear",
+  "beautiful"
+ ],
+ "say": [
+  0.96,
+  0.96,
+  0.96,
+  0.94,
+  0.9,
+  0.88
+ ],
+ "lines": [
+  [
+   "born",
+   "n",
+   "The night I was born, I didn't breathe."
+  ],
+  [
+   "sold",
+   "n",
+   "So my mom sold everything she was. Her voice went last."
+  ],
+  [
+   "still",
+   "n",
+   "It was still on the table. Nobody ever wanted it."
+  ],
+  [
+   "price",
+   "v",
+   "For her singing? Your hearing, sweetheart."
+  ],
+  [
+   "listen",
+   "n",
+   "I listened to everything one more time."
+  ],
+  [
+   "hands",
+   "n",
+   "Then I went home, and I put it in her hands."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.47,
+  7.01,
+  10.1,
+  12.97,
+  16.35
+ ],
+ "silent": [
+  [
+   "I can't hear her.",
+   22.05,
+   24.15
+  ],
+  [
+   "It's the most beautiful thing",
+   24.35,
+   27.05
+  ],
+  [
+   "I have ever seen.",
+   27.25,
+   29.25
+  ]
+ ]
+}

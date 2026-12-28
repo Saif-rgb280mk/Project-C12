@@ -1,0 +1,52 @@
+{
+  "title": "Camera 4 (Part 3)",
+  "world": "cctv",
+  "music": "horror2",
+  "out": "Camera4_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Every camera in the house recorded something at two fourteen."
+    },
+    {
+      "beat": "cam1",
+      "text": "Camera one. The front door unlocked itself."
+    },
+    {
+      "beat": "cam2",
+      "text": "Camera two. Footsteps on the stairs. Nobody there."
+    },
+    {
+      "beat": "cam3",
+      "text": "Camera three. My brother's bed was empty."
+    },
+    {
+      "beat": "cam4",
+      "text": "Camera four. My room. Me, asleep. And her, standing over me."
+    },
+    {
+      "beat": "woke",
+      "text": "I woke up and stared at the corner. Nothing."
+    },
+    {
+      "beat": "buzz",
+      "text": "Then my phone buzzed. Motion detected. Camera four."
+    },
+    {
+      "beat": "screen",
+      "text": "On the screen, she was right next to me. Smiling into the camera."
+    },
+    {
+      "beat": "end",
+      "text": "My brother is fine. He says she only wanted to babysit. Should I keep the cameras on? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "screen",
+      "text": "Goodnight.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    }
+  ]
+}

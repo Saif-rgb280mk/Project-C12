@@ -1,0 +1,103 @@
+{
+ "title": "Something Opens Our School Roof and Counts Us",
+ "out": "ItCountsUs_Part1.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "t": "teacher",
+  "g": "Maya",
+  "m": "the Counter"
+ },
+ "low": [
+  "kept",
+  "behind",
+  "last",
+  "rule"
+ ],
+ "high": [
+  "roof",
+  "tap",
+  "me"
+ ],
+ "key": [
+  "every",
+  "counts",
+  "taps",
+  "move",
+  "wrong",
+  "nine",
+  "always",
+  "today",
+  "kept",
+  "behind",
+  "face"
+ ],
+ "say": [
+  1.02,
+  1.0,
+  1,
+  1.02,
+  0.96,
+  1,
+  0.98,
+  0.94,
+  0.84
+ ],
+ "lines": [
+  [
+   "roof",
+   "n",
+   "Every morning, something opens the roof of our school and counts us."
+  ],
+  [
+   "tap",
+   "n",
+   "It taps every head. One. Two. Three."
+  ],
+  [
+   "rule",
+   "t",
+   "Don't move. It hates being wrong."
+  ],
+  [
+   "nine",
+   "n",
+   "There are nine kids in my class. So it always stops at nine."
+  ],
+  [
+   "kept",
+   "n",
+   "Today it got to nine. And the finger kept moving."
+  ],
+  [
+   "ten",
+   "m",
+   "That makes ten."
+  ],
+  [
+   "me",
+   "n",
+   "But I've been in this class all year."
+  ],
+  [
+   "behind",
+   "n",
+   "Then everyone looked at the window behind me."
+  ],
+  [
+   "last",
+   "n",
+   "He had my face."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.88,
+  6.39,
+  8.53,
+  12.34,
+  15.68,
+  18.33,
+  20.64,
+  24.6
+ ]
+}

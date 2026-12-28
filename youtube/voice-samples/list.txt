@@ -1,0 +1,6 @@
+voice_1 = pocket_am_michael
+voice_2 = pocket_am_fenrir
+voice_3 = pocket_channel
+voice_4 = sup_5
+voice_5 = sup_8
+voice_6 = sup_2

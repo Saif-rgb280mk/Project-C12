@@ -1,0 +1,52 @@
+{
+  "title": "The $1 Mirror (Part 3)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "Mirror_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I checked my order history. That's when it got worse."
+    },
+    {
+      "beat": "app",
+      "text": "Order delivered. One mirror."
+    },
+    {
+      "beat": "returned",
+      "text": "Return processed. One person."
+    },
+    {
+      "beat": "reviews",
+      "text": "It had ten thousand reviews. Every single one was posted at three oh three A M."
+    },
+    {
+      "beat": "said",
+      "text": "And every single one said the same thing. It's still watching."
+    },
+    {
+      "beat": "bell",
+      "text": "Then my doorbell rang."
+    },
+    {
+      "beat": "box2",
+      "text": "Another orange box. With my name on it."
+    },
+    {
+      "beat": "photo",
+      "text": "Inside was a photo of me, sleeping. Taken from inside the mirror."
+    },
+    {
+      "beat": "end",
+      "text": "Tonight, I'm breaking it. Part four."
+    }
+  ],
+  "voices": [
+    {
+      "after": "photo",
+      "text": "You look so peaceful when you sleep.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

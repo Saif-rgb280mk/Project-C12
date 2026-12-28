@@ -1,0 +1,48 @@
+{
+  "title": "The Last Bus (Part 5)",
+  "world": "bus",
+  "music": "horror2",
+  "out": "LastBus_Part5.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The person in the second driver's seat was me."
+    },
+    {
+      "beat": "eyes",
+      "text": "Same jacket. Same face. Eyes closed. Hands on the wheel."
+    },
+    {
+      "beat": "note",
+      "text": "Under the seat, there was a note. In my handwriting."
+    },
+    {
+      "beat": "read",
+      "text": "It only stops if someone drives it. Don't fall asleep."
+    },
+    {
+      "beat": "take",
+      "text": "So I ran back to the front, and grabbed the wheel."
+    },
+    {
+      "beat": "brakes",
+      "text": "The brakes didn't work. A sign said, last stop, one mile."
+    },
+    {
+      "beat": "cliff",
+      "text": "And the headlights showed the road just ended."
+    },
+    {
+      "beat": "end",
+      "text": "Behind me, every seat was full again. And every face was smiling. Part six is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "take",
+      "text": "Your turn.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

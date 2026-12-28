@@ -1,0 +1,111 @@
+{
+ "title": "That Is NOT My Parent Picking Me Up",
+ "out": "ItCountsUs_Part4.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "t": "teacher",
+  "g": "Maya",
+  "m": "the Counter"
+ },
+ "low": [
+  "ours",
+  "grab"
+ ],
+ "high": [
+  "cloud",
+  "eleven",
+  "out"
+ ],
+ "key": [
+  "take",
+  "home",
+  "everybody",
+  "again",
+  "ten",
+  "long",
+  "waved",
+  "closed",
+  "breathed",
+  "cloud",
+  "every",
+  "outside",
+  "never",
+  "reflection"
+ ],
+ "say": [
+  1.04,
+  1.02,
+  1,
+  0.98,
+  0.96,
+  0.96,
+  0.98,
+  1,
+  0.9,
+  0.84
+ ],
+ "lines": [
+  [
+   "home",
+   "n",
+   "It came to take me home. And its hand was already around me."
+  ],
+  [
+   "grab",
+   "n",
+   "Then Maya grabbed my leg. Then everybody did."
+  ],
+  [
+   "ours",
+   "g",
+   "He's ours! Count again!"
+  ],
+  [
+   "again",
+   "n",
+   "So it counted again. All the way to ten."
+  ],
+  [
+   "wave",
+   "n",
+   "It looked at me for a long time. Then it waved, and closed the roof."
+  ],
+  [
+   "cloud",
+   "n",
+   "The next day, I breathed on the window. And I made a cloud."
+  ],
+  [
+   "all",
+   "n",
+   "Ten kids. Ten clouds. Maya counted every one."
+  ],
+  [
+   "eleven",
+   "g",
+   "Eleven."
+  ],
+  [
+   "out",
+   "n",
+   "The last one was on the outside."
+  ],
+  [
+   "last",
+   "n",
+   "That was never my reflection."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.48,
+  6.49,
+  8.27,
+  10.92,
+  15.03,
+  18.78,
+  22.3,
+  23.52,
+  27.76
+ ]
+}

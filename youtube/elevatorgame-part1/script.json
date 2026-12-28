@@ -1,0 +1,40 @@
+{
+  "title": "The Elevator Game (Part 1)",
+  "world": "elevator",
+  "music": "horror2",
+  "out": "ElevatorGame_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "There is a game you can play alone in any elevator. Don't."
+    },
+    {
+      "beat": "rules",
+      "text": "Press four, two, six, two, then ten. Never let anyone in."
+    },
+    {
+      "beat": "floors",
+      "text": "I tried it at midnight. Four. Two. Six. Two. Ten. Nothing happened."
+    },
+    {
+      "beat": "five",
+      "text": "Then I pressed five. A woman stepped in. She didn't press anything."
+    },
+    {
+      "beat": "rule2",
+      "text": "Rule two. Don't talk to her. Don't even look at her."
+    },
+    {
+      "beat": "end",
+      "text": "But she was standing really close. And she said my name. Part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "Look at me.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    }
+  ]
+}

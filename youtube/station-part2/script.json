@@ -1,0 +1,44 @@
+{
+  "title": "Station Zero (Part 2)",
+  "world": "station",
+  "music": "horror2",
+  "out": "StationZero_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Rule one of the station. If something is wrong, turn back."
+    },
+    {
+      "beat": "count",
+      "text": "I turned back. The number on the wall changed to one."
+    },
+    {
+      "beat": "walk",
+      "text": "Lap two looked normal. The lights. The posters. The man in the suit."
+    },
+    {
+      "beat": "stop",
+      "text": "But this time, he stopped walking. And slowly turned his head."
+    },
+    {
+      "beat": "smile",
+      "text": "He was smiling. Way too wide."
+    },
+    {
+      "beat": "mistake",
+      "text": "I kept walking anyway. The number went back to zero."
+    },
+    {
+      "beat": "end",
+      "text": "And the lights started turning red. Stay tuned for part three."
+    }
+  ],
+  "voices": [
+    {
+      "after": "smile",
+      "text": "Wrong way.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I fell asleep in class. When I woke up, it was three A M.",
+   "start": 0.35,
+   "end": 4.443,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "dark",
+   "text": "The school was dark. Every door was locked. My phone had no signal.",
+   "start": 4.893,
+   "end": 9.724,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "intercom",
+   "text": "Then the speaker on the wall clicked on.",
+   "start": 10.174,
+   "end": 11.993,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "hall",
+   "text": "I walked into the hallway. Every locker was open.",
+   "start": 15.998,
+   "end": 18.691,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "walker",
+   "text": "And at the end of the hall, someone was walking toward me. Slowly.",
+   "start": 19.141,
+   "end": 23.017,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Wearing my school uniform. Part two.",
+   "start": 23.467,
+   "end": 26.146,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "intercom",
+   "text": "Will the student in room thirteen please stay in your seat.",
+   "speaker": "tv",
+   "start": 12.443,
+   "end": 15.548,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 28.196,
+ "voice": "hq"
+}

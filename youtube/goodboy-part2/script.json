@@ -1,0 +1,102 @@
+{
+ "title": "He Learned How My Dad Whistles",
+ "out": "GoodBoy_Part2.mp4",
+ "cast": {
+  "n": "Biscuit, telling it",
+  "k": "The man in the wardrobe",
+  "y": "Dad"
+ },
+ "low": [
+  "whistle",
+  "come",
+  "garden",
+  "mom",
+  "up",
+  "hand",
+  "leash"
+ ],
+ "high": [
+  "door",
+  "laugh"
+ ],
+ "key": [
+  "whistle",
+  "always",
+  "empty",
+  "closed",
+  "through",
+  "laugh",
+  "stairs",
+  "one",
+  "leash"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  0.92,
+  0.94,
+  0.96,
+  1.0,
+  0.94,
+  0.94,
+  0.86
+ ],
+ "lines": [
+  [
+   "whistle",
+   "n",
+   "The man in the wardrobe learned my dad's whistle."
+  ],
+  [
+   "come",
+   "n",
+   "It means come here. I always go. I'm sorry."
+  ],
+  [
+   "garden",
+   "n",
+   "The garden was empty."
+  ],
+  [
+   "door",
+   "n",
+   "And the door closed behind me."
+  ],
+  [
+   "mom",
+   "n",
+   "Mom came to the window. She looked straight through me."
+  ],
+  [
+   "laugh",
+   "n",
+   "Then I heard the baby laugh."
+  ],
+  [
+   "up",
+   "n",
+   "And I was upstairs. I don't remember the stairs."
+  ],
+  [
+   "hand",
+   "n",
+   "He had one hand on the crib."
+  ],
+  [
+   "leash",
+   "n",
+   "And in his other hand, he was holding my leash."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.96,
+  5.76,
+  7.76,
+  10.24,
+  13.26,
+  15.49,
+  18.56,
+  20.64
+ ]
+}

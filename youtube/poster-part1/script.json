@@ -1,0 +1,118 @@
+{
+ "title": "My Missing Poster Says I Disappear Tomorrow",
+ "out": "MissingTomorrow_Part1.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "q": "mom, on the phone",
+  "f": "mom, in the kitchen",
+  "w": "mom, behind the door"
+ },
+ "low": [
+  "date",
+  "mom"
+ ],
+ "high": [
+  "poster",
+  "hood",
+  "last"
+ ],
+ "at": {
+  "hello": 1110,
+  "call": 1440
+ },
+ "tag": {
+  "hello": "MOM, on the phone",
+  "plea": "MOM, on the phone"
+ },
+ "key": [
+  "missing",
+  "face",
+  "tomorrow",
+  "red",
+  "own",
+  "number",
+  "once",
+  "him",
+  "ten",
+  "mom",
+  "crying",
+  "kitchen",
+  "dinner"
+ ],
+ "say": [
+  1.02,
+  0.98,
+  0.96,
+  1.0,
+  1.0,
+  1,
+  1,
+  0.92,
+  0.94,
+  1
+ ],
+ "lines": [
+  [
+   "poster",
+   "n",
+   "There's a missing poster with my face on it."
+  ],
+  [
+   "not",
+   "n",
+   "But I'm not missing."
+  ],
+  [
+   "date",
+   "n",
+   "It says I disappear tomorrow."
+  ],
+  [
+   "hood",
+   "n",
+   "And I'm wearing a red hoodie. I don't own a red hoodie."
+  ],
+  [
+   "call",
+   "n",
+   "So I called the number at the bottom. It rang once."
+  ],
+  [
+   "hello",
+   "q",
+   "Hello? Did you find him?"
+  ],
+  [
+   "plea",
+   "q",
+   "Please. He's only ten."
+  ],
+  [
+   "mom",
+   "n",
+   "That was my mom. And she was crying."
+  ],
+  [
+   "kitchen",
+   "n",
+   "But my mom was in the kitchen, making dinner."
+  ],
+  [
+   "last",
+   "f",
+   "Who are you calling, sweetie?"
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.6,
+  4.2,
+  6.59,
+  9.91,
+  13.17,
+  15.09,
+  17.1,
+  19.48,
+  23.13
+ ]
+}

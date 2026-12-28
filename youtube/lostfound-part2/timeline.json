@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I stole my own key back. That night, something tried every lock in my house.",
+   "start": 0.35,
+   "end": 4.702,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "locks",
+   "text": "Front door. Back door. Bathroom window. Click. Click. Click.",
+   "start": 5.152,
+   "end": 8.053,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "mia",
+   "text": "My little sister Mia said, just give it back.",
+   "start": 8.503,
+   "end": 11.022,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "slot",
+   "text": "So I pushed the key through the mail slot. And a glove took it.",
+   "start": 11.472,
+   "end": 15.1,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "empty",
+   "text": "There was no hand in the glove.",
+   "start": 15.55,
+   "end": 17.071,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "quiet",
+   "text": "Then nothing. It left. We actually laughed.",
+   "start": 17.521,
+   "end": 19.443,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "pillow",
+   "text": "In the morning, the key was on my pillow. With a red letter I on it.",
+   "start": 19.893,
+   "end": 24.101,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And Mia said,",
+   "start": 24.551,
+   "end": 25.317,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "Who's the man wearing all the coats?",
+   "speaker": "mia",
+   "start": 25.767,
+   "end": 28.014,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.064,
+ "voice": "hq"
+}

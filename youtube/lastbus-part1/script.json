@@ -1,0 +1,48 @@
+{
+  "title": "The Last Bus (Part 1)",
+  "world": "bus",
+  "music": "horror2",
+  "out": "LastBus_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The driver of our school bus disappeared. While we were driving."
+    },
+    {
+      "beat": "trip",
+      "text": "School road trip. Night bus through the mountains. Everyone fell asleep."
+    },
+    {
+      "beat": "me",
+      "text": "Except me. I walked up front to ask how long was left."
+    },
+    {
+      "beat": "empty",
+      "text": "The driver's seat was empty."
+    },
+    {
+      "beat": "wheel",
+      "text": "But the bus was still driving. The wheel was turning by itself."
+    },
+    {
+      "beat": "speaker",
+      "text": "Then the speaker crackled."
+    },
+    {
+      "beat": "late",
+      "text": "We were supposed to arrive three hours ago."
+    },
+    {
+      "beat": "end",
+      "text": "And someone in the back row was standing up. Part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "speaker",
+      "text": "Please stay in your seats. We are almost there.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    }
+  ]
+}

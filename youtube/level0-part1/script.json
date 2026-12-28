@@ -1,0 +1,48 @@
+{
+  "title": "Level 0 (Part 1)",
+  "world": "backrooms",
+  "music": "horror2",
+  "out": "Level0_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I leaned on a wall at work. And it wasn't there anymore."
+    },
+    {
+      "beat": "fall",
+      "text": "I fell through, into a yellow room that went on forever."
+    },
+    {
+      "beat": "hum",
+      "text": "The lights buzzed. The carpet was wet. It smelled like old rain."
+    },
+    {
+      "beat": "walk",
+      "text": "I walked for hours. Every hallway looked exactly the same."
+    },
+    {
+      "beat": "tape",
+      "text": "Then I found a camcorder on the floor. Still recording."
+    },
+    {
+      "beat": "watch",
+      "text": "I pressed play. It showed me, walking down this exact hallway."
+    },
+    {
+      "beat": "behind",
+      "text": "And in the video, something was following me."
+    },
+    {
+      "beat": "end",
+      "text": "I turned around. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "behind",
+      "text": "Keep walking.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

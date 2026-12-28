@@ -1,0 +1,48 @@
+{
+  "title": "Level 0 (Part 3)",
+  "world": "backrooms",
+  "music": "horror2",
+  "out": "Level0_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The man in the corner had been in the backrooms for forty years."
+    },
+    {
+      "beat": "told",
+      "text": "He told me there was only one way out."
+    },
+    {
+      "beat": "wall",
+      "text": "Find the wall that hums a different note. And lean on it."
+    },
+    {
+      "beat": "search",
+      "text": "We searched for days. Then I heard it. A lower hum."
+    },
+    {
+      "beat": "lean",
+      "text": "I leaned on the wall. And fell."
+    },
+    {
+      "beat": "back",
+      "text": "I woke up at my desk. Same office. Same day I left."
+    },
+    {
+      "beat": "turn",
+      "text": "But everyone stopped talking. And slowly turned to look at me."
+    },
+    {
+      "beat": "end",
+      "text": "None of them were blinking. Should I go back? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "told",
+      "text": "Most people never leave.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

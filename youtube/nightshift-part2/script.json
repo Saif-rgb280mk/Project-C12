@@ -1,0 +1,44 @@
+{
+  "title": "Night Shift Rules (Part 2)",
+  "world": "store",
+  "music": "horror2",
+  "out": "NightShift_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I broke rule one. I looked at the camera in aisle four."
+    },
+    {
+      "beat": "cam",
+      "text": "A tall woman was standing in the aisle. Facing the shelf. Not moving."
+    },
+    {
+      "beat": "empty",
+      "text": "But when I looked down the real aisle, it was empty."
+    },
+    {
+      "beat": "bell",
+      "text": "Then the door chimed. A customer walked in."
+    },
+    {
+      "beat": "glass",
+      "text": "I checked the glass door. He had no reflection."
+    },
+    {
+      "beat": "counter",
+      "text": "He put a bottle on the counter, and smiled."
+    },
+    {
+      "beat": "end",
+      "text": "And I sold it to him. Biggest mistake of my life. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "counter",
+      "text": "Just this, please. And your name.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

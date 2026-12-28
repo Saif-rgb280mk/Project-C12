@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "I opened the hidden door behind my closet.",
+   "start": 0.35,
+   "end": 2.512,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "room",
+   "text": "A tiny room. A bed. A desk. A calendar.",
+   "start": 2.962,
+   "end": 6.458,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "calendar",
+   "text": "Every day on the calendar was crossed out. Up to today.",
+   "start": 6.908,
+   "end": 10.111,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "photos",
+   "text": "On the wall, photos of my family. Eating. Sleeping. Taken from inside the walls.",
+   "start": 10.561,
+   "end": 16.612,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "desk",
+   "text": "But that wasn't the worst part. On the desk, a notebook. In my handwriting.",
+   "start": 17.062,
+   "end": 21.984,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "I never wrote it. Part three is the last one.",
+   "start": 22.434,
+   "end": 25.575,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "You weren't supposed to find it yet.",
+   "speaker": "her",
+   "start": 26.025,
+   "end": 28.976,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.026,
+ "voice": "hq"
+}

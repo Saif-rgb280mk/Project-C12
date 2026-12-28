@@ -1,0 +1,126 @@
+{
+ "title": "The Machine Has 400 Videos of Me",
+ "out": "SelfCheckout_Part3.mp4",
+ "cast": {
+  "n": "Sam, telling it",
+  "c": "checkout machine",
+  "m": "the Customer, in Sam's own voice",
+  "o": "the last Sam"
+ },
+ "low": [
+  "welcome",
+  "own",
+  "hook",
+  "open",
+  "inside"
+ ],
+ "high": [],
+ "key": [
+  "four",
+  "hundred",
+  "videos",
+  "one",
+  "night",
+  "same",
+  "seven",
+  "eight",
+  "something",
+  "else",
+  "sam",
+  "customer",
+  "itself",
+  "six",
+  "promised",
+  "already",
+  "inside"
+ ],
+ "say": [
+  1.04,
+  0.94,
+  1.04,
+  0.94,
+  1.0,
+  1,
+  1,
+  0.94,
+  1.0,
+  0.92,
+  0.84
+ ],
+ "lines": [
+  [
+   "hook",
+   "n",
+   "This machine has four hundred videos of me."
+  ],
+  [
+   "one",
+   "n",
+   "I've worked here for one night."
+  ],
+  [
+   "same",
+   "n",
+   "They're all the same. At three oh seven, I walk into aisle four."
+  ],
+  [
+   "else",
+   "n",
+   "And at three oh eight, something else walks out."
+  ],
+  [
+   "inout",
+   "n",
+   "Every night, one Sam goes in. And one customer comes out."
+  ],
+  [
+   "welcome",
+   "c",
+   "Welcome back, Sam."
+  ],
+  [
+   "own",
+   "c",
+   "Would you like to use your own bag?"
+  ],
+  [
+   "six",
+   "n",
+   "It was three oh six."
+  ],
+  [
+   "move",
+   "n",
+   "So I closed my eyes. I promised myself I wouldn't move."
+  ],
+  [
+   "open",
+   "n",
+   "And when I opened them..."
+  ],
+  [
+   "inside",
+   "n",
+   "I was already inside."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.73,
+  4.89,
+  8.59,
+  11.44,
+  15.4,
+  17.0,
+  19.03,
+  20.95,
+  25.0,
+  28.11
+ ],
+ "at": {
+  "one": 250,
+  "same": 330,
+  "inout": 330,
+  "six": 300
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "The New Kid (Part 1)",
+  "world": "school",
+  "music": "horror2",
+  "out": "NewKid_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "A new kid sat next to me in class. Nobody else could see him."
+    },
+    {
+      "beat": "seat",
+      "text": "The teacher marked his seat absent. While he was sitting in it."
+    },
+    {
+      "beat": "note",
+      "text": "He passed me a note. Find locker two one seven."
+    },
+    {
+      "beat": "locker",
+      "text": "Our school doesn't have a locker two one seven. They stop at two one six."
+    },
+    {
+      "beat": "gap",
+      "text": "But next to two one six, there was a tiny locker. Painted over. With a lock."
+    },
+    {
+      "beat": "end",
+      "text": "And the code was my birthday. Part two. What do you think was inside?"
+    }
+  ],
+  "voices": [
+    {
+      "after": "note",
+      "text": "Please. Find it before Friday.",
+      "file": "ent_00.wav",
+      "speaker": "kid"
+    }
+  ]
+}

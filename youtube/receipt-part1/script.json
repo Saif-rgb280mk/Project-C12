@@ -1,0 +1,40 @@
+{
+  "title": "The Receipt From Tomorrow (Part 1)",
+  "world": "store",
+  "music": "horror2",
+  "out": "Receipt_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "A customer left a receipt at my register. It was dated tomorrow."
+    },
+    {
+      "beat": "old",
+      "text": "An old man in a gray coat. He paid cash, and left without it."
+    },
+    {
+      "beat": "read",
+      "text": "Under the items, there was a list. Seven forty. The lights flicker."
+    },
+    {
+      "beat": "flicker",
+      "text": "At seven forty, the lights flickered. Exactly on time."
+    },
+    {
+      "beat": "next",
+      "text": "Next line. Eight oh two. A woman buys three lemons."
+    },
+    {
+      "beat": "end",
+      "text": "At eight oh two, the door chimed. Part two. Did you notice his coat?"
+    }
+  ],
+  "voices": [
+    {
+      "after": "old",
+      "text": "Keep the receipt, Sam. You'll need it.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

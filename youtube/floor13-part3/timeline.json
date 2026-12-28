@@ -1,0 +1,79 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "If you ever get stuck on floor twenty, don't look at the people in the doorways.",
+   "start": 0.35,
+   "end": 4.704,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "looked",
+   "text": "I looked. They all had my face.",
+   "start": 5.154,
+   "end": 7.713,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "close",
+   "text": "I hit the close button. Again, and again, and again.",
+   "start": 8.163,
+   "end": 11.908,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "drop",
+   "text": "The elevator dropped. Floor after floor. In total darkness.",
+   "start": 12.358,
+   "end": 16.938,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "lobby",
+   "text": "Then it stopped. Floor one. My lobby.",
+   "start": 17.388,
+   "end": 20.493,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "ran",
+   "text": "I ran out, and swore I would never take that elevator again.",
+   "start": 20.943,
+   "end": 24.264,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "note",
+   "text": "The next morning, there was a note taped to my door.",
+   "start": 24.714,
+   "end": 27.254,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "text",
+   "text": "It said: you left something on floor thirteen.",
+   "start": 27.704,
+   "end": 30.748,
+   "file": "line_07.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Since then, my reflection has been one second late. Part four is the last one.",
+   "start": 33.308,
+   "end": 39.139,
+   "file": "line_08.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "text",
+   "text": "Come back up.",
+   "speaker": "it",
+   "start": 31.198,
+   "end": 32.858,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 41.189,
+ "voice": "hq"
+}

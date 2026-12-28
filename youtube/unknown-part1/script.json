@@ -1,0 +1,52 @@
+{
+  "title": "Unknown Number (Part 1)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "Unknown_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "At three A M, I got a text from a number I didn't know."
+    },
+    {
+      "beat": "who",
+      "text": "I asked who it was. It didn't answer. It just said:"
+    },
+    {
+      "beat": "door",
+      "text": "My door was closed. I always sleep with it open."
+    },
+    {
+      "beat": "typing",
+      "text": "Then it started typing. For a long time."
+    },
+    {
+      "beat": "closet",
+      "text": "Then I heard it. A knock. From inside my closet."
+    },
+    {
+      "beat": "end",
+      "text": "And my phone buzzed again. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "hook",
+      "text": "are you awake?",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    },
+    {
+      "after": "who",
+      "text": "look at your door.",
+      "file": "ent_01.wav",
+      "speaker": "it"
+    },
+    {
+      "after": "typing",
+      "text": "don't open it. i'm not in the hallway.",
+      "file": "ent_02.wav",
+      "speaker": "it"
+    }
+  ]
+}

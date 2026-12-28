@@ -1,0 +1,40 @@
+{
+  "title": "The New Kid (Part 2)",
+  "world": "school",
+  "music": "horror2",
+  "out": "NewKid_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Locker two one seven was full of old school stuff."
+    },
+    {
+      "beat": "bag",
+      "text": "A backpack. A notebook. And a yearbook, from nineteen ninety nine."
+    },
+    {
+      "beat": "photo",
+      "text": "On page thirteen was the new kid. Same face. Same shirt."
+    },
+    {
+      "beat": "missing",
+      "text": "Under his photo, just one word. Missing."
+    },
+    {
+      "beat": "friday",
+      "text": "But that wasn't the strangest part. He went missing on a Friday. This Friday's date."
+    },
+    {
+      "beat": "end",
+      "text": "Then the hallway lights went out. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "You found it.",
+      "file": "ent_00.wav",
+      "speaker": "kid"
+    }
+  ]
+}

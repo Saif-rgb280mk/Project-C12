@@ -1,0 +1,48 @@
+{
+  "title": "The Last Bus (Part 3)",
+  "world": "bus",
+  "music": "horror2",
+  "out": "LastBus_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The driver was only in the mirror. And he was smiling at us."
+    },
+    {
+      "beat": "wake",
+      "text": "We tried to wake everyone up. Nobody would wake up."
+    },
+    {
+      "beat": "tunnel",
+      "text": "Then the bus drove into a tunnel. The lights started flickering."
+    },
+    {
+      "beat": "flicker",
+      "text": "Every time the lights went out, another seat was empty."
+    },
+    {
+      "beat": "count",
+      "text": "Twenty eight. Twenty four. Nineteen."
+    },
+    {
+      "beat": "grab",
+      "text": "Maya grabbed my hand."
+    },
+    {
+      "beat": "dark",
+      "text": "The lights went out. Really long this time."
+    },
+    {
+      "beat": "end",
+      "text": "When they came back, I was still holding her hand. But Maya was gone. Part four."
+    }
+  ],
+  "voices": [
+    {
+      "after": "grab",
+      "text": "Whatever happens, don't let go.",
+      "file": "ent_00.wav",
+      "speaker": "friend"
+    }
+  ]
+}

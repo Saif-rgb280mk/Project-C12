@@ -1,0 +1,40 @@
+{
+  "title": "The Hidden Room (Part 1)",
+  "world": "hidden",
+  "music": "horror2",
+  "out": "HiddenRoom_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "My house is bigger on the outside than on the inside."
+    },
+    {
+      "beat": "measure",
+      "text": "I measured every room. Behind my closet, there's a gap. Two meters."
+    },
+    {
+      "beat": "knock",
+      "text": "I knocked on the back of the closet. It sounded hollow."
+    },
+    {
+      "beat": "door",
+      "text": "Under the wallpaper, a tiny door. Painted shut."
+    },
+    {
+      "beat": "light",
+      "text": "And under the door, a thin line of light. Someone left it on."
+    },
+    {
+      "beat": "end",
+      "text": "Then the light turned off. Part two. Would you open it?"
+    }
+  ],
+  "voices": [
+    {
+      "after": "light",
+      "text": "Not yet.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    }
+  ]
+}

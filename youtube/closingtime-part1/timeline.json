@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Never fall asleep in a mall right before it closes.",
+   "start": 0.35,
+   "end": 3.03,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "hide",
+   "text": "Me and my friend Leo were playing hide and seek at closing time.",
+   "start": 3.48,
+   "end": 7.197,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "asleep",
+   "text": "I hid in a changing room. And I fell asleep.",
+   "start": 7.647,
+   "end": 10.5,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "wake",
+   "text": "When I woke up, it was two A M. The mall was dark.",
+   "start": 10.95,
+   "end": 14.438,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "escalator",
+   "text": "But the escalators were still running.",
+   "start": 14.888,
+   "end": 16.528,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "window",
+   "text": "In a store window, one mannequin was facing the wrong way. Facing me.",
+   "start": 16.978,
+   "end": 21.733,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "speaker",
+   "text": "Then the speakers turned on.",
+   "start": 22.183,
+   "end": 23.427,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And every mannequin in the window turned its head. Part two.",
+   "start": 28.935,
+   "end": 32.645,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "speaker",
+   "text": "Attention shoppers. The mall is closed. Please stay where you are.",
+   "speaker": "tv",
+   "start": 23.877,
+   "end": 28.485,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 34.695,
+ "voice": "hq"
+}

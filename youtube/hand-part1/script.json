@@ -1,0 +1,79 @@
+{
+ "title": "Never Touch The Towers 🖐️",
+ "out": "InItsHand_Part1.mp4",
+ "cast": {
+  "n": "boy",
+  "g": "dad",
+  "v": "teacher"
+ },
+ "lines": [
+  [
+   "five",
+   "n",
+   "There are five towers around our town. And nobody knows who built them."
+  ],
+  [
+   "never",
+   "g",
+   "Never, ever touch the towers."
+  ],
+  [
+   "heart",
+   "n",
+   "But today, I heard a heartbeat coming from inside one."
+  ],
+  [
+   "warm",
+   "n",
+   "So I touched one. And it was warm."
+  ],
+  [
+   "moved",
+   "n",
+   "Then it moved."
+  ],
+  [
+   "gp",
+   "g",
+   "Those are not towers, buddy."
+  ],
+  [
+   "siren",
+   "n",
+   "Then every siren in town went off."
+  ],
+  [
+   "bend",
+   "n",
+   "And all five of the towers started to bend."
+  ],
+  [
+   "fing",
+   "n",
+   "They were fingers."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for part two. Our whole town is in its hand."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.6,
+  5.61,
+  8.34,
+  10.21,
+  11.35,
+  13.21,
+  14.81,
+  16.82,
+  19.6
+ ],
+ "card": {
+  "from": 19.35,
+  "press": 1.15,
+  "big": "FOR PART 2",
+  "like": "LIKE if you'd run"
+ }
+}

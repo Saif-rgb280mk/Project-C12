@@ -1,0 +1,44 @@
+{
+  "title": "Station Zero (Part 1)",
+  "world": "station",
+  "music": "horror2",
+  "out": "StationZero_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I got off the last train. And the station had no exit."
+    },
+    {
+      "beat": "sign",
+      "text": "Just one sign. If you see anything strange, turn back."
+    },
+    {
+      "beat": "walk",
+      "text": "If everything is normal, keep walking. Find exit zero."
+    },
+    {
+      "beat": "walker",
+      "text": "A man in a suit walked past me. He never looked up."
+    },
+    {
+      "beat": "loop",
+      "text": "I turned the corner. And I was back at the start."
+    },
+    {
+      "beat": "poster",
+      "text": "Same hallway. Same posters. But one poster was looking at me."
+    },
+    {
+      "beat": "end",
+      "text": "I should have turned back. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "poster",
+      "text": "You noticed.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

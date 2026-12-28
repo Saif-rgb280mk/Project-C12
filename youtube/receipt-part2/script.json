@@ -1,0 +1,33 @@
+{
+  "title": "The Receipt From Tomorrow (Part 2)",
+  "world": "store",
+  "music": "horror2",
+  "out": "Receipt_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Every line on that receipt came true. Every single one."
+    },
+    {
+      "beat": "list",
+      "text": "Three lemons. A dropped coin. A dog barking at nine."
+    },
+    {
+      "beat": "last",
+      "text": "But the last line was different. Do not take the seven forty two bus."
+    },
+    {
+      "beat": "bus",
+      "text": "I take that bus every single night after my shift."
+    },
+    {
+      "beat": "walk",
+      "text": "So I walked home instead. Halfway there, I heard sirens."
+    },
+    {
+      "beat": "end",
+      "text": "The seven forty two bus slid off the bridge. Everyone got out. But my seat was crushed. Part three."
+    }
+  ],
+  "voices": []
+}

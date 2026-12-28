@@ -1,0 +1,49 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Every line on that receipt came true. Every single one.",
+   "start": 0.35,
+   "end": 3.588,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "list",
+   "text": "Three lemons. A dropped coin. A dog barking at nine.",
+   "start": 4.038,
+   "end": 7.758,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "last",
+   "text": "But the last line was different. Do not take the seven forty two bus.",
+   "start": 8.208,
+   "end": 12.172,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "bus",
+   "text": "I take that bus every single night after my shift.",
+   "start": 12.622,
+   "end": 15.328,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "walk",
+   "text": "So I walked home instead. Halfway there, I heard sirens.",
+   "start": 15.778,
+   "end": 20.569,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "The seven forty two bus slid off the bridge. Everyone got out. But my seat was crushed. Part three.",
+   "start": 21.019,
+   "end": 28.342,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [],
+ "total": 30.392,
+ "voice": "hq"
+}

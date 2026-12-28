@@ -1,0 +1,105 @@
+{
+ "title": "Somebody Is Selling My Entire Room",
+ "out": "TheYardSale_Part1.mp4",
+ "cast": {
+  "n": "Ivy",
+  "r": "Mom",
+  "v": "The Seller"
+ },
+ "low": [
+  "all",
+  "things",
+  "tags",
+  "home",
+  "back",
+  "box"
+ ],
+ "high": [
+  "paid",
+  "honey",
+  "said"
+ ],
+ "tag": {
+  "honey": "MOM"
+ },
+ "key": [
+  "mine",
+  "tooth",
+  "dollars",
+  "freckles",
+  "empty",
+  "dust",
+  "everything",
+  "last",
+  "mom"
+ ],
+ "say": [
+  1.0,
+  1.0,
+  0.98,
+  0.98,
+  1.02,
+  0.98,
+  1.02,
+  0.92,
+  0.84
+ ],
+ "lines": [
+  [
+   "all",
+   "n",
+   "Everything at this yard sale is mine."
+  ],
+  [
+   "things",
+   "n",
+   "My lamp. My bike. The tooth I lost in second grade."
+  ],
+  [
+   "tags",
+   "n",
+   "And the tags didn't say dollars."
+  ],
+  [
+   "paid",
+   "n",
+   "A boy bought my bike. He paid with his freckles."
+  ],
+  [
+   "home",
+   "n",
+   "I ran home. The hook was empty. It even had dust on it."
+  ],
+  [
+   "honey",
+   "r",
+   "Honey, you've never had a bike."
+  ],
+  [
+   "back",
+   "n",
+   "So I ran back to buy everything."
+  ],
+  [
+   "box",
+   "n",
+   "And on the very last table, there was a box."
+  ],
+  [
+   "said",
+   "n",
+   "It said Mom."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.55,
+  5.92,
+  8.09,
+  11.58,
+  15.04,
+  17.0,
+  19.18,
+  22.52
+ ]
+}

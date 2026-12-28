@@ -1,0 +1,109 @@
+{
+ "title": "Great News. I'm the Extra Kid",
+ "out": "ItCountsUs_Part3.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "t": "teacher",
+  "g": "Maya",
+  "m": "the Counter"
+ },
+ "low": [
+  "me",
+  "stop",
+  "pat",
+  "why",
+  "last",
+  "early",
+  "count"
+ ],
+ "high": [
+  "photo"
+ ],
+ "key": [
+  "extra",
+  "nobody",
+  "photo",
+  "empty",
+  "chair",
+  "mom",
+  "face",
+  "early",
+  "roof",
+  "stopped",
+  "take",
+  "patted",
+  "never",
+  "counting",
+  "looking",
+  "kid"
+ ],
+ "say": [
+  1.0,
+  0.98,
+  0.94,
+  1.0,
+  1,
+  0.94,
+  0.92,
+  0.92,
+  1
+ ],
+ "lines": [
+  [
+   "me",
+   "n",
+   "It's me. I'm the extra kid. And I can't tell anybody."
+  ],
+  [
+   "photo",
+   "n",
+   "I'm not in our class photo. There's just an empty chair."
+  ],
+  [
+   "mom",
+   "n",
+   "I tried to picture my mom. She doesn't have a face."
+  ],
+  [
+   "early",
+   "n",
+   "Then the roof opened early."
+  ],
+  [
+   "count",
+   "m",
+   "Seven. Eight. Nine."
+  ],
+  [
+   "stop",
+   "n",
+   "And it stopped, right above me. I waited for it to take me."
+  ],
+  [
+   "pat",
+   "n",
+   "It patted my head."
+  ],
+  [
+   "why",
+   "n",
+   "It was never counting us. It was looking for its kid."
+  ],
+  [
+   "last",
+   "m",
+   "Found you."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.63,
+  7.13,
+  10.53,
+  12.69,
+  15.16,
+  18.97,
+  20.89,
+  25.6
+ ]
+}

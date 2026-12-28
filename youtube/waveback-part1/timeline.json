@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Everyone on my street waves at an empty house. Every single day.",
+   "start": 0.35,
+   "end": 4.002,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "ask",
+   "text": "I just moved here. So I asked Mrs. Hale next door.",
+   "start": 4.452,
+   "end": 7.539,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "who",
+   "text": "Wave back at who?",
+   "start": 12.842,
+   "end": 13.857,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "hand",
+   "text": "Then a hand came up in the top window. Short waves. Long waves. Short waves.",
+   "start": 14.307,
+   "end": 18.673,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "stairs",
+   "text": "I looked through the mail slot. That house doesn't have any stairs.",
+   "start": 19.123,
+   "end": 22.543,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "refuse",
+   "text": "So the next day, I kept my hands in my pockets.",
+   "start": 22.993,
+   "end": 26.09,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "stop",
+   "text": "The hand stopped. Then the whole street stopped.",
+   "start": 26.54,
+   "end": 28.771,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And everyone turned to look at me.",
+   "start": 29.221,
+   "end": 31.01,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "ask",
+   "text": "Just wave back, sweetie. And never go inside.",
+   "speaker": "hale",
+   "start": 7.989,
+   "end": 12.392,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 33.06,
+ "voice": "hq"
+}

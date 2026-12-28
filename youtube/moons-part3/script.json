@@ -1,0 +1,123 @@
+{
+ "title": "we painted eyes on our glasses and it kind of worked (it did not)",
+ "out": "TwoMoons_Part3.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "d": "dad",
+  "s": "little sister",
+  "c": "emergency alert"
+ },
+ "low": [
+  "dad",
+  "why",
+  "took"
+ ],
+ "high": [],
+ "key": [
+  "sees",
+  "eyes",
+  "painted",
+  "new",
+  "worked",
+  "right",
+  "through",
+  "dad",
+  "nothing",
+  "hiding",
+  "never",
+  "blink",
+  "belong",
+  "already",
+  "taken",
+  "down",
+  "count",
+  "blinked",
+  "paint",
+  "sister",
+  "past",
+  "me"
+ ],
+ "say": [
+  1.02,
+  1.0,
+  0.96,
+  0.96,
+  0.92,
+  0.94,
+  0.86,
+  0.98,
+  0.86,
+  0.9,
+  0.86
+ ],
+ "lines": [
+  [
+   "fake",
+   "n",
+   "If it sees your eyes, it takes you. So we painted new ones."
+  ],
+  [
+   "walk",
+   "n",
+   "And it worked. We walked right through them."
+  ],
+  [
+   "dad",
+   "n",
+   "Dad looked straight at us. Nothing."
+  ],
+  [
+   "why",
+   "n",
+   "But the paint wasn't hiding us. Eyes that never blink belong to it."
+  ],
+  [
+   "ours",
+   "n",
+   "It thought we were already taken."
+  ],
+  [
+   "lean",
+   "n",
+   "Then it came down to count."
+  ],
+  [
+   "one",
+   "n",
+   "One by one."
+  ],
+  [
+   "blink",
+   "n",
+   "And it blinked. So all of them blinked."
+  ],
+  [
+   "paint",
+   "n",
+   "Paint can't blink."
+  ],
+  [
+   "took",
+   "n",
+   "It took my sister."
+  ],
+  [
+   "past",
+   "n",
+   "It reached right past me to do it."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.69,
+  6.23,
+  8.75,
+  12.97,
+  15.14,
+  17.43,
+  19.35,
+  21.94,
+  24.85,
+  26.82
+ ]
+}

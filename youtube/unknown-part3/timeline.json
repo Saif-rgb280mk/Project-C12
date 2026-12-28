@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "This is the last text I got from the unknown number.",
+   "start": 0.35,
+   "end": 3.745,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "open",
+   "text": "I opened the closet. It was empty. Just my clothes.",
+   "start": 4.195,
+   "end": 8.143,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "relief",
+   "text": "I laughed. Some stupid prank.",
+   "start": 8.593,
+   "end": 11.133,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "contact",
+   "text": "Then I checked the number. It was saved in my contacts.",
+   "start": 11.583,
+   "end": 15.079,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "name",
+   "text": "The name on it was mine.",
+   "start": 15.529,
+   "end": 17.052,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "last",
+   "text": "One more text came in.",
+   "start": 17.502,
+   "end": 18.8,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Now, every night at three A M, I text someone new. Check your phone. Are you awake?",
+   "start": 25.152,
+   "end": 32.049,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "last",
+   "text": "thanks for letting me out. your turn to wait in the closet.",
+   "speaker": "it",
+   "start": 19.25,
+   "end": 24.702,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 34.099,
+ "voice": "hq"
+}

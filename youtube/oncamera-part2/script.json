@@ -1,0 +1,40 @@
+{
+  "title": "Only on Camera (Part 2)",
+  "world": "horror",
+  "music": "horror2",
+  "out": "OnCamera_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I didn't sleep. I kept the camera pointed at the dark."
+    },
+    {
+      "beat": "gallery",
+      "text": "In the morning, my gallery had two hundred new photos."
+    },
+    {
+      "beat": "me",
+      "text": "All of me, sleeping. Taken from above my bed."
+    },
+    {
+      "beat": "worse",
+      "text": "But that wasn't the worst part. The last one was a video."
+    },
+    {
+      "beat": "video",
+      "text": "In it, something leaned down, right next to my ear."
+    },
+    {
+      "beat": "end",
+      "text": "I turned the volume all the way up. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "Wake up.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

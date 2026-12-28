@@ -1,0 +1,40 @@
+{
+  "title": "Hollow Creek (Part 3)",
+  "world": "town",
+  "music": "horror2",
+  "out": "HollowCreek_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The sign at Hollow Creek now said, population three."
+    },
+    {
+      "beat": "library",
+      "text": "We found the town library. One book was open on the table."
+    },
+    {
+      "beat": "page",
+      "text": "Nineteen fifty two. The whole town drove away one night, and never came back."
+    },
+    {
+      "beat": "photo",
+      "text": "On the last page, a photo. Our car. Parked by the sign. Dated nineteen fifty two."
+    },
+    {
+      "beat": "stars",
+      "text": "Dad turned the GPS off. We drove by the stars. At sunrise, the town was gone."
+    },
+    {
+      "beat": "end",
+      "text": "But the clock in our car still says three seventeen. What is Hollow Creek? Comment your theory."
+    }
+  ],
+  "voices": [
+    {
+      "after": "stars",
+      "text": "Recalculating.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    }
+  ]
+}

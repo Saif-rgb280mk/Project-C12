@@ -1,0 +1,48 @@
+{
+  "title": "Closing Time (Part 6)",
+  "world": "mall",
+  "music": "horror2",
+  "out": "ClosingTime_Part6.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "My phone died at the bottom of the escalator."
+    },
+    {
+      "beat": "dark",
+      "text": "In the dark, I could hear plastic feet. Hundreds of them."
+    },
+    {
+      "beat": "climb",
+      "text": "We climbed. I didn't look back. Not once."
+    },
+    {
+      "beat": "sun",
+      "text": "At the top, the sun was coming up. The mall's lights came on."
+    },
+    {
+      "beat": "guard",
+      "text": "A security guard found us, and played back the cameras."
+    },
+    {
+      "beat": "camera",
+      "text": "On every camera, there was only one kid. Me."
+    },
+    {
+      "beat": "leo",
+      "text": "I looked at Leo. He smiled. There was a seam on his neck."
+    },
+    {
+      "beat": "end",
+      "text": "Was that really Leo? Comment your theory."
+    }
+  ],
+  "voices": [
+    {
+      "after": "leo",
+      "text": "What's wrong? It's me.",
+      "file": "ent_00.wav",
+      "speaker": "friend2"
+    }
+  ]
+}

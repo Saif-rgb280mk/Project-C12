@@ -1,0 +1,78 @@
+{
+ "title": "im trying to get a refund on myself",
+ "out": "SelfCheckout_Part3.mp4",
+ "cast": {
+  "n": "boy",
+  "c": "teacher",
+  "w": "lady",
+  "b": "boss",
+  "m": "monster"
+ },
+ "low": [
+  "twelve"
+ ],
+ "lines": [
+  [
+   "owns",
+   "n",
+   "The monster scanned me. So now it owns me, unless I get a refund."
+  ],
+  [
+   "price",
+   "n",
+   "It only paid four ninety nine for me. That's kind of rude."
+  ],
+  [
+   "desk",
+   "n",
+   "The refund desk is way in the back. Where all the lights are broken."
+  ],
+  [
+   "tags",
+   "n",
+   "On the way, I found the other workers' name tags."
+  ],
+  [
+   "twelve",
+   "n",
+   "There were twelve. None of them ever got out."
+  ],
+  [
+   "light",
+   "n",
+   "But then I saw a real person, working at the refund desk!"
+  ],
+  [
+   "receipt",
+   "w",
+   "Hi, sweetie! Do you have your receipt?"
+  ],
+  [
+   "turn",
+   "n",
+   "I was finally safe. Then she turned around."
+  ],
+  [
+   "sub",
+   "n",
+   "Subscribe for the ending! She's one of them."
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.49,
+  6.93,
+  10.46,
+  13.11,
+  15.39,
+  18.57,
+  20.99,
+  24.94
+ ],
+ "card": {
+  "from": 24.69,
+  "press": 1.15,
+  "big": "FOR THE ENDING",
+  "like": "LIKE if you'd run"
+ }
+}

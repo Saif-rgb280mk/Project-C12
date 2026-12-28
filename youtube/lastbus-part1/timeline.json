@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The driver of our school bus disappeared. While we were driving.",
+   "start": 0.35,
+   "end": 3.687,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "trip",
+   "text": "School road trip. Night bus through the mountains. Everyone fell asleep.",
+   "start": 4.137,
+   "end": 8.697,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "me",
+   "text": "Except me. I walked up front to ask how long was left.",
+   "start": 9.147,
+   "end": 12.727,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "empty",
+   "text": "The driver's seat was empty.",
+   "start": 13.177,
+   "end": 14.444,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "wheel",
+   "text": "But the bus was still driving. The wheel was turning by itself.",
+   "start": 14.893,
+   "end": 18.244,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "speaker",
+   "text": "Then the speaker crackled.",
+   "start": 18.694,
+   "end": 19.767,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "late",
+   "text": "We were supposed to arrive three hours ago.",
+   "start": 23.769,
+   "end": 25.767,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And someone in the back row was standing up. Part two.",
+   "start": 26.217,
+   "end": 29.243,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "speaker",
+   "text": "Please stay in your seats. We are almost there.",
+   "speaker": "tv",
+   "start": 20.217,
+   "end": 23.319,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.293,
+ "voice": "hq"
+}

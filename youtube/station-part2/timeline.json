@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Rule one of the station. If something is wrong, turn back.",
+   "start": 0.35,
+   "end": 4.588,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "count",
+   "text": "I turned back. The number on the wall changed to one.",
+   "start": 5.038,
+   "end": 8.463,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "walk",
+   "text": "Lap two looked normal. The lights. The posters. The man in the suit.",
+   "start": 8.913,
+   "end": 13.913,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "stop",
+   "text": "But this time, he stopped walking. And slowly turned his head.",
+   "start": 14.363,
+   "end": 18.303,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "smile",
+   "text": "He was smiling. Way too wide.",
+   "start": 18.753,
+   "end": 21.236,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "mistake",
+   "text": "I kept walking anyway. The number went back to zero.",
+   "start": 24.058,
+   "end": 27.235,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And the lights started turning red. Stay tuned for part three.",
+   "start": 27.685,
+   "end": 31.547,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "smile",
+   "text": "Wrong way.",
+   "speaker": "it",
+   "start": 21.686,
+   "end": 23.608,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 33.597,
+ "voice": "hq"
+}

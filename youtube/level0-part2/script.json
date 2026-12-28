@@ -1,0 +1,48 @@
+{
+  "title": "Level 0 (Part 2)",
+  "world": "backrooms",
+  "music": "horror2",
+  "out": "Level0_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Rule one of the backrooms. If you hear footsteps, don't run."
+    },
+    {
+      "beat": "ran",
+      "text": "I ran."
+    },
+    {
+      "beat": "doors",
+      "text": "Every door led to the same room. Over, and over, and over."
+    },
+    {
+      "beat": "lights",
+      "text": "Then the lights started going out. One by one. Behind me."
+    },
+    {
+      "beat": "click",
+      "text": "Something was clicking in the dark. Getting closer."
+    },
+    {
+      "beat": "exit",
+      "text": "Then I saw it. An exit sign. Glowing red, at the end of the hall."
+    },
+    {
+      "beat": "door",
+      "text": "I opened the door. Same yellow room. But someone was sitting in the corner."
+    },
+    {
+      "beat": "end",
+      "text": "He looked up, and said my name. Part three, coming soon."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "Hello again.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

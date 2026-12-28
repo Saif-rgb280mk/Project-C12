@@ -1,0 +1,40 @@
+{
+  "title": "After Hours (Part 1)",
+  "world": "school",
+  "music": "horror2",
+  "out": "AfterHours_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I fell asleep in class. When I woke up, it was three A M."
+    },
+    {
+      "beat": "dark",
+      "text": "The school was dark. Every door was locked. My phone had no signal."
+    },
+    {
+      "beat": "intercom",
+      "text": "Then the speaker on the wall clicked on."
+    },
+    {
+      "beat": "hall",
+      "text": "I walked into the hallway. Every locker was open."
+    },
+    {
+      "beat": "walker",
+      "text": "And at the end of the hall, someone was walking toward me. Slowly."
+    },
+    {
+      "beat": "end",
+      "text": "Wearing my school uniform. Part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "intercom",
+      "text": "Will the student in room thirteen please stay in your seat.",
+      "file": "ent_00.wav",
+      "speaker": "tv"
+    }
+  ]
+}

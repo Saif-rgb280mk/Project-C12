@@ -1,0 +1,44 @@
+{
+  "title": "Night Shift Rules (Part 1)",
+  "world": "store",
+  "music": "horror2",
+  "out": "NightShift_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "My new night shift job came with a list of rules. I thought it was a joke."
+    },
+    {
+      "beat": "rule1",
+      "text": "Rule one. Never look at the security camera in aisle four."
+    },
+    {
+      "beat": "rule2",
+      "text": "Rule two. If a customer has no reflection in the door, don't sell them anything."
+    },
+    {
+      "beat": "rule3",
+      "text": "Rule three. At three A M, the freezer will knock. Do not open it."
+    },
+    {
+      "beat": "quiet",
+      "text": "My first night was quiet. Too quiet."
+    },
+    {
+      "beat": "knock",
+      "text": "At three A M, the freezer started knocking."
+    },
+    {
+      "beat": "end",
+      "text": "And on the camera in aisle four, someone was standing inside it. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "knock",
+      "text": "It's so cold in here. Let me out.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    }
+  ]
+}

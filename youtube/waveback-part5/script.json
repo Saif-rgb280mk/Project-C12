@@ -1,0 +1,55 @@
+{
+ "title": "Wave Back (Part 5 FINAL)",
+ "world": "street",
+ "music": "drive",
+ "out": "WaveBack_Part5.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Mrs. Hale was talking to me. But her smile wasn't moving."
+  },
+  {
+   "beat": "run",
+   "text": "I ran into the empty house. No stairs. So Cal dragged in a ladder."
+  },
+  {
+   "beat": "up",
+   "text": "Upstairs was an old lady. Real ring. Real tears. Still waving."
+  },
+  {
+   "beat": "out",
+   "text": "I took her hand, and walked her out the front door."
+  },
+  {
+   "beat": "fold",
+   "text": "And the other Mrs. Hale just folded up. Like a paper bag."
+  },
+  {
+   "beat": "thanks",
+   "text": "The street went back to normal. I went home. Mom was in the kitchen window."
+  },
+  {
+   "beat": "end",
+   "text": "She waved. Fingers first. Then the wrist. Then the elbow."
+  }
+ ],
+ "voices": [
+  {
+   "after": "hook",
+   "text": "If everyone waves, nobody helps.",
+   "file": "ent_00.wav",
+   "speaker": "hale"
+  }
+ ],
+ "drops": [
+  [
+   5.7,
+   7.7
+  ],
+  [
+   28.0,
+   33.1
+  ]
+ ],
+ "bpm": 110
+}

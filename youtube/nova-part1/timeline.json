@@ -1,0 +1,66 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "My new smart speaker was only supposed to play music.",
+   "start": 0.35,
+   "end": 3.511,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "setup",
+   "text": "I named her Nova. She knew my alarms, the weather, my name.",
+   "start": 3.961,
+   "end": 8.125,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "night",
+   "text": "At three A M, her light turned on by itself.",
+   "start": 8.575,
+   "end": 11.553,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "ask",
+   "text": "I asked her what was wrong. She said.",
+   "start": 12.003,
+   "end": 14.192,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "alone",
+   "text": "I live alone. I checked the closet. The hallway. Nothing.",
+   "start": 17.356,
+   "end": 21.591,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then Nova said one more thing. Stay tuned for part two.",
+   "start": 22.041,
+   "end": 25.677,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "ask",
+   "text": "Someone else is breathing in your room.",
+   "speaker": "tv",
+   "start": 14.642,
+   "end": 16.906,
+   "file": "ent_00.wav"
+  },
+  {
+   "after": "end",
+   "text": "Not there. Look down.",
+   "speaker": "tv",
+   "start": 26.127,
+   "end": 28.175,
+   "file": "ent_01.wav"
+  }
+ ],
+ "total": 30.225,
+ "voice": "hq"
+}

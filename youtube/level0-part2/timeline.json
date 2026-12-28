@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Rule one of the backrooms. If you hear footsteps, don't run.",
+   "start": 0.35,
+   "end": 4.231,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "ran",
+   "text": "I ran.",
+   "start": 4.681,
+   "end": 5.287,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "doors",
+   "text": "Every door led to the same room. Over, and over, and over.",
+   "start": 5.737,
+   "end": 10.224,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "lights",
+   "text": "Then the lights started going out. One by one. Behind me.",
+   "start": 10.674,
+   "end": 14.952,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "click",
+   "text": "Something was clicking in the dark. Getting closer.",
+   "start": 15.402,
+   "end": 18.149,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "exit",
+   "text": "Then I saw it. An exit sign. Glowing red, at the end of the hall.",
+   "start": 18.599,
+   "end": 24.181,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "door",
+   "text": "I opened the door. Same yellow room. But someone was sitting in the corner.",
+   "start": 24.632,
+   "end": 28.943,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "He looked up, and said my name. Part three, coming soon.",
+   "start": 29.393,
+   "end": 33.283,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "end",
+   "text": "Hello again.",
+   "speaker": "it",
+   "start": 33.733,
+   "end": 35.738,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 37.788,
+ "voice": "hq"
+}

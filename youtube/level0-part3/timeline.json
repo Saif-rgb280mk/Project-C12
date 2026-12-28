@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The man in the corner had been in the backrooms for forty years.",
+   "start": 0.35,
+   "end": 3.762,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "told",
+   "text": "He told me there was only one way out.",
+   "start": 4.212,
+   "end": 6.69,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "wall",
+   "text": "Find the wall that hums a different note. And lean on it.",
+   "start": 10.982,
+   "end": 14.108,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "search",
+   "text": "We searched for days. Then I heard it. A lower hum.",
+   "start": 14.558,
+   "end": 18.188,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "lean",
+   "text": "I leaned on the wall. And fell.",
+   "start": 18.638,
+   "end": 20.509,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "back",
+   "text": "I woke up at my desk. Same office. Same day I left.",
+   "start": 20.959,
+   "end": 24.665,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "turn",
+   "text": "But everyone stopped talking. And slowly turned to look at me.",
+   "start": 25.115,
+   "end": 29.347,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "None of them were blinking. Should I go back? Comment below.",
+   "start": 29.797,
+   "end": 33.399,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "told",
+   "text": "Most people never leave.",
+   "speaker": "it",
+   "start": 7.14,
+   "end": 10.532,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 35.449,
+ "voice": "hq"
+}

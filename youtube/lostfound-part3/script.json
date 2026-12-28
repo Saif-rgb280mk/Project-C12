@@ -1,0 +1,62 @@
+{
+ "title": "Lost and Found (Part 3)",
+ "world": "lost",
+ "music": "drive",
+ "out": "LostFound_Part3.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "There's a coat rack in my school hallway. Yesterday, it didn't have feet."
+  },
+  {
+   "beat": "feet",
+   "text": "Today it has two. And one of them is wearing my shoe."
+  },
+  {
+   "beat": "walk",
+   "text": "I walked past it. Super normal."
+  },
+  {
+   "beat": "closer",
+   "text": "When I looked back, it was one classroom closer."
+  },
+  {
+   "beat": "yell",
+   "text": "Mia's class was next. So I yelled, hey! Over here!"
+  },
+  {
+   "beat": "turn",
+   "text": "Every coat turned around. It had buttons for eyes. Way too many."
+  },
+  {
+   "beat": "rabbit",
+   "text": "It held out Mia's toy rabbit, like a trade. Red M on the ear."
+  },
+  {
+   "beat": "end",
+   "text": "Then Mia grabbed my sleeve."
+  }
+ ],
+ "voices": [
+  {
+   "after": "end",
+   "text": "It's okay. I already said yes.",
+   "file": "ent_00.wav",
+   "speaker": "mia"
+  }
+ ],
+ "drops": [
+  [
+   9.85,
+   10.35
+  ],
+  [
+   15.75,
+   16.4
+  ],
+  [
+   26.1,
+   31
+  ]
+ ]
+}

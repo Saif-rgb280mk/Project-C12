@@ -1,0 +1,118 @@
+{
+ "title": "two moons came out last night and then they BLINKED",
+ "out": "TwoMoons_Part1.mp4",
+ "cast": {
+  "n": "boy, telling it",
+  "d": "dad",
+  "s": "little sister",
+  "c": "emergency alert"
+ },
+ "low": [
+  "alert"
+ ],
+ "high": [],
+ "key": [
+  "two",
+  "moons",
+  "blinked",
+  "everyone",
+  "filming",
+  "every",
+  "phone",
+  "message",
+  "looked",
+  "down",
+  "except",
+  "dad",
+  "came",
+  "dark",
+  "gently",
+  "morning",
+  "home",
+  "breakfast",
+  "turn"
+ ],
+ "say": [
+  1.0,
+  1.04,
+  1.04,
+  1,
+  0.98,
+  0.9,
+  1,
+  0.98,
+  1.0,
+  0.9,
+  1
+ ],
+ "lines": [
+  [
+   "two",
+   "n",
+   "There were two moons last night. And then they blinked."
+  ],
+  [
+   "film",
+   "n",
+   "Everyone on our street was outside, filming them."
+  ],
+  [
+   "phone",
+   "n",
+   "Then every phone lit up with the same message."
+  ],
+  [
+   "alert",
+   "c",
+   "Do not let it see your eyes."
+  ],
+  [
+   "down",
+   "n",
+   "So I looked down. We all looked down."
+  ],
+  [
+   "except",
+   "n",
+   "Except my dad."
+  ],
+  [
+   "him",
+   "d",
+   "Oh, buddy. It's looking right at me."
+  ],
+  [
+   "take",
+   "n",
+   "Something came down out of the dark. And it picked him up. Gently. Like it didn't want to wake him."
+  ],
+  [
+   "home",
+   "n",
+   "In the morning, he was home, making breakfast."
+  ],
+  [
+   "turn",
+   "n",
+   "He wouldn't turn around."
+  ],
+  [
+   "ask",
+   "d",
+   "Did you look up?"
+  ]
+ ],
+ "starts": [
+  0.05,
+  3.31,
+  6.2,
+  8.89,
+  10.63,
+  13.03,
+  14.82,
+  17.16,
+  22.51,
+  25.24,
+  28.74
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The new kid was standing at the end of the dark hallway.",
+   "start": 0.35,
+   "end": 3.342,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "ask",
+   "text": "I asked him what happened in nineteen ninety nine.",
+   "start": 3.792,
+   "end": 6.09,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "map",
+   "text": "He pointed at the notebook. The last page was a map of the school.",
+   "start": 8.55,
+   "end": 12.587,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "x",
+   "text": "An X, under the gym stage. And one word. Here.",
+   "start": 13.037,
+   "end": 17.388,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "found",
+   "text": "The next day, they opened the stage. They found his backpack, and an old camera.",
+   "start": 17.838,
+   "end": 22.775,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "The last photo on it was of me. Taken in nineteen ninety nine. Comment your theory.",
+   "start": 23.225,
+   "end": 28.646,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "ask",
+   "text": "Look at the last page.",
+   "speaker": "kid",
+   "start": 6.54,
+   "end": 8.1,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 30.696,
+ "voice": "hq"
+}

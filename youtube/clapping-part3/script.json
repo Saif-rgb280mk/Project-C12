@@ -1,0 +1,107 @@
+{
+ "title": "My Brother Is Sitting on the Hill",
+ "out": "NeverStopClapping_Part3.mp4",
+ "cast": {
+  "n": "Juno",
+  "s": "Pip",
+  "u": "The audience"
+ },
+ "low": [
+  "bed",
+  "taken",
+  "dead",
+  "sat",
+  "show",
+  "shh"
+ ],
+ "high": [
+  "up",
+  "doors",
+  "breath"
+ ],
+ "tag": {
+  "shh": "PIP"
+ },
+ "key": [
+  "warm",
+  "hill",
+  "nobody",
+  "taken",
+  "dead",
+  "watching",
+  "starting",
+  "town",
+  "door",
+  "show",
+  "breathed"
+ ],
+ "say": [
+  0.98,
+  1.0,
+  0.9,
+  0.94,
+  0.92,
+  0.94,
+  0.92,
+  0.9,
+  0.86
+ ],
+ "lines": [
+  [
+   "bed",
+   "n",
+   "My brother's bed was still warm."
+  ],
+  [
+   "up",
+   "n",
+   "So I went up the hill. Nobody ever goes up the hill."
+  ],
+  [
+   "taken",
+   "n",
+   "Every seat was taken."
+  ],
+  [
+   "dead",
+   "n",
+   "Everyone who ever stopped. They weren't dead. They were watching."
+  ],
+  [
+   "shh",
+   "s",
+   "Shh. It's starting."
+  ],
+  [
+   "sat",
+   "n",
+   "So I sat down, and I looked at my town."
+  ],
+  [
+   "doors",
+   "n",
+   "Every single front door faces us."
+  ],
+  [
+   "show",
+   "n",
+   "It was never a prayer. We're the show."
+  ],
+  [
+   "breath",
+   "n",
+   "And then, the row behind us breathed."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.11,
+  5.08,
+  7.08,
+  10.36,
+  12.3,
+  14.96,
+  17.56,
+  20.59
+ ]
+}

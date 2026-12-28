@@ -1,0 +1,54 @@
+{
+  "title": "The Last Bus (Part 2)",
+  "world": "bus",
+  "music": "horror2",
+  "out": "LastBus_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The bus had no driver. And someone in the back was standing."
+    },
+    {
+      "beat": "maya",
+      "text": "I shook my best friend Maya awake."
+    },
+    {
+      "beat": "point",
+      "text": "I pointed at the back row. Nobody was standing there anymore."
+    },
+    {
+      "beat": "count",
+      "text": "So we counted. Thirty two kids got on this bus."
+    },
+    {
+      "beat": "thirty",
+      "text": "Now there were thirty one."
+    },
+    {
+      "beat": "sign",
+      "text": "Then a road sign flew past. Next exit, none."
+    },
+    {
+      "beat": "mirror",
+      "text": "Maya looked up at the mirror above the windshield."
+    },
+    {
+      "beat": "end",
+      "text": "I looked at the seat. Empty. I looked at the mirror. He was smiling. Part three."
+    }
+  ],
+  "voices": [
+    {
+      "after": "maya",
+      "text": "What? Why is it so dark?",
+      "file": "ent_00.wav",
+      "speaker": "friend"
+    },
+    {
+      "after": "mirror",
+      "text": "There's someone in the driver's seat.",
+      "file": "ent_01.wav",
+      "speaker": "friend"
+    }
+  ]
+}

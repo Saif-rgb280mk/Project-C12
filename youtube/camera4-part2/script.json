@@ -1,0 +1,44 @@
+{
+  "title": "Camera 4 (Part 2)",
+  "world": "cctv",
+  "music": "horror2",
+  "out": "Camera4_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The camera in my brother's room had turned around. To face me."
+    },
+    {
+      "beat": "nobody",
+      "text": "Nobody touched it. It turned on its own."
+    },
+    {
+      "beat": "review",
+      "text": "So I checked the recording from earlier that night."
+    },
+    {
+      "beat": "tall",
+      "text": "Something tall was standing over my bed while I slept."
+    },
+    {
+      "beat": "hours",
+      "text": "For three hours. Just watching."
+    },
+    {
+      "beat": "morning",
+      "text": "The next morning, my little brother asked me something."
+    },
+    {
+      "beat": "end",
+      "text": "That night, I put cameras in every room. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "morning",
+      "text": "Who is the tall lady that tucks you in at night?",
+      "file": "ent_00.wav",
+      "speaker": "kid"
+    }
+  ]
+}

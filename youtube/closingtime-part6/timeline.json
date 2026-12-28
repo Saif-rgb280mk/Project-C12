@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "My phone died at the bottom of the escalator.",
+   "start": 0.35,
+   "end": 2.432,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "dark",
+   "text": "In the dark, I could hear plastic feet. Hundreds of them.",
+   "start": 2.882,
+   "end": 6.567,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "climb",
+   "text": "We climbed. I didn't look back. Not once.",
+   "start": 7.017,
+   "end": 9.676,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "sun",
+   "text": "At the top, the sun was coming up. The mall's lights came on.",
+   "start": 10.126,
+   "end": 13.841,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "guard",
+   "text": "A security guard found us, and played back the cameras.",
+   "start": 14.291,
+   "end": 17.184,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "camera",
+   "text": "On every camera, there was only one kid. Me.",
+   "start": 17.634,
+   "end": 20.987,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "leo",
+   "text": "I looked at Leo. He smiled. There was a seam on his neck.",
+   "start": 21.437,
+   "end": 25.115,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Was that really Leo? Comment your theory.",
+   "start": 27.877,
+   "end": 30.429,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "leo",
+   "text": "What's wrong? It's me.",
+   "speaker": "friend2",
+   "start": 25.565,
+   "end": 27.427,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 32.479,
+ "voice": "hq"
+}

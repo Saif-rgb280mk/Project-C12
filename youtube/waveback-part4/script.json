@@ -1,0 +1,55 @@
+{
+ "title": "Wave Back (Part 4)",
+ "world": "street",
+ "music": "drive",
+ "out": "WaveBack_Part4.mp4",
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The hand in the window wears a green ring. So does Mrs. Hale."
+  },
+  {
+   "beat": "zoom",
+   "text": "I zoomed in. The one in the window is real. It has a crack in it."
+  },
+  {
+   "beat": "paint",
+   "text": "Mrs. Hale's ring is painted on."
+  },
+  {
+   "beat": "watch",
+   "text": "So I watched the hand again. Properly this time."
+  },
+  {
+   "beat": "sos",
+   "text": "Three short. Three long. Three short."
+  },
+  {
+   "beat": "help",
+   "text": "It was never waving hello. That's S O S."
+  },
+  {
+   "beat": "silence",
+   "text": "I put my phone down. The whole street had gone quiet."
+  },
+  {
+   "beat": "end",
+   "text": "And right behind me,"
+  }
+ ],
+ "voices": [
+  {
+   "after": "end",
+   "text": "Sweetie. You stopped waving.",
+   "file": "ent_00.wav",
+   "speaker": "hale"
+  }
+ ],
+ "drops": [
+  [
+   19.2,
+   28.5
+  ]
+ ],
+ "bpm": 110
+}

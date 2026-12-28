@@ -1,0 +1,72 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The driver was only in the mirror. And he was smiling at us.",
+   "start": 0.35,
+   "end": 3.852,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "wake",
+   "text": "We tried to wake everyone up. Nobody would wake up.",
+   "start": 4.302,
+   "end": 7.745,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "tunnel",
+   "text": "Then the bus drove into a tunnel. The lights started flickering.",
+   "start": 8.195,
+   "end": 11.464,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "flicker",
+   "text": "Every time the lights went out, another seat was empty.",
+   "start": 11.914,
+   "end": 14.602,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "count",
+   "text": "Twenty eight. Twenty four. Nineteen.",
+   "start": 15.052,
+   "end": 17.733,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "grab",
+   "text": "Maya grabbed my hand.",
+   "start": 18.183,
+   "end": 19.535,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "dark",
+   "text": "The lights went out. Really long this time.",
+   "start": 22.869,
+   "end": 25.073,
+   "file": "line_06.wav"
+  },
+  {
+   "beat": "end",
+   "text": "When they came back, I was still holding her hand. But Maya was gone. Part four.",
+   "start": 25.523,
+   "end": 30.865,
+   "file": "line_07.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "grab",
+   "text": "Whatever happens, don't let go.",
+   "speaker": "friend",
+   "start": 19.985,
+   "end": 22.419,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 32.915,
+ "voice": "hq"
+}

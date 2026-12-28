@@ -1,0 +1,48 @@
+{
+  "title": "Camera 4 (Part 1)",
+  "world": "cctv",
+  "music": "horror2",
+  "out": "Camera4_Part1.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "I put a camera in my little brother's room. Now I wish I hadn't."
+    },
+    {
+      "beat": "setup",
+      "text": "Our parents were away, so I was babysitting for the weekend."
+    },
+    {
+      "beat": "normal",
+      "text": "Night one. Camera four. Everything looked normal."
+    },
+    {
+      "beat": "door",
+      "text": "At two fourteen A M, his door opened. By itself."
+    },
+    {
+      "beat": "motion",
+      "text": "Nobody came in. But the motion alert kept going off."
+    },
+    {
+      "beat": "closer",
+      "text": "Every time the camera glitched, something by the closet was closer to his bed."
+    },
+    {
+      "beat": "ran",
+      "text": "I ran to his room. He was fast asleep. Nothing was there."
+    },
+    {
+      "beat": "end",
+      "text": "When I looked back at my phone, camera four was looking at me. Stay tuned for part two."
+    }
+  ],
+  "voices": [
+    {
+      "after": "motion",
+      "text": "Shhh. He's sleeping.",
+      "file": "ent_00.wav",
+      "speaker": "her"
+    }
+  ]
+}

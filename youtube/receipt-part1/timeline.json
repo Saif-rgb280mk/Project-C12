@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "A customer left a receipt at my register. It was dated tomorrow.",
+   "start": 0.35,
+   "end": 4.323,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "old",
+   "text": "An old man in a gray coat. He paid cash, and left without it.",
+   "start": 4.773,
+   "end": 9.07,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "read",
+   "text": "Under the items, there was a list. Seven forty. The lights flicker.",
+   "start": 13.016,
+   "end": 16.961,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "flicker",
+   "text": "At seven forty, the lights flickered. Exactly on time.",
+   "start": 17.411,
+   "end": 20.767,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "next",
+   "text": "Next line. Eight oh two. A woman buys three lemons.",
+   "start": 21.217,
+   "end": 25.905,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "At eight oh two, the door chimed. Part two. Did you notice his coat?",
+   "start": 26.355,
+   "end": 31.703,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "old",
+   "text": "Keep the receipt, Sam. You'll need it.",
+   "speaker": "it",
+   "start": 9.52,
+   "end": 12.566,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 33.753,
+ "voice": "hq"
+}

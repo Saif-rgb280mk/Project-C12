@@ -1,0 +1,44 @@
+{
+  "title": "Station Zero (Part 3)",
+  "world": "station",
+  "music": "horror2",
+  "out": "StationZero_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "Lap eight. I was one hallway away from exit zero."
+    },
+    {
+      "beat": "check",
+      "text": "I checked everything. Posters. Doors. Lights. All normal."
+    },
+    {
+      "beat": "walker",
+      "text": "Then the man in the suit walked past. Wearing my clothes."
+    },
+    {
+      "beat": "face",
+      "text": "He had my face. And he whispered something."
+    },
+    {
+      "beat": "exit",
+      "text": "I ran. The sign finally said exit. I pushed the door open."
+    },
+    {
+      "beat": "outside",
+      "text": "Outside, everyone on the platform turned around. They all had my face."
+    },
+    {
+      "beat": "end",
+      "text": "There were five strange things in this series. How many did you spot? Comment below."
+    }
+  ],
+  "voices": [
+    {
+      "after": "face",
+      "text": "You're the anomaly now.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "After Hours (Part 2)",
+  "world": "school",
+  "music": "horror2",
+  "out": "AfterHours_Part2.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "The thing in my uniform stopped right in front of me."
+    },
+    {
+      "beat": "face",
+      "text": "It had a face. But it was drawn on. With a marker."
+    },
+    {
+      "beat": "room",
+      "text": "I ran back to room thirteen and locked the door."
+    },
+    {
+      "beat": "board",
+      "text": "On the whiteboard, someone had written my name. And today's date."
+    },
+    {
+      "beat": "list",
+      "text": "But that wasn't the worst part. Under it, every name in my class. All crossed out."
+    },
+    {
+      "beat": "end",
+      "text": "Then someone knocked on the classroom door. Part three is the last one."
+    }
+  ],
+  "voices": [
+    {
+      "after": "end",
+      "text": "It's me. Let me in.",
+      "file": "ent_00.wav",
+      "speaker": "it"
+    }
+  ]
+}

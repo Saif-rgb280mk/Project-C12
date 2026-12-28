@@ -1,0 +1,106 @@
+{
+ "title": "Something Smells Wrong and Nobody Is Waking Up",
+ "out": "GoodBoy_Part3.mp4",
+ "cast": {
+  "n": "Biscuit, telling it",
+  "k": "The man in the wardrobe",
+  "y": "Dad"
+ },
+ "low": [
+  "smell",
+  "bark",
+  "who",
+  "teeth",
+  "ran",
+  "four",
+  "here"
+ ],
+ "high": [
+  "dad",
+  "baby"
+ ],
+ "tag": {
+  "dad": "DAD"
+ },
+ "key": [
+  "wrong",
+  "hurt",
+  "hear",
+  "who",
+  "always",
+  "teeth",
+  "running",
+  "four",
+  "still",
+  "here"
+ ],
+ "say": [
+  1.04,
+  1.06,
+  1.02,
+  1.0,
+  0.96,
+  1.06,
+  0.94,
+  0.9,
+  0.82
+ ],
+ "lines": [
+  [
+   "smell",
+   "n",
+   "Something smells wrong. And it isn't him."
+  ],
+  [
+   "bark",
+   "n",
+   "I barked until it hurt. Dad turned over."
+  ],
+  [
+   "who",
+   "n",
+   "They can't hear me. But I know who can."
+  ],
+  [
+   "baby",
+   "n",
+   "The baby always looks right at me."
+  ],
+  [
+   "teeth",
+   "n",
+   "So I showed him all my teeth. I'm sorry."
+  ],
+  [
+   "ran",
+   "n",
+   "And Mom came running."
+  ],
+  [
+   "four",
+   "n",
+   "Four of them got out. I counted."
+  ],
+  [
+   "dad",
+   "y",
+   "If Biscuit was still here, he would have woken us."
+  ],
+  [
+   "here",
+   "n",
+   "I'm right here."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.37,
+  4.96,
+  7.37,
+  9.5,
+  13.18,
+  14.8,
+  17.29,
+  21.31
+ ]
+}

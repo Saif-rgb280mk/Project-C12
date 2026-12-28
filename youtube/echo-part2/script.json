@@ -1,0 +1,104 @@
+{
+ "title": "He Came Home With a Bell",
+ "out": "OurEcho_Part2.mp4",
+ "cast": {
+  "n": "Tavi",
+  "e": "The echo",
+  "s": "Nico",
+  "a": "Grandma Sol"
+ },
+ "low": [
+  "look",
+  "well",
+  "ring",
+  "bed",
+  "hat",
+  "told"
+ ],
+ "high": [
+  "shut"
+ ],
+ "tag": {
+  "look": "NICO"
+ },
+ "key": [
+  "found",
+  "well",
+  "inside",
+  "ring",
+  "empty",
+  "mountain",
+  "shout",
+  "only",
+  "closed"
+ ],
+ "say": [
+  1.0,
+  0.96,
+  0.98,
+  0.94,
+  0.92,
+  0.96,
+  0.96,
+  0.9,
+  0.84
+ ],
+ "lines": [
+  [
+   "look",
+   "s",
+   "Look what I found!"
+  ],
+  [
+   "well",
+   "n",
+   "I threw it down the well."
+  ],
+  [
+   "told",
+   "n",
+   "I told him what I heard. He promised to stay inside."
+  ],
+  [
+   "ring",
+   "n",
+   "That night, the whole valley started to ring."
+  ],
+  [
+   "bed",
+   "n",
+   "And his bed was empty."
+  ],
+  [
+   "hat",
+   "n",
+   "I saw his blue hat going up the mountain."
+  ],
+  [
+   "knew",
+   "n",
+   "I knew exactly what to shout."
+  ],
+  [
+   "think",
+   "n",
+   "But what if he only goes, because I shout?"
+  ],
+  [
+   "shut",
+   "n",
+   "So I closed my mouth."
+  ]
+ ],
+ "starts": [
+  0.05,
+  1.48,
+  3.22,
+  6.5,
+  9.02,
+  10.9,
+  13.41,
+  15.87,
+  19.02
+ ]
+}

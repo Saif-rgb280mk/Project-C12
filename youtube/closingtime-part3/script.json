@@ -1,0 +1,44 @@
+{
+  "title": "Closing Time (Part 3)",
+  "world": "mall",
+  "music": "horror2",
+  "out": "ClosingTime_Part3.mp4",
+  "lines": [
+    {
+      "beat": "hook",
+      "text": "On the camera, a mannequin was standing right behind me."
+    },
+    {
+      "beat": "turn",
+      "text": "I turned around with my phone light on. Nothing."
+    },
+    {
+      "beat": "light",
+      "text": "Light. That was the rule. In the light, they can't move."
+    },
+    {
+      "beat": "fountain",
+      "text": "At the fountain, I found Leo's phone. Still recording."
+    },
+    {
+      "beat": "video",
+      "text": "The video was shaking. Mannequins, carrying Leo, through a door."
+    },
+    {
+      "beat": "door",
+      "text": "A door that said, staff only. Do not enter."
+    },
+    {
+      "beat": "end",
+      "text": "And my phone said, battery twenty percent. Part four."
+    }
+  ],
+  "voices": [
+    {
+      "after": "video",
+      "text": "Help! They're taking me into the...",
+      "file": "ent_00.wav",
+      "speaker": "friend2"
+    }
+  ]
+}

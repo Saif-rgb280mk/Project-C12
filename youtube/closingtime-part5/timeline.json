@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "Total darkness. Nine percent battery. Hundreds of mannequins.",
+   "start": 0.35,
+   "end": 5.049,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "flash",
+   "text": "I used the camera flash. Every flash, they were closer.",
+   "start": 5.499,
+   "end": 9.098,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "pull",
+   "text": "I pulled Leo out. His legs barely worked.",
+   "start": 9.548,
+   "end": 12.361,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "doors",
+   "text": "The main doors were chained shut.",
+   "start": 12.811,
+   "end": 14.374,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "roof",
+   "text": "Leo pointed up. The escalator to the roof was still running.",
+   "start": 14.824,
+   "end": 18.133,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "end",
+   "text": "Then my phone died. Part six is the last one.",
+   "start": 21.179,
+   "end": 24.19,
+   "file": "line_05.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "roof",
+   "text": "Go up. And don't stop.",
+   "speaker": "friend2",
+   "start": 18.583,
+   "end": 20.729,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 26.24,
+ "voice": "hq"
+}

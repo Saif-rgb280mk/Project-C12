@@ -1,0 +1,99 @@
+{
+ "title": "I Didn't Say It. So It Came Looking",
+ "out": "OurEcho_Part3.mp4",
+ "cast": {
+  "n": "Tavi",
+  "e": "The echo",
+  "s": "Nico",
+  "a": "Grandma Sol"
+ },
+ "low": [
+  "mine",
+  "sol",
+  "ran",
+  "hat",
+  "mouth"
+ ],
+ "high": [
+  "up",
+  "behind"
+ ],
+ "tag": {
+  "up": "THE ECHO",
+  "sol": "GRANDMA SOL"
+ },
+ "key": [
+  "nico",
+  "talking",
+  "say",
+  "mouth",
+  "me",
+  "hat",
+  "smiling",
+  "behind",
+  "eyes",
+  "face"
+ ],
+ "say": [
+  0.96,
+  0.94,
+  1.0,
+  0.98,
+  0.96,
+  0.92,
+  0.88,
+  0.86
+ ],
+ "lines": [
+  [
+   "up",
+   "e",
+   "Nico! Up here!"
+  ],
+  [
+   "mine",
+   "n",
+   "That's my voice. I'm not talking."
+  ],
+  [
+   "sol",
+   "a",
+   "You didn't say it. So now, it's looking for a mouth."
+  ],
+  [
+   "ran",
+   "n",
+   "And Nico ran to it. Of course he did. It was me."
+  ],
+  [
+   "hat",
+   "n",
+   "I climbed after him. I found his hat."
+  ],
+  [
+   "gap",
+   "n",
+   "He was standing across the gap. Smiling."
+  ],
+  [
+   "behind",
+   "n",
+   "And there was something behind him."
+  ],
+  [
+   "mouth",
+   "n",
+   "It had no eyes. No face. Just my mouth."
+  ]
+ ],
+ "starts": [
+  0.05,
+  2.33,
+  4.62,
+  8.1,
+  11.43,
+  14.0,
+  16.8,
+  19.59
+ ]
+}

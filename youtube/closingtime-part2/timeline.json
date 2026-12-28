@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "beat": "hook",
+   "text": "The mannequins only move when you're not looking.",
+   "start": 0.35,
+   "end": 2.267,
+   "file": "line_00.wav"
+  },
+  {
+   "beat": "blink",
+   "text": "I learned that when I blinked. One was a step closer.",
+   "start": 2.717,
+   "end": 5.878,
+   "file": "line_01.wav"
+  },
+  {
+   "beat": "run",
+   "text": "So I ran. Through the food court. Past the fountain.",
+   "start": 6.328,
+   "end": 10.24,
+   "file": "line_02.wav"
+  },
+  {
+   "beat": "call",
+   "text": "I called Leo. He picked up, whispering.",
+   "start": 10.69,
+   "end": 13.115,
+   "file": "line_03.wav"
+  },
+  {
+   "beat": "office",
+   "text": "I found the security office. Every camera was on.",
+   "start": 16.87,
+   "end": 19.513,
+   "file": "line_04.wav"
+  },
+  {
+   "beat": "cams",
+   "text": "Mannequins, standing in every hallway. All facing the office.",
+   "start": 19.963,
+   "end": 24.253,
+   "file": "line_05.wav"
+  },
+  {
+   "beat": "end",
+   "text": "And on camera four, one was standing right behind me. Part three.",
+   "start": 24.703,
+   "end": 29.161,
+   "file": "line_06.wav"
+  }
+ ],
+ "extras": [
+  {
+   "after": "call",
+   "text": "Don't look away from them. Not even for a second.",
+   "speaker": "friend2",
+   "start": 13.565,
+   "end": 16.42,
+   "file": "ent_00.wav"
+  }
+ ],
+ "total": 31.211,
+ "voice": "hq"
+}
