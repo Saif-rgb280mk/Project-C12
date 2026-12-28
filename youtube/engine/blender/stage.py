@@ -130,7 +130,7 @@ def room(x, W, L, H, wall, floor, win=None, bars=True):
         box((w, .15, cz-h/2), (cx, y1, (cz-h/2)/2), wall, g); box((w, .15, H-cz-h/2), (cx, y1, (H+cz+h/2)/2), wall, g); xs = cx+w/2
         for a in (-1, 1): box((.08, .24, h+.16), (cx+a*w/2, y1-.04, cz), fr, g); box((w+.2, .28, .08), (cx, y1-.04, cz+a*h/2), fr, g)
         if not bars: continue
-        box((.045, .08, h), (cx, y1, cz), fr, g); box((w, .08, .045), (cx, y1, cz+.08), fr, g)
+        box((.045, .08, h), (cx, y1, cz), fr, g); box((w, .096, .049), (cx, y1, cz+.08), fr, g)
     if xs < W/2: box((W/2-xs, .15, H), ((xs+W/2)/2, y1, H/2), wall, g)
     return g, c
 def go(SHOTS):
