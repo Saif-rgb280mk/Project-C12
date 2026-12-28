@@ -16,7 +16,7 @@ PARTS = {
  ('warn', 'e', "Nico! Don't follow the bells!", .10, [(6, 0)], {'scare': [.0], 'say': .96}),
  ('nico', 'n', 'Nico is my little brother.', .20, [(7, 0)], {'say': .96}),
  ('bells', 'n', "And we don't have any bells.", .5, [(8, 0)], {'belfry': [(2.35, .5, 1.6, .30, .8)], 'say': .90})]),
-2: dict(title='He Came Home With a Bell', out='OurEcho_Part2.mp4', hush=.75, tail=2.0, punch=1, bpm=80, scream=0, hit=.10, wind=.8, box=BX(v=58), tag={'look': 'NICO'}, key="found well inside ring empty mountain shout only closed", low=['look', 'well', 'ring', 'bed', 'hat', 'told'], high=['shut'], lines=[
+2: dict(title='He Came Home With a Bell', out='OurEcho_Part2.mp4', hush=.75, tail=2.0, punch=1, bpm=80, scream=0, hit=.10, wind=.8, box=BX(v=58), tag={'look': 'NICO'}, key="found well inside ring empty mountain shout only closed", low=['look', 'well', 'ring', 'bed', 'hat', 'told'], high=['shut'], at={'think': 1500, 'knew': 1500}, lines=[
  ('look', 's', 'Look what I found!', .25, [(9, 0)], {'belfry': [(.9, .9, 2.4, .5, .1)], 'say': 1.0}),
  ('well', 'n', 'I threw it down the well.', .25, [(10, 0)], {'splash': [1.75], 'say': .96}),
  ('told', 'n', 'I told him what I heard. He promised to stay inside.', .20, [(11, 0)], {'fire': [0], 'say': .98}),
